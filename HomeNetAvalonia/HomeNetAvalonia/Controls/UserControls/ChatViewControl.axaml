@@ -7,21 +7,18 @@
              mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="500"
              x:Class="HomeNetAvalonia.Controls.UserControls.ChatViewControl"
              x:DataType="chat:ChatViewModel" >
-
-   
-
-
-
-
-      <ContentControl Classes="CyberpunkInnerContainer" Padding="0"
-                    DataContext="{DynamicResource ComponentHub}" 
-                    x:CompileBindings="False">
+    
+      <ContentControl
+          Classes="CyberpunkInnerContainer" Padding="0"
+          DataContext="{DynamicResource ComponentHub}" 
+          x:CompileBindings="False">
         
-        <Border Name="ChatRoot"
-                Focusable="True" 
-                Background="Transparent"
-                behaviors:ClearFocusBehavior.IsEnabled="True"
-                DataContext="{Binding ChatViewModel}">
+        <Border
+            Name="ChatRoot"
+            Focusable="True" 
+            Background="Transparent"
+            behaviors:ClearFocusBehavior.IsEnabled="True"
+            DataContext="{Binding ChatViewModel}">
 
             <Grid RowDefinitions="Auto, *, Auto">
                 
@@ -49,20 +46,20 @@
                 <!-- 💬 СРЕДНЯЯ ЧАСТЬ: Лента сообщений -->
                 
                     
-                <ListBox Grid.Row="1"
-                         ItemsSource="{Binding Messages}"
-                         SelectedItem="{Binding SelectedMessage}"
-                         behaviors:SmartScrollBehavior.Enable="True"
-                         behaviors:SmartScrollBehavior.ScrollDownButton="{Binding #ScrollDownBtn}"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         Padding="0"
-                         Background="Transparent"
-                         BorderThickness="0">
+                <ListBox
+                    Grid.Row="1"
+                    ItemsSource="{Binding Messages}"
+                    SelectedItem="{Binding SelectedMessage}"
+                    behaviors:SmartScrollBehavior.Enable="True"
+                    behaviors:SmartScrollBehavior.ScrollDownButton="{Binding #ScrollDownBtn}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0">
 
                         <!-- Убираем стандартную подсветку и отступы ListBoxItem -->
                         <ListBox.Styles>
-                            
                             <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
                                 <Setter Property="Background" Value="Transparent"/>
                             </Style>
@@ -90,12 +87,13 @@
                                 <!-- Сетка: левая колонка | правая колонка -->
                                 <Grid ColumnDefinitions="*, *">
                                     
-                                    <Border Classes="msg-cloud" 
-                                            Tag="{Binding IsOutgoing}"
-                                            Padding="20,10" 
-                                            BorderThickness="1"
-                                            MinWidth="200"
-                                            BoxShadow="0 0 10 0 #2200F0FF">
+                                    <Border
+                                        Classes="msg-cloud" 
+                                        Tag="{Binding IsOutgoing}"
+                                        Padding="20,10" 
+                                        BorderThickness="1"
+                                        MinWidth="200"
+                                        BoxShadow="0 0 10 0 #2200F0FF">
 
                                         <Grid RowDefinitions="Auto, Auto">
                                             <TextBlock
@@ -107,7 +105,8 @@
                                                 TextWrapping="Wrap"/>
                                             <TextBlock
                                                 Grid.Row="1" 
-                                                Text="{Binding FormattedTime, FallbackValue='00:00'}"
+                                                Text="{Binding FormattedTime,
+                                                 FallbackValue='00:00'}"
                                                 Foreground="#5500F0FF" 
                                                 FontSize="10" 
                                                 HorizontalAlignment="Right"/>
@@ -120,19 +119,22 @@
                     </ListBox>
                 
                 <!-- 🔥 ПЛАВАЮЩАЯ ТРЕУГОЛЬНАЯ КИБЕР-КНОПКА "ВНИЗ" -->
-                <Button Grid.Row="1" Name="ScrollDownBtn" Classes="cyber-triangle-btn"
-                        Width="38" Height="34"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Bottom"
-                        Margin="0,0,22,15"
-                        IsVisible="False"
-                        Cursor="Hand">
+                <Button 
+                    Grid.Row="1" Name="ScrollDownBtn"
+                    Classes="cyber-triangle-btn"
+                    Width="38" Height="34"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,22,15"
+                    IsVisible="False"
+                    Cursor="Hand">
                     <Grid>
                         <!-- Сам треугольник (остриём вниз) -->
-                        <Polygon Points="0,0 38,0 19,34"
-                                 Fill="#DD1B222E"
-                                 Stroke="#00F0FF"
-                                 StrokeThickness="1.2"/>
+                        <Polygon
+                            Points="0,0 38,0 19,34"
+                            Fill="#DD1B222E"
+                            Stroke="#00F0FF"
+                            StrokeThickness="1.2"/>
                         <!-- Внутренняя неоновая стрелка-шеврон -->
                         <Path Data="M 13,10 L 19,17 L 25,10"
                               Stroke="#00F0FF"
@@ -148,30 +150,31 @@
                         Background="Transparent">
                     <Grid ColumnDefinitions="*, Auto" Height="45">
                         
-                        <TextBox Name="MessageBox" Classes="cyber-input"
-                                 Grid.Column="0" 
-                                 Text="{Binding State.InputText, Mode=TwoWay}" 
-                                 PlaceholderText="Введите сообщение..." 
-                                 VerticalContentAlignment="Center">
+                        <TextBox
+                            Name="MessageBox" Classes="cyber-input"
+                            Grid.Column="0" 
+                            Text="{Binding State.InputText, Mode=TwoWay}" 
+                            PlaceholderText="Введите сообщение..." 
+                            VerticalContentAlignment="Center">
                             <TextBox.KeyBindings>
-                                <KeyBinding Gesture="Enter" 
-                                            Command="{Binding SendMessageCommand}" 
-                                            CommandParameter="{Binding #MessageBox.Text}"/>
+                                <KeyBinding
+                                    Gesture="Enter" 
+                                    Command="{Binding SendMessageCommand}" 
+                                    CommandParameter="{Binding #MessageBox.Text}"/>
                             </TextBox.KeyBindings>
                         </TextBox>
 
-                        <Button Grid.Column="1"  Classes="cyber-send-btn"
-                                Content="ОТПРАВИТЬ"
-                                Command="{Binding SendMessageCommand}"
-                                IsEnabled="{Binding #MessageBox.Text,
-                                 Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                HorizontalContentAlignment="Center"
-                                VerticalContentAlignment="Center" Width="120"/>
+                        <Button
+                            Grid.Column="1"  Classes="cyber-send-btn"
+                            Content="ОТПРАВИТЬ"
+                            Command="{Binding SendMessageCommand}"
+                            IsEnabled="{Binding #MessageBox.Text,
+                            Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" Width="120"/>
                     </Grid>
                 </Border>
             </Grid>
         </Border>
     </ContentControl>
-
-
 </UserControl>

@@ -27,8 +27,6 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         [RelayCommand]
         private void OpenProfile()
         {
-           
-            
         }
 
 

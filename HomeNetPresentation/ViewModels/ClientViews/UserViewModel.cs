@@ -3,7 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNetCore.Enums.Navigation;
+using HomeNetCore.Interfaces.ViewModels.MainZone;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
+using HomeNetPresentation.ViewModels.MainViews;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 
 namespace HomeNetPresentation.ViewModels.ClientViews
@@ -12,37 +14,50 @@ namespace HomeNetPresentation.ViewModels.ClientViews
     /// Тотально изолированная и чистая панель пользователя HomeNet.
     /// Больше не содержит внутри себя ссылки на другие вью-модели! 🧼
     /// </summary>
-    public partial class UserViewModel : MainViews.FormViewModelBase,IUserVm
+    public partial class UserViewModel : FormViewModelBase, IUserVm, IMenuViewModel
     {
         private readonly ICastomLogger _logger;
 
         [ObservableProperty]
         public partial ClientSubTab ActiveClientTab { get; set; } = ClientSubTab.None;
 
-        public UserViewModel(ICastomLogger logger, IEventBus eventBus)  : base(eventBus,logger)
-          
+        [ObservableProperty]
+        public partial bool IsMenuOpen { get; set; }
+
+        [ObservableProperty]
+        public partial string CurrentUserName { get; set; } = "Авторизация...";
+
+        public UserViewModel(ICastomLogger logger, IEventBus eventBus) : base(eventBus, logger)
         {
             _logger = logger;
-            InitializeBusSubscriptions();
+            EventBus.Subscribe<ClientTabChanged>(OnClientTabChanged);
         }
 
-        
-
-        private void InitializeBusSubscriptions()
-        {      
-            EventBus.Subscribe<ClientTabChanged>(OnClientTabChanged);       
-        }
-
-        
         [RelayCommand]
-        private void LogoutDevice()
+        private void ToggleMenu()
         {
-            _logger.LogInfo("[UserVM] Пользователь инициировал глобальный выход из системы.");
+            IsMenuOpen = !IsMenuOpen;
+            _logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");
+        }
 
-            // Просто стреляем в шину. Мы никого не ждем, вьюмодель пользователя чиста!
+
+        [RelayCommand]
+        private void CloseMenu() => IsMenuOpen = false;
+
+        [RelayCommand]
+        private void OpenProfile()
+        {
+            IsMenuOpen = false;
+            EventBus.Publish(this, new OpenProfile());
+        }
+
+        [RelayCommand]
+        private void Logout()
+        {
+            IsMenuOpen = false;
+            _logger.LogInfo("[UserVM] Пользователь инициировал глобальный выход из системы.");
             EventBus.Publish(this, new LogoutClient());
         }
-
 
         private void OnClientTabChanged(ClientTabChanged? msg)
         {
@@ -51,14 +66,11 @@ namespace HomeNetPresentation.ViewModels.ClientViews
                 _logger.LogError("[UserVM] OnClientTabChanged вызван, но сообщение msg == NULL!");
                 return;
             }
-            
-            ActiveClientTab = msg.ActiveTab;
-            OnPropertyChanged(nameof(ActiveClientTab));
-        }
-        
-       
 
-       
+            IsMenuOpen = false; // Автоматически сворачиваем меню при любом переходе
+            ActiveClientTab = msg.ActiveTab; 
+            CurrentUserName = msg.User?.FirstName ?? "Авторизация...";
+        }
 
         public override void Dispose()
         {
@@ -66,4 +78,5 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             EventBus.Unsubscribe<ClientTabChanged>(OnClientTabChanged);
         }
     }
+
 }

@@ -96,7 +96,7 @@ namespace HomeNetServices.Identity
             }
         }
 
-        public async Task ClearSessionAsync()
+        public async Task ClearSessionAsync(bool notifyServer = true)
         {
             try
             {
@@ -105,26 +105,30 @@ namespace HomeNetServices.Identity
                 var settings = _cachedActiveSession;
                 if (settings == null) return;
 
-                // 1. Сначала просим сервер удалить текущую сессию (пока X-Session-Id в заголовке!)
-                await _apiClient.LogoutAsync();
+                // 1. Просим сервер удалить текущую сессию только при обычном выходе (при удалении аккаунта сервер уже всё зачистил)
+                if (notifyServer)
+                {
+                    await _apiClient.LogoutAsync();
+                }
 
-                // 2. Затем деактивируем локально в SQLite
+                // 2. Деактивируем локально в SQLite
                 settings.IsActive = false;
                 settings.UpdatedAt = DateTimeOffset.UtcNow;
 
                 await _deviceSettingsRepo.SaveSettingsAsync(settings);
                 _cachedActiveSession = null;
 
-                // 3. И только теперь стираем заголовок авторизации
+                // 3. Стираем заголовок авторизации
                 _apiClient.ClearSessionHeader();
 
-                _logger.LogInfo($"[SettingsService] Сессия для UserId: {settings.UserId} деактивирована.");
+                _logger.LogInfo($"[SettingsService] Сессия для UserId: {settings.UserId} деактивирована (notifyServer: {notifyServer}).");
             }
             catch (Exception ex)
             {
                 _logger.LogError($"[SettingsService] Ошибка очистки сессии: {ex.Message}");
             }
         }
+
 
     }
 }

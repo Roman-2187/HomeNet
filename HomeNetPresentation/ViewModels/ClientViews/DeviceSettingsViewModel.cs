@@ -148,17 +148,21 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             }
         }
 
-        private Task OnClientLogoutRequested(LogoutClient msg) => ClearSessionAsync("LogoutClient");
+        private Task OnClientLogoutRequested(LogoutClient msg) =>
+            ClearSessionAsync("LogoutClient", notifyServer: !msg.IsAccountDeleted);
 
-        private Task OnAdminLogoutRequested(IAdminVm.LogoutAdmin msg) => ClearSessionAsync("LogoutAdmin");
+        private Task OnAdminLogoutRequested(IAdminVm.LogoutAdmin msg) =>
+            ClearSessionAsync("LogoutAdmin", notifyServer: true);
 
-        private async Task ClearSessionAsync(string source)
+       
+
+        private async Task ClearSessionAsync(string source, bool notifyServer = true)
         {
             try
             {
                 Logger.LogInfo($"[Сессия -> VM] Поймали {source}. Выжигаем сохраненную сессию из настроек.");
 
-                await _deviceSettingsService.ClearSessionAsync();
+                await _deviceSettingsService.ClearSessionAsync(notifyServer: notifyServer);
                 CurrentSessionEmail = "Гостевой режим";
 
                 EventBus.Publish(this, new TextChanged("Logout"));

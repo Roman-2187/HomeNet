@@ -8,7 +8,6 @@ using HomeNetOrm.Generators.Base;
 using HomeNetOrm.Infrastructure;
 using HomeNetOrm.Interfaces.Generators;
 using HomeNetOrm.Interfaces.Repositories;
-using HomeNetOrm.Models;
 using System.Data.Common;
 
 namespace HomeNetOrm.Repositories.Base

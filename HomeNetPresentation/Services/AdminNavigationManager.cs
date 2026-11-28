@@ -5,7 +5,7 @@ using HomeNetCore.Interfaces.ViewModels.AdminZone;
 using HomeNetCore.Interfaces.ViewModels.MainZone;
 
 
-namespace HomeNetPresentation.Serviсes
+namespace HomeNetPresentation.Services
 {
     /// <summary>
     /// Автономный менеджер навигации зоны администратора HomeNet.
@@ -13,13 +13,12 @@ namespace HomeNetPresentation.Serviсes
     /// </summary>
     public partial class AdminNavigationManager : BaseNavigationState
     {
-        [ObservableProperty] private partial AdminSubTab CurrentAdminTab { get; set; } = AdminSubTab.None;
+        [ObservableProperty] public partial AdminSubTab CurrentAdminTab { get; set; } = AdminSubTab.None;
 
         public AdminNavigationManager(IEventBus eventBus) : base(eventBus)
         {
             EventBus.Subscribe<IAdminVm.RequestAdminZone>(OnRequestAdminZone);
             EventBus.Subscribe<IAdminVm.LogoutAdmin>(OnLogoutAdminRequested);
-
             EventBus.Subscribe<IAdminVm.OpenTableUsers>(OnOpenTableUsers);
             EventBus.Subscribe<IAdminVm.OpenSeedUsers>(OnOpenSeedUsers);
             EventBus.Subscribe<IAdminVm.OpenDelete>(OnOpenDelete);

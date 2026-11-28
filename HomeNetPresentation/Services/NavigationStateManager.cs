@@ -3,7 +3,7 @@ using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Enums.Navigation;
 
-namespace HomeNetPresentation.Serviсes
+namespace HomeNetPresentation.Services
 {
     public partial class BaseNavigationState(IEventBus eventBus) : ObservableObject, IDisposable
     {

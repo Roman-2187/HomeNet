@@ -41,16 +41,18 @@ namespace HomeNetOrm.DBProviders.Postgres
                 var colDeletedAt = translator.FormatColumnName("deleted_at");
 
                 // 3. Создаем/обновляем универсальную функцию записи в таблицу надгробий
-                var tombstoneFuncSql = $@"
-                    CREATE OR REPLACE FUNCTION log_deleted_record()
-                    RETURNS TRIGGER AS $$
-                    BEGIN
-                        INSERT INTO {deletedTable} ({colId}, {colEntityType}, {colDeletedAt})
-                        VALUES (OLD.{colId}, TG_ARGV[0], NOW())
-                        ON CONFLICT ({colId}) DO UPDATE SET {colDeletedAt} = NOW();
-                        RETURN OLD;
-                    END;
-                    $$ LANGUAGE plpgsql;";
+                var tombstoneFuncSql = $"""
+
+                                                            CREATE OR REPLACE FUNCTION log_deleted_record()
+                                                            RETURNS TRIGGER AS $$
+                                                            BEGIN
+                                                                INSERT INTO {deletedTable} ({colId}, {colEntityType}, {colDeletedAt})
+                                                                VALUES (OLD.{colId}, TG_ARGV[0], NOW())
+                                                                ON CONFLICT ({colId}) DO UPDATE SET {colDeletedAt} = NOW();
+                                                                RETURN OLD;
+                                                            END;
+                                                            $$ LANGUAGE plpgsql;
+                                        """;
                 await ExecuteSqlAsync(connection, tombstoneFuncSql);
                 logger.LogInfo("[Postgres Migrator] ✅ Функция надгробий 'log_deleted_record' проверена.");
 
@@ -69,7 +71,7 @@ namespace HomeNetOrm.DBProviders.Postgres
                         continue;
                     }
 
-                    var cleanTableName = schema.TableName.Replace("\"", "").ToLower();
+                    var cleanTableName = schema.TableName.Replace("\"", "").ToLowerInvariant();
 
                     // --- ШАГ А: Триггер версионирования (BEFORE INSERT/UPDATE) ---
                     var versionTriggerName = $"trg_{cleanTableName}_version";

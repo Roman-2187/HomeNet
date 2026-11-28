@@ -2,7 +2,7 @@
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
 
-using HomeNetPresentation.Serviсes;
+using HomeNetPresentation.Services;
 using HomeNetPresentation.ViewModels.AdminViews;
 using HomeNetPresentation.ViewModels.ClientViews;
 using HomeNetPresentation.ViewModels.ClientViews.Chat;

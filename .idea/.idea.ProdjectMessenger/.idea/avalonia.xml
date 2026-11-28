@@ -10,6 +10,7 @@
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/LogRenderControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/SeedUsersViewControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/UsersTableControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/MainControls/MainContentZoneControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/MainControls/SideMenuControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/MainControls/StatusBarControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/MainControls/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />

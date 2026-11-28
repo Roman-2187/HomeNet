@@ -8,6 +8,6 @@ namespace HomeNetCore.Interfaces.Services
         Guid CreateSessionIdForUser(Guid userId);
         Task<SettingsEntity?> GetCurrentSettingsAsync();
         Task SaveSessionAsync(Guid sessionId, Guid userId, string email);
-        Task ClearSessionAsync();
+        Task ClearSessionAsync(bool notifyServer = true);
     }
 }

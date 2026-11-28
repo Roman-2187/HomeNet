@@ -14,7 +14,6 @@ namespace HomeNetServices.Identity
         {
             if (userId == Guid.Empty)
                 return new ProfileVerdict(false, "Некорректный идентификатор пользователя.");
-
             try
             {
                 // 1. Сначала просим сервер физически снести профиль и записать надгробие (Id, Version, DeletedAt)

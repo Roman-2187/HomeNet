@@ -1,11 +1,15 @@
-﻿using HomeNet.Models.Shared.Entity;
+﻿using CommunityToolkit.Mvvm.Input;
+using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Enums.Navigation;
-
+using HomeNetCore.Interfaces.ViewModels.MainZone;
 namespace HomeNetCore.Interfaces.ViewModels.UserZone
 {
-    public interface IUserVm
+    public interface IUserVm: IMenuViewModel
     {
 
+        IRelayCommand ToggleMenuCommand { get; }
+        
+        IRelayCommand CloseMenuCommand { get; }
 
         ClientSubTab ActiveClientTab { get; }
 
@@ -13,13 +17,17 @@ namespace HomeNetCore.Interfaces.ViewModels.UserZone
         public record OpenRegistration;  
         public record OpenProfile;
 
-        public record BackToStart;      
+        public record BackToStart;   
+        
+        public sealed record BackToMessengerRequest;
       
        
       
-        public record LogoutClient;
+        public sealed record LogoutClient(bool IsAccountDeleted = false);
+
  
-        public record ClientTabChanged(ClientSubTab ActiveTab);
+        public sealed record ClientTabChanged(ClientSubTab ActiveTab, UserEntity? User);
+
 
 
      

@@ -6,7 +6,6 @@
              xmlns:conv="using:HomeNetAvalonia.Converters"
              xmlns:di="using:HomeNet.DI" 
               xmlns:behaviors="using:HomeNetAvalonia.Behaviors"
-             xmlns:controls="using:HomeNetAvalonia.Controls"
              xmlns:userControls="clr-namespace:HomeNetAvalonia.Controls.UserControls"
              xmlns:adminControls="clr-namespace:HomeNetAvalonia.Controls.AdminControls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
@@ -47,7 +46,7 @@
 
             <!-- 🖥️ МАКРО-ЭКРАН 3: ГЛАВНЫЙ ОБЩИЙ ХОЛСТ КЛИЕНТА (Вход, Регистрация, Чат) -->
             <!-- 🎯 Явно биндим IsVisible через TitleBarViewModel.CurrentMainZone -->
-            <Border behaviors:ClickCommandBehavior.Command="{Binding ContactsViewModel.CloseMenuCommand}"
+            <Border behaviors:ClickCommandBehavior.Command="{Binding UserViewModel.CloseMenuCommand}"
                 x:Name="UserScreenContainer" 
                 Background="Transparent"
                 IsVisible="{Binding TitleBarViewModel.CurrentMainZone,

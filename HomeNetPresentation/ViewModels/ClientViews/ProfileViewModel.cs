@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Interfaces.Services;
-using HomeNetCore.Interfaces.ViewModels.MainZone;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 
 namespace HomeNetPresentation.ViewModels.ClientViews
@@ -31,29 +31,28 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             _eventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
             _profileService = profileService ?? throw new ArgumentNullException(nameof(profileService));
 
-            _eventBus.Subscribe<UserSignedIn>(OnUserSignedIn);
-            _eventBus.Subscribe<UserSignedUp>(OnUserSignedUp);
-            _eventBus.Subscribe<LogoutClient>(OnLogout);
+            // ОДНА подписка. Никаких входов, регистраций и выходов.
+            _eventBus.Subscribe<ClientTabChanged>(OnClientTabChanged);
         }
 
-        private void OnUserSignedIn(UserSignedIn msg) => CurrentUser = msg?.User;
-        private void OnUserSignedUp(UserSignedUp msg) => CurrentUser = msg?.User;
-
-        private void OnLogout(LogoutClient msg)
+        private void OnClientTabChanged(ClientTabChanged msg)
         {
             ResetConfirmation();
-            CurrentUser = null;
+            CurrentUser = msg.User;
         }
+
+
+      
+       
 
         [RelayCommand]
         private void BackToMessenger()
         {
             ResetConfirmation();
-            // Возвращаем пользователя в зону мессенджера (или через отдельное событие BackToMessenger)
-            if (CurrentUser != null)
-                _eventBus.Publish(this, new UserSignedIn(CurrentUser));
+            _eventBus.Publish(this, new BackToMessengerRequest());
         }
-
+        
+        
         [RelayCommand]
         private async Task DeleteProfileAsync()
         {
@@ -64,7 +63,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             {
                 IsConfirmingDelete = true;
                 DeleteButtonText = "ТОЧНО УДАЛИТЬ?";
-                StartConfirmationTimeout();
+                _= StartConfirmationTimeout();
                 return;
             }
 
@@ -78,13 +77,13 @@ namespace HomeNetPresentation.ViewModels.ClientViews
 
                 if (verdict.IsValid)
                 {
-                    _eventBus.Publish(this, new IStatusBarViewModel.TextChanged("[СИСТЕМА]: Профиль полностью удалён."));
-                    // Выбрасываем на экран входа — все вьюмодели сами очистят свои стейты по LogoutClient
-                    _eventBus.Publish(this, new LogoutClient());
+                    _eventBus.Publish(this, new TextChanged("[СИСТЕМА]: Профиль полностью удалён."));
+                    _eventBus.Publish(this, new LogoutClient(IsAccountDeleted: true));
+
                 }
                 else
                 {
-                    _eventBus.Publish(this, new IStatusBarViewModel.TextChanged($"[ОШИБКА ПРОФИЛЯ]: {verdict.ErrorMessage}"));
+                    _eventBus.Publish(this, new TextChanged($"[ОШИБКА ПРОФИЛЯ]: {verdict.ErrorMessage}"));
                 }
             }
             finally
@@ -93,7 +92,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             }
         }
 
-        private async void StartConfirmationTimeout()
+        private async Task StartConfirmationTimeout()
         {
             _confirmResetCts?.Cancel();
             _confirmResetCts = new CancellationTokenSource();
@@ -118,9 +117,9 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         public void Dispose()
         {
             _confirmResetCts?.Cancel();
-            _eventBus.Unsubscribe<UserSignedIn>(OnUserSignedIn);
-            _eventBus.Unsubscribe<UserSignedUp>(OnUserSignedUp);
-            _eventBus.Unsubscribe<LogoutClient>(OnLogout);
+            _eventBus.Unsubscribe<ClientTabChanged>(OnClientTabChanged);
         }
     }
 }
+
+
