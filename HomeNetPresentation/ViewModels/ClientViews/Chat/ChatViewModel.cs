@@ -36,7 +36,25 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             _eventBus.Subscribe<Saved>(OnMessageSaved);
             _eventBus.Subscribe<LogoutClient>(OnLogout);
             _eventBus.Subscribe<IUserRepo.SoftDeleted>(OnFriendSoftDeleted);
+            _eventBus.Subscribe<SoftDeleted>(OnMessageSoftDeleted); // или Deleted — как назван рекорд в IMessageRepo
         }
+        
+        
+        private void OnMessageSoftDeleted(SoftDeleted? msg)
+        {
+            if (msg == null) return;
+
+            var target = Messages.FirstOrDefault(m => m.Id == msg.MessageId); 
+            if (target == null) return;
+
+            target.IsDeleted = true;
+            target.Text = "Сообщение удалено";
+            
+            _eventBus.Publish(this, new TextChanged($" сообщение мягко удалено "));
+            
+            
+        }
+
 
         private MessageEntity PrepareForUi(MessageEntity entity)
         {
@@ -100,6 +118,8 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
 
             State.SelectedFriendName = msg.DeletedLabel;
             State.IsSelectedFriendDeleted = true;
+            
+            _eventBus.Publish(this, new TextChanged($" друг мягко удален "));
         }
 
         private void OnMessageSaved(Saved? msg)

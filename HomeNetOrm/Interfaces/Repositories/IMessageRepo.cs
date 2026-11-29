@@ -13,6 +13,7 @@ namespace HomeNetOrm.Interfaces.Repositories
         public record Saved(MessageEntity Message);
         public record Updated(MessageEntity Message);
         public record Deleted(Guid MessageId);
+         record SoftDeleted(Guid MessageId);
         public record ChatCleared(Guid SenderId, Guid ReceiverId);
 
         // ==========================================

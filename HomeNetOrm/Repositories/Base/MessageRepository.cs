@@ -104,7 +104,7 @@ namespace HomeNetOrm.Repositories.Base
             if (rowsAffected > 0)
             {
                 // Можно использовать существующее событие или завести SoftDeleted(id)
-                EventBus?.Publish(this, new Deleted(id)); 
+                EventBus?.Publish(this, new SoftDeleted(id)); 
             }
 
             return rowsAffected > 0;
