@@ -31,7 +31,7 @@ namespace HomeNet.DI.Modules
             IEventBus eventBus)
         {
             UserRepository = userRepo;
-            DeviceSettingsService = new SettingsService(deviceSettingsRepo, userApiClient, logger);        
+            DeviceSettingsService = new DeviceSettingsService(deviceSettingsRepo, userApiClient, logger);        
             RegistrationService = new RegistrationService(userApiClient);
             AuthenticateService = new AuthenticateService(userApiClient);
             DeleteService = new DeleteService(userApiClient, logger);

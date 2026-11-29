@@ -13,6 +13,9 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
         [ObservableProperty] public partial string SelectedFriendName { get; set; } = string.Empty;
         [ObservableProperty] public partial bool IsChatOpen { get; set; }
         [ObservableProperty] public partial string InputText { get; set; } = string.Empty;
+        [ObservableProperty]
+        public partial bool IsSelectedFriendDeleted { get; set; }
+
 
         public void ResetSession()
         {

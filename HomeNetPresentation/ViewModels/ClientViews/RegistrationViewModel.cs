@@ -75,7 +75,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         {
             ResetForm();
             InitializeInitialHints();
-            EventBus.Publish(this, new BackToStart());
+            EventBus.Publish(this, new BackToStartRequest());
         }
 
         private void ResetForm()

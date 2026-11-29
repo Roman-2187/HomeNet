@@ -160,7 +160,6 @@ namespace HomeNet.Server.Endpoints
                 }
 
                 await userRepository.DeleteByIdAsync(id);
-                await deviceSyncRepository.DeleteSessionAsync(session.Id);
                 serverLogger.LogInfo($"[API DELETE] Пользователь {id} успешно удалён.");
                 return Results.Ok(new { Success = true });
             });

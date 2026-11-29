@@ -35,7 +35,7 @@
 
             <!-- 🖥️ МАКРО-ЭКРАН 2: ПАНЕЛЬ АДМИНИСТРАТОРА -->
             <Border  
-                behaviors:ClickCommandBehavior.Command="{Binding AdminViewModel.CloseMenuCommand}"
+                behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand}"
                 x:Name="AdminScreenContainer" Background="Transparent"
                 IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
                 Converter={StaticResource EqualityConverter},

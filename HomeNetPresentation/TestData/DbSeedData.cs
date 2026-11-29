@@ -2,7 +2,7 @@
 
 namespace HomeNetPresentation.TestData
 {
-    public class DbSeedData
+    public static class DbSeedData
     {
         // Превратили свойство в метод с параметром по умолчанию (10 штук) 🛸🦾
         public static List<UserEntity> GetGeneratedUsers(int count = 5)

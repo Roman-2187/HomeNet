@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Interfaces.Services;
-using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 
 namespace HomeNetPresentation.ViewModels.ClientViews
@@ -41,10 +41,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             CurrentUser = msg.User;
         }
 
-
-      
-       
-
+        
         [RelayCommand]
         private void BackToMessenger()
         {
@@ -78,12 +75,11 @@ namespace HomeNetPresentation.ViewModels.ClientViews
                 if (verdict.IsValid)
                 {
                     _eventBus.Publish(this, new TextChanged("[СИСТЕМА]: Профиль полностью удалён."));
-                    _eventBus.Publish(this, new LogoutClient(IsAccountDeleted: true));
-
+                    _eventBus.Publish(this, new LogoutClient());
                 }
                 else
                 {
-                    _eventBus.Publish(this, new TextChanged($"[ОШИБКА ПРОФИЛЯ]: {verdict.ErrorMessage}"));
+                    _eventBus.Publish(this, new TextChanged($"[ОШИБКА ПРОФИЛЯ]: {verdict.Message}"));
                 }
             }
             finally

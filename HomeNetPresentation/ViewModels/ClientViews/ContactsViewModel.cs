@@ -4,7 +4,7 @@ using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
 using System.Collections.ObjectModel;
 using static HomeNetCore.Interfaces.ViewModels.AdminZone.IUsersTableVm;
-using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IContactsVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 using static HomeNetOrm.Interfaces.Repositories.IUserRepo;
@@ -34,6 +34,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         _eventBus.Subscribe<Inserted>(OnUserAdded);
         _eventBus.Subscribe<Deleted>(OnUserDeleted);
         _eventBus.Subscribe<ClientTabChanged>(OnClientTabChanged);
+        _eventBus.Subscribe<SoftDeleted>(OnUserSoftDeleted);
     }
 
     private void OnClientTabChanged(ClientTabChanged msg)
@@ -86,6 +87,21 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         var friendToRemove = Friends.FirstOrDefault(f => f.Id == msg.UserId);
         if (friendToRemove != null) Friends.Remove(friendToRemove);
     }
+    
+    private void OnUserSoftDeleted(SoftDeleted? msg)
+    {
+        if (msg == null) return;
+
+        var friend = Friends.FirstOrDefault(f => f.Id == msg.Id);
+        if (friend == null) return;
+
+        friend.FirstName = msg.DeletedLabel; // "Удаленный пользователь"
+        friend.LastName = null;
+        friend.PhoneNumber = null;
+        friend.Email = null;
+        friend.IsDeleted = true; // <-- Дёрнет PropertyChanged, UI и селекторы обновятся сами!
+    }
+
 
     partial void OnSelectedFriendChanged(UserEntity? value)
     {
@@ -99,6 +115,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         _eventBus.Unsubscribe<Inserted>(OnUserAdded);
         _eventBus.Unsubscribe<Deleted>(OnUserDeleted);
         _eventBus.Unsubscribe<ClientTabChanged>(OnClientTabChanged);
+        _eventBus.Unsubscribe<SoftDeleted>(OnUserSoftDeleted);
     }
 }
 

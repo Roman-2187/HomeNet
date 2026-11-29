@@ -35,6 +35,6 @@ namespace HomeNet.Models.Shared.Entity
         // --- 🔄 Единое общее время обновления ---
 
         [ObservableProperty]
-        private DateTimeOffset _updatedAt = DateTimeOffset.UtcNow;
+        public partial DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
     }
 }

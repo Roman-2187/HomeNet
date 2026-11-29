@@ -61,7 +61,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
             {
                 _logger?.Log(LogLevel.Error, $"Ошибка старта таблицы: {ex.Message}");
                 // ReSharper disable once MethodHasAsyncOverload
-                EventBus.Publish(this, new IStatusBarViewModel.TextChanged($"Ошибка старта таблицы: {ex.Message}"));
+                EventBus.Publish(this, new IStatusBarVm.TextChanged($"Ошибка старта таблицы: {ex.Message}"));
             }
         }
 

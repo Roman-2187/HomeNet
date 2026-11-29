@@ -3,8 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Interfaces.Services;
-using HomeNetCore.Interfaces.ViewModels.MainZone;
+using HomeNetOrm.Interfaces.Repositories;
 using System.Collections.ObjectModel;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IContactsVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 using static HomeNetOrm.Interfaces.Repositories.IMessageRepo;
@@ -34,6 +35,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             _eventBus.SubscribeAsync<FriendSelected>(OnFriendSelected);
             _eventBus.Subscribe<Saved>(OnMessageSaved);
             _eventBus.Subscribe<LogoutClient>(OnLogout);
+            _eventBus.Subscribe<IUserRepo.SoftDeleted>(OnFriendSoftDeleted);
         }
 
         private MessageEntity PrepareForUi(MessageEntity entity)
@@ -77,6 +79,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             State.CurrentUserId = msg.CurrentUserId;
             State.SelectedFriendId = msg.Friend.Id;
             State.SelectedFriendName = msg.Friend.FirstName ?? "Собеседник";
+            State.IsSelectedFriendDeleted = msg.Friend.IsDeleted;
             State.IsChatOpen = true;
             Messages.Clear();
 
@@ -87,12 +90,21 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             }
             catch (Exception ex)
             {
-                _eventBus.Publish(this, new IStatusBarViewModel.TextChanged($"[ОШИБКА ИСТОРИИ]: {ex.Message}"));
+                _eventBus.Publish(this, new TextChanged($"[ОШИБКА ИСТОРИИ]: {ex.Message}"));
             }
+        }
+        
+        private void OnFriendSoftDeleted(IUserRepo.SoftDeleted? msg)
+        {
+            if (msg == null || msg.Id != State.SelectedFriendId) return;
+
+            State.SelectedFriendName = msg.DeletedLabel;
+            State.IsSelectedFriendDeleted = true;
         }
 
         private void OnMessageSaved(Saved? msg)
         {
+            if (State.IsSelectedFriendDeleted) return;
             if (msg?.Message == null || State.SelectedFriendId == null) return;
 
             var isCurrentChat =
@@ -110,6 +122,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
         [RelayCommand]
         private async Task SendMessageAsync()
         {
+            
             var text = State.InputText.Trim();
             if (text.Length == 0 || State.SelectedFriendId is not { } friendId)
                 return;
@@ -119,7 +132,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             var verdict = await _messageService.SendPrivateMessageAsync(State.CurrentUserId, friendId, text);
 
             if (!verdict.IsValid)
-                _eventBus.Publish(this, new IStatusBarViewModel.TextChanged($"[ОШИБКА ЧАТА]: {verdict.ErrorMessage}"));
+                _eventBus.Publish(this, new TextChanged($"[ОШИБКА ЧАТА]: {verdict.ErrorMessage}"));
         }
 
         [RelayCommand]
@@ -136,7 +149,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             }
             else
             {
-                _eventBus.Publish(this, new IStatusBarViewModel.TextChanged($"[ОШИБКА УДАЛЕНИЯ]: {verdict.ErrorMessage}"));
+                _eventBus.Publish(this, new TextChanged($"[ОШИБКА УДАЛЕНИЯ]: {verdict.ErrorMessage}"));
             }
         }
 

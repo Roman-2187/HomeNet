@@ -3,7 +3,7 @@ using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using static HomeNet.Network.Handlers.ConnectionStatusHandler;
 using static HomeNetCore.Interfaces.ViewModels.AdminZone.IUsersTableVm;
-using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
 
 namespace HomeNetPresentation.ViewModels.MainViews
 {

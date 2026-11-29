@@ -43,7 +43,7 @@ namespace HomeNetTests
                 });
 
             // Инициализируем систему (они сами подписываются на мок шины)
-            UserViewModel userViewModel = new(loggerMock.Object, eventBusMock.Object);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Проверяем, что все подписки успешно перехвачены моком
             Assert.NotNull(navigatorOpenRegCallback);
@@ -58,7 +58,7 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка результата)
             // Проверяем, долетел ли энум Registration до свойства вью-модели пользователя
-            Assert.Equal(ClientSubTab.Registration, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Registration, userVm.ActiveClientTab);
         }
 
 
@@ -91,7 +91,7 @@ namespace HomeNetTests
                 });
 
             // Инициализируем компоненты
-            UserViewModel userViewModel = new(loggerMock.Object, eventBusMock.Object);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Проверяем, что подписки успешно перехвачены
             Assert.NotNull(navigatorOpenAuthCallback);
@@ -106,7 +106,7 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка)
             // Проверяем, что во вью-модели теперь стейт Authentication
-            Assert.Equal(ClientSubTab.Authentication, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Authentication, userVm.ActiveClientTab);
         }
 
         [Fact]
@@ -144,7 +144,7 @@ namespace HomeNetTests
                 });
 
             // Инициализируем компоненты (они внутри себя вызовут Subscribe, и наши списки заполнятся)
-            UserViewModel userViewModel = new(loggerMock.Object, eventBusMock.Object);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Создаем реальные объекты данных для отправки
             UserEntity realUser = new();
@@ -159,7 +159,7 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка результата)
             // Теперь Навигатор гарантированно обработал ивент, переключил стейт на Messenger и пнул Вью-Модель!
-            Assert.Equal(ClientSubTab.Messenger, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Messenger, userVm.ActiveClientTab);
         }
 
 

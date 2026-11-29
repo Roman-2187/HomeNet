@@ -4,7 +4,7 @@ using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Network.Handlers;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
 using Microsoft.AspNetCore.SignalR.Client;
-using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVM;
+using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVm;
 
 namespace HomeNet.Network.SignalRListeners
 {

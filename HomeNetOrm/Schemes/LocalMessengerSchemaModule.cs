@@ -30,6 +30,7 @@ namespace HomeNetOrm.Schemes
         {
             var builder = base.BuildUsersSchema();
             builder.AddColumn(u => u.IsSynced).HasDefault(0, ColumnType.Integer);
+            builder.AddColumn(u => u.IsDeleted).HasDefault(0, ColumnType.Integer); 
             builder.AddColumn(f => f.LocalCreatedAt);
             builder.AddColumn(f => f.UpdatedAt);
             return builder;

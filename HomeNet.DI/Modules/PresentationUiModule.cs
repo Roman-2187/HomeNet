@@ -22,7 +22,7 @@ namespace HomeNet.DI.Modules
         public AuthenticationViewModel AuthenticationVm { get; }
         public TerminalLogsViewModel TerminalLogsVm { get; }
         public InspectorViewModel InspectorVm { get; }
-        public AdminViewModel AdminVm { get; }
+        public AdminVm AdminVm { get; }
         public DeleteUsersViewModel DeleteUsersVm { get; }
         public ProfileViewModel ProfileVm { get; }
         public ChatViewModel ChatVm { get; }
@@ -34,7 +34,7 @@ namespace HomeNet.DI.Modules
         public MainViewModel MainVm { get; }
 
         // 🔥 НАША НОВАЯ ВЬЮМОДЕЛЬ НАСТРОЕК ЖЕЛЕЗА
-        public DeviceSettingsViewModel DeviceSettingsVm { get; }
+        public DeviceSettingsVm DeviceSettingsVm { get; }
 
        
         public PresentationUiModule(
@@ -54,15 +54,15 @@ namespace HomeNet.DI.Modules
             AuthenticationVm = new AuthenticationViewModel(services.AuthenticateService, eventBus, logger);
             TerminalLogsVm = new TerminalLogsViewModel(eventBus);
             InspectorVm = new InspectorViewModel(eventBus, logger, inspector);
-            AdminVm = new AdminViewModel(eventBus,logger);
+            AdminVm = new AdminVm(eventBus,logger);
             DeleteUsersVm = new DeleteUsersViewModel(services.DeleteService, eventBus, logger);
             ChatVm = new ChatViewModel(eventBus, services.MessageService);
             TitleBarVm = new TitleBarViewModel(eventBus, logger);
             SeedUsersVm = new SeedUsersViewModel(eventBus,logger, services.UserRepository);
             TableUsersVm = new TableUsersViewModel(eventBus,logger, services.UserRepository);
-            UserVm = new UserViewModel(logger, eventBus);
+            UserVm = new UserVm(logger, eventBus);
             ProfileVm = new ProfileViewModel(eventBus, services.ProfileService); 
-            DeviceSettingsVm = new DeviceSettingsViewModel(eventBus, logger,services.DeviceSettingsService, services.UserRepository);
+            DeviceSettingsVm = new DeviceSettingsVm(eventBus, logger,services.DeviceSettingsService, services.UserRepository);
             ContactsVm = new ContactsViewModel(eventBus);
             MainVm = new MainViewModel(logger, eventBus);
         }

@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNetCore.Enums.Navigation;
-using HomeNetCore.Interfaces.ViewModels.MainZone;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
 using HomeNetPresentation.ViewModels.MainViews;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
@@ -12,9 +11,8 @@ namespace HomeNetPresentation.ViewModels.ClientViews
 {
     /// <summary>
     /// Тотально изолированная и чистая панель пользователя HomeNet.
-    /// Больше не содержит внутри себя ссылки на другие вью-модели! 🧼
     /// </summary>
-    public partial class UserViewModel : FormViewModelBase, IUserVm, IMenuViewModel
+    public partial class UserVm : FormViewModelBase, IUserVm
     {
         private readonly ICastomLogger _logger;
 
@@ -27,14 +25,14 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         [ObservableProperty]
         public partial string CurrentUserName { get; set; } = "Авторизация...";
 
-        public UserViewModel(ICastomLogger logger, IEventBus eventBus) : base(eventBus, logger)
+        public UserVm(ICastomLogger logger, IEventBus eventBus) : base(eventBus, logger)
         {
             _logger = logger;
             EventBus.Subscribe<ClientTabChanged>(OnClientTabChanged);
         }
 
         [RelayCommand]
-        private void ToggleMenu()
+        private void OpenMenu()
         {
             IsMenuOpen = !IsMenuOpen;
             _logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");

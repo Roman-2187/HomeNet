@@ -39,7 +39,7 @@
                             VerticalContentAlignment="Center"
                             FontSize="16"
                             x:CompileBindings="False"
-                            Command="{Binding UserViewModel.ToggleMenuCommand,
+                            Command="{Binding UserViewModel.OpenMenuCommand,
                              Source={StaticResource ComponentHub}}" />
 
                     <StackPanel Grid.Column="1"

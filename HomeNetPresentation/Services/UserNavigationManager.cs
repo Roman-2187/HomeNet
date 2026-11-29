@@ -30,7 +30,7 @@ namespace HomeNetPresentation.Services
             _eventBus.Subscribe<OpenAuth>(OnOpenAuthRequested);
             _eventBus.Subscribe<OpenRegistration>(OnOpenRegistrationRequested);
             _eventBus.Subscribe<OpenProfile>(OnOpenProfileRequested);
-            _eventBus.Subscribe<BackToStart>(OnBackToStartRequested);
+            _eventBus.Subscribe<BackToStartRequest>(OnBackToStartRequested);
             _eventBus.Subscribe<BackToMessengerRequest>(OnBackToMessengerRequested);
             _eventBus.Subscribe<UserSignedIn>(OnUserAuthenticatedRequested);
             _eventBus.Subscribe<UserSignedUp>(OnUserSignedUpRequested);
@@ -73,14 +73,14 @@ namespace HomeNetPresentation.Services
             PublishCurrentState();
         }
 
-        private void OnBackToStartRequested(BackToStart msg)
+        private void OnBackToStartRequested(BackToStartRequest msg)
         {
             CurrentMainZone = MainTab.StartZone;
             CurrentClientTab = ClientSubTab.None;
             PublishCurrentState();
         }
 
-        private void OnUserAuthenticatedRequested(UserSignedIn msg)
+        private void OnUserAuthenticatedRequested(UserSignedIn? msg)
         {
             if (msg?.User == null) return;
 
@@ -90,7 +90,7 @@ namespace HomeNetPresentation.Services
             PublishCurrentState();
         }
 
-        private void OnUserSignedUpRequested(UserSignedUp msg)
+        private void OnUserSignedUpRequested(UserSignedUp? msg)
         {
             if (msg?.User == null) return;
 
@@ -132,7 +132,7 @@ namespace HomeNetPresentation.Services
             _eventBus.Unsubscribe<OpenAuth>(OnOpenAuthRequested);
             _eventBus.Unsubscribe<OpenRegistration>(OnOpenRegistrationRequested);
             _eventBus.Unsubscribe<OpenProfile>(OnOpenProfileRequested);
-            _eventBus.Unsubscribe<BackToStart>(OnBackToStartRequested);
+            _eventBus.Unsubscribe<BackToStartRequest>(OnBackToStartRequested);
             _eventBus.Unsubscribe<BackToMessengerRequest>(OnBackToMessengerRequested);
             _eventBus.Unsubscribe<UserSignedIn>(OnUserAuthenticatedRequested);
             _eventBus.Unsubscribe<UserSignedUp>(OnUserSignedUpRequested);

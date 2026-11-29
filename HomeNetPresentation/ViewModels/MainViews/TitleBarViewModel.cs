@@ -4,7 +4,7 @@ using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNetCore.Enums.Navigation;
 using static HomeNetCore.Interfaces.ViewModels.AdminZone.IAdminVm;
-using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
 using static HomeNetCore.Interfaces.ViewModels.MainZone.ITitleBarVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 
@@ -27,7 +27,7 @@ namespace HomeNetPresentation.ViewModels.MainViews
             EventBus.Subscribe<MacroZoneChanged>(OnMacroZoneChanged);
         }
 
-        #region 🎧 МЕТОД ПРИЁМА ОБРАТНОГО СИГНАЛА БЭКЕНДА 🧼
+      
 
         private void OnMacroZoneChanged(MacroZoneChanged? msg)
         {
@@ -37,21 +37,19 @@ namespace HomeNetPresentation.ViewModels.MainViews
             CurrentClientTab = msg.ActiveClientTab;
         }
 
-        #endregion
+      
 
         // 🛠️ КНОПКА: Админка
         [RelayCommand]
         private void ToggleAdminZone()
         {
-            if (CurrentMainZone != MainTab.AdminZone)
+            if (CurrentMainZone == MainTab.AdminZone)
             {
-                EventBus.Publish(this, new RequestAdminZone());
-                
-                Logger.LogInfo("нажата админка");
+                EventBus.Publish(this, new LogoutAdmin());
             }
             else
             {
-                EventBus.Publish(this, new LogoutAdmin());
+                EventBus.Publish(this, new RequestAdminZone());
             }
         }
 

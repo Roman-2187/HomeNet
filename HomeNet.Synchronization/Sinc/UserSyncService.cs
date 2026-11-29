@@ -80,7 +80,7 @@ namespace HomeNet.Synchronization.Sinc
         {
             try
             {
-                await _userRepository.DeleteByIdAsync(userId);
+                await _userRepository.SoftDeleteAsync(userId);
             }
             catch (Exception ex)
             {

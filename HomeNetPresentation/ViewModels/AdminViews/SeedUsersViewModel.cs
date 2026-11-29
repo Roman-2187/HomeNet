@@ -78,12 +78,12 @@ namespace HomeNetPresentation.ViewModels.AdminViews
                     ? $"⚔️ Дисциплина наведена! База успешно заселена. Добавлено: {addedCount} юзеров."
                     : "🔒 Сидинг отклонён: Все тестовые пользователи уже находятся в SQLite.";
 
-                EventBus.Publish(this, new IStatusBarViewModel.TextChanged(SeedStatusText));
+                EventBus.Publish(this, new IStatusBarVm.TextChanged(SeedStatusText));
             }
             catch (Exception ex)
             {
                 SeedStatusText = $"❌ Критический сбой сидинга: {ex.Message}";
-                EventBus.Publish(this, new IStatusBarViewModel.TextChanged(SeedStatusText));
+                EventBus.Publish(this, new IStatusBarVm.TextChanged(SeedStatusText));
             }
             finally
             {

@@ -45,7 +45,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         }
 
 
-        private void OnAdminTabChanged(AdminTabChanged msg)
+        private void OnAdminTabChanged(AdminTabChanged? msg)
         {
             if (msg?.ActiveTab != AdminSubTab.DeleteUsers)
             {

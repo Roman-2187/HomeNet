@@ -6,7 +6,7 @@ using HomeNet.Network.Api;
 
 namespace HomeNetServices.Identity
 {
-    public class SettingsService(
+    public class DeviceSettingsService(
         DeviceSettingsRepo deviceSettingsRepo,
         IUserApiClient apiClient,
         ICastomLogger logger)
@@ -49,10 +49,15 @@ namespace HomeNetServices.Identity
             }
         }
 
-        public Task<Guid> GetDeviceIdAsync() => Task.FromResult(ImmortalDeviceProvider.CurrentDeviceId);
+        public Task<Guid> GetDeviceIdAsync()
+        {
+            return Task.FromResult(ImmortalDeviceProvider.CurrentDeviceId);
+        }
 
-        public Guid CreateSessionIdForUser(Guid userId) =>
-            ImmortalDeviceProvider.CreateSessionIdForCurrentDevice(userId);
+        public Guid CreateSessionIdForUser(Guid userId)
+        {
+            return ImmortalDeviceProvider.CreateSessionIdForCurrentDevice(userId);
+        }
 
         public async Task<SettingsEntity?> GetCurrentSettingsAsync()
         {
@@ -96,7 +101,7 @@ namespace HomeNetServices.Identity
             }
         }
 
-        public async Task ClearSessionAsync(bool notifyServer = true)
+        public async Task ClearSessionAsync()
         {
             try
             {
@@ -104,13 +109,9 @@ namespace HomeNetServices.Identity
 
                 var settings = _cachedActiveSession;
                 if (settings == null) return;
-
-                // 1. Просим сервер удалить текущую сессию только при обычном выходе (при удалении аккаунта сервер уже всё зачистил)
-                if (notifyServer)
-                {
+                
                     await _apiClient.LogoutAsync();
-                }
-
+                    
                 // 2. Деактивируем локально в SQLite
                 settings.IsActive = false;
                 settings.UpdatedAt = DateTimeOffset.UtcNow;
@@ -121,7 +122,7 @@ namespace HomeNetServices.Identity
                 // 3. Стираем заголовок авторизации
                 _apiClient.ClearSessionHeader();
 
-                _logger.LogInfo($"[SettingsService] Сессия для UserId: {settings.UserId} деактивирована (notifyServer: {notifyServer}).");
+                _logger.LogInfo($"[SettingsService] Сессия для UserId: {settings.UserId} деактивирована.");
             }
             catch (Exception ex)
             {

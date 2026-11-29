@@ -20,7 +20,7 @@
         
         <!-- 🦾 Автоматически проваливаемся в AdminViewModel -->
         <Grid
-            DataContext="{Binding AdminViewModel}"
+            DataContext="{Binding AdminVm}"
             ColumnDefinitions="250, *">
 
           

@@ -1,6 +1,5 @@
 ﻿using HomeNet.Models.Shared.Entity;
 using HomeNet.Network.Api;
-using HomeNetCore.Enums;
 using HomeNetCore.Interfaces.Services;
 using HomeNetCore.Validation;
 using static HomeNetCore.Interfaces.Services.IRegistrationService;

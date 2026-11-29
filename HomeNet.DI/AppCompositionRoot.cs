@@ -76,7 +76,7 @@ namespace HomeNet.DI
         public TGet GetViewModel<TGet>() where TGet : class
         {
             if (typeof(TGet) == typeof(TableUsersViewModel)) return (Ui.TableUsersVm as TGet)!;
-            if (typeof(TGet) == typeof(UserViewModel)) return (Ui.UserVm as TGet)!;
+            if (typeof(TGet) == typeof(UserVm)) return (Ui.UserVm as TGet)!;
             if (typeof(TGet) == typeof(MainViewModel)) return (Ui.MainVm as TGet)!;
             if (typeof(TGet) == typeof(ChatViewModel)) return (Ui.ChatVm as TGet)!;
             if (typeof(TGet) == typeof(StatusBarViewModel)) return (Ui.StatusBarVm as TGet)!;
@@ -85,12 +85,12 @@ namespace HomeNet.DI
             if (typeof(TGet) == typeof(AuthenticationViewModel)) return (Ui.AuthenticationVm as TGet)!;
             if (typeof(TGet) == typeof(TerminalLogsViewModel)) return (Ui.TerminalLogsVm as TGet)!;
             if (typeof(TGet) == typeof(InspectorViewModel)) return (Ui.InspectorVm as TGet)!;
-            if (typeof(TGet) == typeof(AdminViewModel)) return (Ui.AdminVm as TGet)!;
+            if (typeof(TGet) == typeof(AdminVm)) return (Ui.AdminVm as TGet)!;
             if (typeof(TGet) == typeof(DeleteUsersViewModel)) return (Ui.DeleteUsersVm as TGet)!;
             if (typeof(TGet) == typeof(TitleBarViewModel)) return (Ui.TitleBarVm as TGet)!;
             if (typeof(TGet) == typeof(SeedUsersViewModel)) return (Ui.SeedUsersVm as TGet)!;
             if (typeof(TGet) == typeof(ContactsViewModel)) return (Ui.ContactsVm as TGet)!;
-            if (typeof(TGet) == typeof(DeviceSettingsViewModel)) return (Ui.DeviceSettingsVm as TGet)!;
+            if (typeof(TGet) == typeof(DeviceSettingsVm)) return (Ui.DeviceSettingsVm as TGet)!;
             if (typeof(TGet) == typeof(ProfileViewModel)) return (TGet)(object)Ui.ProfileVm;
 
             throw new ArgumentException($"Тип {typeof(TGet).Name} не найден в UI.");

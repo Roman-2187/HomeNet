@@ -21,8 +21,11 @@ namespace HomeNetServices.Identity
                 if (!apiSuccess)
                     return new ProfileVerdict(false, "Сервер отклонил запрос на удаление профиля.");
 
-                // 2. Если сервер подтвердил — удаляем запись из локальной SQLite
-                await _userRepo.DeleteByIdAsync(userId);
+              
+                
+                // 2. В локальной SQLite затираем данные, но оставляем запись для целостности чатов
+                await _userRepo.SoftDeleteAsync(userId);
+
 
                 return new ProfileVerdict(true, string.Empty);
             }

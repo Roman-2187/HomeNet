@@ -1,7 +1,7 @@
 ﻿using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Synchronization.Interfaces.Sinc;
-using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVM;
+using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVm;
 
 namespace HomeNet.Synchronization.Sinc
 {

@@ -10,7 +10,7 @@ using static HomeNetCore.Interfaces.ViewModels.MainZone.ITitleBarVm;
 
 namespace HomeNetPresentation.ViewModels.AdminViews
 {
-    public partial class AdminViewModel : MainViews.FormViewModelBase,  IMenuViewModel
+    public partial class AdminVm : MainViews.FormViewModelBase,  IMenuVm
     {
         // Локальный стейт вкладки, скопированный из факта навигатора
 
@@ -18,7 +18,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         public partial bool IsMenuOpen { get; set; } = false;
 
         [RelayCommand]
-        private void ToggleMenu()
+        private void OpenMenu ()
         {
             IsMenuOpen = !IsMenuOpen;
         }
@@ -28,6 +28,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         private void OpenProfile()
         {
         }
+       
 
 
         // 🔥 Только закрывает (для кликов мимо)
@@ -53,7 +54,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         public string SeedButtonText => ActiveTab == AdminSubTab.SeedUsers ? "Закрыть сидинг" : "Сидинг Users";
         public string InspectorButtonText => ActiveTab == AdminSubTab.EventInspector ? "Закрыть граф" : "Инспектор шины";
 
-        public AdminViewModel(IEventBus eventBus,ICastomLogger logger) : base(eventBus,logger)
+        public AdminVm(IEventBus eventBus,ICastomLogger logger) : base(eventBus,logger)
             
             
             
@@ -76,7 +77,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
             var shouldBeWide = msg.ActiveTab is AdminSubTab.EventInspector or AdminSubTab.Logger or AdminSubTab.UserTable;
 
             // Лениво пуляем приказ нашему сервису трансформации окна
-            EventBus.Publish(this, new ToggleWidescreen(shouldBeWide));
+            EventBus.Publish(this, new ToggleWidescreen());
 
             NotifyAllButtonsChanged();
         }

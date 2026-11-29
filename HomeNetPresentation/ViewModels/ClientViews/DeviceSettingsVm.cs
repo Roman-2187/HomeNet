@@ -5,8 +5,8 @@ using HomeNetCore.Interfaces.Services;
 using HomeNetCore.Interfaces.ViewModels.AdminZone;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetPresentation.ViewModels.MainViews;
-using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarViewModel;
-using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVM;
+using static HomeNetCore.Interfaces.ViewModels.MainZone.IStatusBarVm;
+using static HomeNetCore.Interfaces.ViewModels.UserZone.IDeviceSettingsVm;
 using static HomeNetCore.Interfaces.ViewModels.UserZone.IUserVm;
 using static HomeNetOrm.Interfaces.Builders.IDbContextContainer;
 
@@ -16,7 +16,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
     /// Вьюмодель экрана настроек устройства и управления активной сессией.
     /// Перехватывает события авторизации, управляет автовходом и очисткой сессии.
     /// </summary>
-    public sealed partial class DeviceSettingsViewModel : FormViewModelBase
+    public sealed partial class DeviceSettingsVm : FormViewModelBase
     {
         private readonly IDeviceSettingsService _deviceSettingsService;
         private readonly IUserRepo _userRepository;
@@ -30,7 +30,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         [ObservableProperty]
         public partial string CurrentSessionEmail { get; set; } = "Гостевой режим";
 
-        public DeviceSettingsViewModel(
+        public DeviceSettingsVm(
             IEventBus eventBus,
             ICastomLogger logger,
             IDeviceSettingsService deviceSettingsService,
@@ -92,7 +92,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
                 if (localUser != null)
                 {
                     localUser.SessionId = settings.Id;
-                    Logger.LogInfo("[AutoLogin] Сессия валидна. Генерируем событие входа для всей экосистемы SiberNet.");
+                    Logger.LogInfo("[AutoLogin] Сессия валидна. Генерируем событие входа для всей экосистемы HomeNet.");
 
                     EventBus.Publish(this, new UserSignedIn(localUser));
                     EventBus.Publish(this, new TextChanged("[AutoLogin] выполнен вход"));
@@ -140,7 +140,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
 
                 Logger.LogInfo($"[Сессия -> VM] Локальный SQLite обновлен (SessionId: {user.SessionId}). Даем отмашку синхронизатору.");
 
-                EventBus.Publish(this, new SessionPersisted(appDeviceId, user.Id));
+                EventBus.Publish(this, new SessionPersisted(user.Id));
             }
             catch (Exception ex)
             {
@@ -149,20 +149,20 @@ namespace HomeNetPresentation.ViewModels.ClientViews
         }
 
         private Task OnClientLogoutRequested(LogoutClient msg) =>
-            ClearSessionAsync("LogoutClient", notifyServer: !msg.IsAccountDeleted);
+            ClearSessionAsync("LogoutClient");
 
         private Task OnAdminLogoutRequested(IAdminVm.LogoutAdmin msg) =>
-            ClearSessionAsync("LogoutAdmin", notifyServer: true);
+            ClearSessionAsync("LogoutAdmin");
 
        
 
-        private async Task ClearSessionAsync(string source, bool notifyServer = true)
+        private async Task ClearSessionAsync(string source)
         {
             try
             {
                 Logger.LogInfo($"[Сессия -> VM] Поймали {source}. Выжигаем сохраненную сессию из настроек.");
 
-                await _deviceSettingsService.ClearSessionAsync(notifyServer: notifyServer);
+                await _deviceSettingsService.ClearSessionAsync();
                 CurrentSessionEmail = "Гостевой режим";
 
                 EventBus.Publish(this, new TextChanged("Logout"));

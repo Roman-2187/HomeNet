@@ -32,7 +32,18 @@
                         Padding="15,10">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Ellipse Width="10" Height="10"
-                                 Fill="#00FF66" VerticalAlignment="Center"/>
+                                 VerticalAlignment="Center"
+                                 Classes.offline="{Binding State.IsSelectedFriendDeleted}">
+                            <Ellipse.Styles>
+                                <Style Selector="Ellipse">
+                                    <Setter Property="Fill" Value="#00FF66"/>
+                                </Style>
+                                <Style Selector="Ellipse.offline">
+                                    <Setter Property="Fill" Value="#556677"/>
+                                </Style>
+                            </Ellipse.Styles>
+                        </Ellipse>
+
                         <TextBlock 
                             Text="{Binding State.SelectedFriendName, 
                             FallbackValue='Загрузка ...'}"
@@ -146,16 +157,26 @@
 
                
                 <!-- ⌨️ НИЖНЯЯ ЧАСТЬ: Поле ввода и кнопка -->
+                <!-- ⌨️ НИЖНЯЯ ЧАСТЬ: Поле ввода и кнопка -->
                 <Border Grid.Row="2"
                         Background="Transparent">
                     <Grid ColumnDefinitions="*, Auto" Height="45">
-                        
+        
                         <TextBox
                             Name="MessageBox" Classes="cyber-input"
                             Grid.Column="0" 
                             Text="{Binding State.InputText, Mode=TwoWay}" 
-                            PlaceholderText="Введите сообщение..." 
+                            IsEnabled="{Binding !State.IsSelectedFriendDeleted}"
                             VerticalContentAlignment="Center">
+                            <TextBox.Styles>
+                                <Style Selector="TextBox.cyber-input">
+                                    <Setter Property="PlaceholderText" Value="Введите сообщение..."/>
+                                </Style>
+                                <Style Selector="TextBox.cyber-input:disabled">
+                                    <Setter Property="PlaceholderText" Value="Аккаунт удалён — отправка недоступна"/>
+                                    <Setter Property="Opacity" Value="0.6"/>
+                                </Style>
+                            </TextBox.Styles>
                             <TextBox.KeyBindings>
                                 <KeyBinding
                                     Gesture="Enter" 
@@ -165,15 +186,16 @@
                         </TextBox>
 
                         <Button
-                            Grid.Column="1"  Classes="cyber-send-btn"
+                            Grid.Column="1" Classes="cyber-send-btn"
                             Content="ОТПРАВИТЬ"
                             Command="{Binding SendMessageCommand}"
                             IsEnabled="{Binding #MessageBox.Text,
-                            Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+            Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                             HorizontalContentAlignment="Center"
                             VerticalContentAlignment="Center" Width="120"/>
                     </Grid>
                 </Border>
+
             </Grid>
         </Border>
     </ContentControl>

@@ -88,6 +88,27 @@ namespace HomeNetOrm.Repositories.Base
                EventBus?.Publish(this, new IUserRepo.Deleted(id));
             }
         }
+        
+        public async Task SoftDeleteAsync(Guid id)
+        {
+            var now = DateTimeOffset.UtcNow;
+            const string deletedLabel = "Удаленный пользователь";
+
+            var cmd = _userSqlGenerator.GenerateSoftDelete(id, deletedLabel, now);
+
+            var rowsAffected = await AutoExceptionHandler.ExecuteThrowAsync(Logger, () =>
+                ExecuteAsync(db => db.ExecuteAsync(cmd.Sql, cmd.Params)));
+
+            if (rowsAffected > 0)
+            {
+                Logger.LogInfo($"[UserRepository] Пользователь {id} мягко удален (анонимизирован).");
+        
+                // Если IUserRepo.Updated принимает сущность, можно либо вытянуть её, 
+                // либо завести отдельное событие IUserRepo.SoftDeleted(id, deletedLabel)
+                EventBus?.Publish(this, new IUserRepo.SoftDeleted(id, deletedLabel));
+            }
+        }
+
 
         public async Task<UserEntity?> GetByIdAsync(Guid id)
         {
@@ -99,21 +120,18 @@ namespace HomeNetOrm.Repositories.Base
 
         public async Task<IEnumerable<UserEntity>> GetAllAsync()
         {
-
-           
-
             var cmd = _userSqlGenerator.GenerateSelectAll();
-
-           
-
+            
             return await AutoExceptionHandler.ExecuteThrowAsync(Logger, () =>
                 ExecuteAsync(db => db.QueryAsync<UserEntity>(cmd.Sql, cmd.Params)));
         }
 
-        public async Task<UserEntity?> GetByEmailAsync(string email) =>
-            await AutoExceptionHandler.ExecuteThrowAsync(Logger, () =>
+        public async Task<UserEntity?> GetByEmailAsync(string email)
+        {
+            return await AutoExceptionHandler.ExecuteThrowAsync(Logger, () =>
                 ExecuteAsync(db => db.QueryFirstOrDefaultAsync<UserEntity>(
                     _userSqlGenerator.GenerateSelectByEmail(email).Sql, new { Email = email })));
+        }
 
         public async Task<bool> EmailExistsAsync(string? email)
         {
