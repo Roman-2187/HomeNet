@@ -36,7 +36,7 @@ namespace HomeNetOrm.DBProviders.Base
                 }
             }
 
-            diff.ExtraColumns = expectedMap.Values.ToList();
+            diff.ExtraColumns = [.. expectedMap.Values];
             return diff;
         }
 
@@ -63,22 +63,22 @@ namespace HomeNetOrm.DBProviders.Base
 
         private static bool IsTypeCompatible(string typeA, string typeB)
         {
-            string a = typeA.ToLower();
-            string b = typeB.ToLower();
+            var a = typeA.ToLowerInvariant();
+            var b = typeB.ToLowerInvariant();
 
-            return (NumericAndBoolTypes.Any(t => a.Contains(t)) && NumericAndBoolTypes.Any(t => b.Contains(t))) ||
-                   (TextAndGuidTypes.Any(t => a.Contains(t)) && TextAndGuidTypes.Any(t => b.Contains(t))) ||
-                   (DateTimeTypes.Any(t => a.Contains(t)) && DateTimeTypes.Any(t => b.Contains(t)));
+            return (NumericAndBoolTypes.Any(a.Contains) && NumericAndBoolTypes.Any(b.Contains)) ||
+                   (TextAndGuidTypes.Any(a.Contains) && TextAndGuidTypes.Any(b.Contains)) ||
+                   (DateTimeTypes.Any(a.Contains) && DateTimeTypes.Any(b.Contains));
         }
 
         private static bool AreDefaultValuesEqual(object? expected, object? actual, bool isCreatedAt)
         {
-            string expStr = NormalizeDefaultValue(expected?.ToString() ?? string.Empty);
-            string actStr = NormalizeDefaultValue(actual?.ToString() ?? string.Empty);
+            var expStr = NormalizeDefaultValue(expected?.ToString() ?? string.Empty);
+            var actStr = NormalizeDefaultValue(actual?.ToString() ?? string.Empty);
 
             if (expStr == actStr) return true;
 
-            if (isCreatedAt && actStr.ToLower() is string lowerAct && (lowerAct.Contains("now") || lowerAct.Contains("current_timestamp")))
+            if (isCreatedAt && actStr.ToLowerInvariant() is { } lowerAct && (lowerAct.Contains("now") || lowerAct.Contains("current_timestamp")))
                 return true;
 
             return CleanPostgresTypeCasting(expStr).Equals(CleanPostgresTypeCasting(actStr), StringComparison.OrdinalIgnoreCase);
@@ -86,8 +86,8 @@ namespace HomeNetOrm.DBProviders.Base
 
         private static string NormalizeDefaultValue(string value)
         {
-            string str = value?.Trim().Trim('\'', '(', ')') ?? string.Empty;
-            return (string.IsNullOrEmpty(str) || str == "0" || str.ToLower() == "false") ? "0" : str;
+            var str = value?.Trim().Trim('\'', '(', ')') ?? string.Empty;
+            return (string.IsNullOrEmpty(str) || str == "0" || str.Equals("false", StringComparison.CurrentCultureIgnoreCase)) ? "0" : str;
         }
 
         private static string CleanPostgresTypeCasting(string value) =>

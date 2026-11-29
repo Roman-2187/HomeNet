@@ -1,8 +1,8 @@
-﻿using System.Text;
-using Dapper;
+﻿using Dapper;
 using HomeNetOrm.DBProviders.Base;
 using HomeNetOrm.Interfaces.DbInfrastructure;
 using HomeNetOrm.Models;
+using System.Text;
 
 namespace HomeNetOrm.DBProviders.Sqlite
 {
@@ -21,7 +21,7 @@ namespace HomeNetOrm.DBProviders.Sqlite
             if (string.IsNullOrEmpty(schema.TableName) || schema.Columns == null)
                 return string.Empty;
 
-            var pkColumns = schema.Columns.Where(c => c != null && c.IsPrimaryKey).ToList();
+            var pkColumns = schema.Columns.Where(c => c is { IsPrimaryKey: true }).ToList();
             var sb = new StringBuilder();
 
             // 1. Начало сборки таблицы

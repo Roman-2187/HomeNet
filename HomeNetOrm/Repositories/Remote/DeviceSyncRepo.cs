@@ -3,6 +3,7 @@ using HomeNet.Models.Shared.Entity;
 using HomeNetOrm.Generators.Remote;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetOrm.Models;
+using System.Data;
 using System.Data.Common;
 
 namespace HomeNetOrm.Repositories.Remote
@@ -32,10 +33,10 @@ namespace HomeNetOrm.Repositories.Remote
                 UpdatedAt = now
             };
 
-            SqlQueryCommand cmd = _sqlGenerator.GenerateSessionUpsert();
+            var cmd = _sqlGenerator.GenerateSessionUpsert();
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, syncData);
 
             return (await GetByIdAsync(sessionId))!;
@@ -46,10 +47,10 @@ namespace HomeNetOrm.Repositories.Remote
         /// </summary>
         public async Task<DeviceSyncEntity?> GetByIdAsync(Guid sessionId)
         {
-            SqlQueryCommand cmd = _sqlGenerator.GenerateSelectById(sessionId);
+            var cmd = _sqlGenerator.GenerateSelectById(sessionId);
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             return await db.QueryFirstOrDefaultAsync<DeviceSyncEntity>(cmd.Sql, cmd.Params);
         }
 
@@ -69,10 +70,10 @@ namespace HomeNetOrm.Repositories.Remote
                 UpdatedAt = now
             };
 
-            SqlQueryCommand cmd = _sqlGenerator.GenerateSessionInsert();
+            var cmd = _sqlGenerator.GenerateSessionInsert();
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, syncData);
 
             return (await GetByIdAsync(sessionId))!;
@@ -84,10 +85,10 @@ namespace HomeNetOrm.Repositories.Remote
         /// </summary>
         public async Task DeleteSessionAsync(Guid sessionId)
         {
-            SqlQueryCommand cmd = _sqlGenerator.GenerateDeleteById(sessionId);
+            var cmd = _sqlGenerator.GenerateDeleteById(sessionId);
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, cmd.Params);
         }
     }

@@ -9,7 +9,7 @@ namespace HomeNetOrm.Schemes
     /// </summary>
     public abstract class BaseMessengerSchemaModule
     {
-        protected readonly List<TableSchema> _schemas = new();
+        protected readonly List<TableSchema> Schemas = [];
 
         protected BaseMessengerSchemaModule()
         {
@@ -20,15 +20,15 @@ namespace HomeNetOrm.Schemes
         {
             // 1. СХЕМА ТАБЛИЦЫ ПОЛЬЗОВАТЕЛЕЙ (Users)
             var users = BuildUsersSchema();
-            _schemas.Add(users.Generate());
+            Schemas.Add(users.Generate());
 
             // 2. СХЕМА ТАБЛИЦЫ СООБЩЕНИЙ (Messages)
             var messages = BuildMessagesSchema();
-            _schemas.Add(messages.Generate());
+            Schemas.Add(messages.Generate());
 
             // 3. СХЕМА ТАБЛИЦЫ КОНТАКТОВ / ДРУЗЕЙ (Friends)
             var friends = BuildFriendsSchema();
-            _schemas.Add(friends.Generate());
+            Schemas.Add(friends.Generate());
         }
 
         protected virtual TableBuilder<UserEntity> BuildUsersSchema()
@@ -36,10 +36,10 @@ namespace HomeNetOrm.Schemes
             var builder = new TableBuilder<UserEntity>("Users");
             builder.AddColumn(u => u.Id).AsPrimaryKey();
            
-            builder.AddColumn(u => u.FirstName).HasLength(50).IsRequired();
-            builder.AddColumn(u => u.LastName).HasLength(50);
-            builder.AddColumn(u => u.PhoneNumber).HasLength(50);
-            builder.AddColumn(u => u.Email).HasLength(50).IsRequired().IsUnique();
+            builder.AddColumn(u => u.FirstName).HasLength(50).IsNullable();
+            builder.AddColumn(u => u.LastName).HasLength(50).IsNullable();
+            builder.AddColumn(u => u.PhoneNumber).HasLength(50).IsNullable();
+            builder.AddColumn(u => u.Email).HasLength(50).IsNullable().IsUnique();
             
 
           
@@ -52,9 +52,10 @@ namespace HomeNetOrm.Schemes
             builder.AddColumn(m => m.Id).AsPrimaryKey();
             builder.AddColumn(m => m.SenderId).IsRequired();
             builder.AddColumn(m => m.ReceiverId).IsRequired();
-            builder.AddColumn(m => m.Text).AsText();
+            builder.AddColumn(m => m.Text).AsText().IsNullable();
             builder.AddColumn(m => m.MediaType).AsText();
             builder.AddColumn(m => m.IsRead);
+            builder.AddColumn(m => m.IsDeleted); // <-- Сразу в обе базы
 
             // 🔥 НАШ НОВЫЙ СТАНДАРТ РАСПРЕДЕЛЕННЫХ ТАЙМСТАМПОВ
             
@@ -73,6 +74,6 @@ namespace HomeNetOrm.Schemes
             return builder;
         }
 
-        public IEnumerable<TableSchema> GetSchemas() => _schemas;
+        public IEnumerable<TableSchema> GetSchemas() => Schemas;
     }
 }

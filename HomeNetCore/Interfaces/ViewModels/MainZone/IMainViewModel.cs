@@ -6,9 +6,11 @@ namespace HomeNetCore.Interfaces.ViewModels.MainZone
     {
        
         // Системные приказы для MainWindow.xaml.cs
-        public record CloseRequest();
-        public record ToggleSize();
-        public record MinimizeRequest();
+        record CloseRequest;
+
+        record ToggleSize;
+
+        record MinimizeRequest;
 
 
     }

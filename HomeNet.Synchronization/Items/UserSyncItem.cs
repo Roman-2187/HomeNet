@@ -22,7 +22,7 @@ namespace HomeNet.Synchronization.Items
             {
                 var session = await deviceSettingsRepo.GetActiveSessionAsync();
                 if (session == null || session.Id == Guid.Empty) return;
-
+  
                 var batch = await apiClient.FetchFreshUsersAsync(session.LastUserVersion);
 
                 await userRepository.ApplySyncBatchAsync(batch.UpdatedItems);
@@ -47,7 +47,7 @@ namespace HomeNet.Synchronization.Items
         {
             foreach (var id in deletedIds)
             {
-                await userRepository.DeleteByIdAsync(id);
+                await userRepository.SoftDeleteAsync(id);
                 await deviceSettingsRepo.DeleteByUserIdAsync(id);
                 if (session?.UserId == id) session = null;
             }

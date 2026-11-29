@@ -7,5 +7,6 @@ namespace HomeNetOrm.Interfaces.Generators
     {
         SqlQueryCommand GenerateSelectByEmail(string email);
         SqlQueryCommand GenerateEmailExists(string email);
+        SqlQueryCommand GenerateSoftDelete(Guid id, string deletedName, DateTimeOffset updatedAt);
     }
 }

@@ -2,25 +2,25 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            
-             xmlns:controls="using:HomeNetAvalonia.Controls"
              xmlns:conv="using:HomeNetAvalonia.Converters"
              xmlns:enums="using:HomeNetCore.Enums.Navigation"
-             x:Class="HomeNetAvalonia.Controls.AdminMenuControl"
+             xmlns:adminControls="clr-namespace:HomeNetAvalonia.Controls.AdminControls"
+             xmlns:mainControls="clr-namespace:HomeNetAvalonia.Controls.MainControls"
+             x:Class="HomeNetAvalonia.Controls.AdminControls.AdminMenuControl"
              mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="500">
 
     <UserControl.Resources>
         <conv:EqualityConverter x:Key="EqualityConverter"/>
     </UserControl.Resources>
 
-    <!-- 🌌 Глобальный DataContext Хаба для рантайма без Code-behind -->
+    
     <ContentControl 
         DataContext="{DynamicResource ComponentHub}"
         x:CompileBindings="False">
         
         <!-- 🦾 Автоматически проваливаемся в AdminViewModel -->
         <Grid
-            DataContext="{Binding AdminViewModel}"
+            DataContext="{Binding AdminVm}"
             ColumnDefinitions="250, *">
 
           
@@ -31,16 +31,14 @@
                 <Grid RowDefinitions="Auto, *">
                     
                     <!-- 🔝 ШАПКА ПАНЕЛИ: Упакованный бургер-контрол и заголовок -->
-                    <Grid Grid.Row="0" 
-                          ColumnDefinitions="Auto, *">
-                        
-                       
-
-                         <Button Content="☰"
-                        
-                        Padding="8,3"
-                        FontSize="14"
-                        Command="{Binding  ToggleMenuCommand}" />
+                    <Grid
+                        Grid.Row="0" 
+                        ColumnDefinitions="Auto, *">
+                        <Button
+                            Content="☰"
+                            Padding="8,3"
+                            FontSize="14"
+                            Command="{Binding ToggleMenuCommand}" />
 
 
 
@@ -104,19 +102,16 @@
                             Classes="action-btn"
                             HorizontalAlignment="Stretch"
                             Margin="0,3"/>
-
-
-                        
                     </Grid> 
                    
 
                 </Grid>
             </ContentControl>
 
-               <controls:SideMenuControl 
-                         
-                          HorizontalAlignment="Stretch"
-                          VerticalAlignment="Stretch" />
+               <mainControls:SideMenuControl
+                   Grid.Column="0"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch" />
 
 
             <!-- === ПРАВАЯ ЧАСТЬ: Рабочая зона вкладок === -->
@@ -127,20 +122,14 @@
                         <Setter Property="IsVisible" Value="False"/>
                     </Style>
                 </Grid.Styles>
-
-
-    
-                    
-                    
-                 
-
+                
                 <!-- Блок А: Таблица пользователей -->
                 <ContentControl    
                     Classes="tab-content" 
                     IsVisible="{Binding ActiveTab,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:AdminSubTab.UserTable}}">
-                    <controls:UsersTableControl   />
+                    <adminControls:UsersTableControl   />
                 </ContentControl>
 
                 <!-- Блок Б: Панель Логов -->
@@ -149,7 +138,8 @@
                     IsVisible="{Binding ActiveTab,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:AdminSubTab.Logger}}">
-                    <controls:LogRenderControl
+                    
+                    <adminControls:LogRenderControl
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"/>
                 </ContentControl>
@@ -172,12 +162,13 @@
                         <Border Background="Transparent" 
                                 HorizontalAlignment="Stretch" 
                                 VerticalAlignment="Stretch">
-                            <TextBlock Text="🛠️ РАЗДЕЛ В РАЗРАБОТКЕ" 
-                                       Foreground="#FFF5546F" 
-                                       FontSize="20" 
-                                       FontWeight="Bold"
-                                       HorizontalAlignment="Center" 
-                                       VerticalAlignment="Center"/>
+                            <TextBlock
+                                Text="🛠️ РАЗДЕЛ В РАЗРАБОТКЕ" 
+                                Foreground="#FFF5546F" 
+                                FontSize="20" 
+                                FontWeight="Bold"
+                                HorizontalAlignment="Center" 
+                                VerticalAlignment="Center"/>
                         </Border>
                     </ContentControl> 
 
@@ -187,7 +178,7 @@
                     IsVisible="{Binding ActiveTab,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:AdminSubTab.EventInspector}}">
-                    <controls:InspectorViewControl/>
+                    <adminControls:InspectorViewControl/>
                 </ContentControl>
 
                 <!-- Блок Д: Модуль сидинга (Исправлено навешиванием tab-content) -->
@@ -196,9 +187,8 @@
                     IsVisible="{Binding ActiveTab,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:AdminSubTab.SeedUsers}}">
-                    <controls:SeedUsersViewControl/>
-
-                   
+                    <adminControls:SeedUsersViewControl/>
+                    
                 </ContentControl>
 
             </Grid>

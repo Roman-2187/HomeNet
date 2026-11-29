@@ -25,41 +25,44 @@ namespace HomeNetOrm.DBProviders.Postgres
             try
             {
                 // 1. Создаем/обновляем глобальную функцию инкремента версий
-                string functionSql = schemaSqlInitializer.GenerateVersionFunctionSql(translator);
+                var functionSql = schemaSqlInitializer.GenerateVersionFunctionSql(translator);
                 await ExecuteSqlAsync(connection, functionSql);
                 logger.LogInfo("[Postgres Migrator] ✅ Глобальная функция 'update_version_func' проверена.");
 
                 // 2. Адаптируем схему DeletedRecords в snake_case через твой турникет
-                var rawDeletedSchema = tableSchemas.First(s =>
+                IEnumerable<TableSchema> tableSchemata = tableSchemas as TableSchema[] ?? [.. tableSchemas];
+                var rawDeletedSchema = tableSchemata.First(s =>
                     s.TableName.Replace("\"", "").Equals("DeletedRecords", StringComparison.OrdinalIgnoreCase));
                 var snakeDeletedSchema = rawDeletedSchema.ToAdaptedSchemas().Snake;
 
-                string deletedTable = translator.FormatTable(snakeDeletedSchema);
-                string colId = translator.FormatColumnName("id");
-                string colEntityType = translator.FormatColumnName("entity_type");
-                string colDeletedAt = translator.FormatColumnName("deleted_at");
+                var deletedTable = translator.FormatTable(snakeDeletedSchema);
+                var colId = translator.FormatColumnName("id");
+                var colEntityType = translator.FormatColumnName("entity_type");
+                var colDeletedAt = translator.FormatColumnName("deleted_at");
 
                 // 3. Создаем/обновляем универсальную функцию записи в таблицу надгробий
-                string tombstoneFuncSql = $@"
-                    CREATE OR REPLACE FUNCTION log_deleted_record()
-                    RETURNS TRIGGER AS $$
-                    BEGIN
-                        INSERT INTO {deletedTable} ({colId}, {colEntityType}, {colDeletedAt})
-                        VALUES (OLD.{colId}, TG_ARGV[0], NOW())
-                        ON CONFLICT ({colId}) DO UPDATE SET {colDeletedAt} = NOW();
-                        RETURN OLD;
-                    END;
-                    $$ LANGUAGE plpgsql;";
+                var tombstoneFuncSql = $"""
+
+                                                            CREATE OR REPLACE FUNCTION log_deleted_record()
+                                                            RETURNS TRIGGER AS $$
+                                                            BEGIN
+                                                                INSERT INTO {deletedTable} ({colId}, {colEntityType}, {colDeletedAt})
+                                                                VALUES (OLD.{colId}, TG_ARGV[0], NOW())
+                                                                ON CONFLICT ({colId}) DO UPDATE SET {colDeletedAt} = NOW();
+                                                                RETURN OLD;
+                                                            END;
+                                                            $$ LANGUAGE plpgsql;
+                                        """;
                 await ExecuteSqlAsync(connection, tombstoneFuncSql);
                 logger.LogInfo("[Postgres Migrator] ✅ Функция надгробий 'log_deleted_record' проверена.");
 
                 // 4. Бежим по всем схемам таблиц
-                foreach (var schema in tableSchemas)
+                foreach (var schema in tableSchemata)
                 {
-                    if (schema == null || string.IsNullOrEmpty(schema.TableName)) continue;
+                    if (string.IsNullOrEmpty(schema.TableName)) continue;
 
                     // Проверяем по самой схеме: есть ли у таблицы отслеживание версий (колонка Version)
-                    bool hasVersionColumn = schema.Columns.Any(c =>
+                    var hasVersionColumn = schema.Columns.Any(c =>
                         c.Name.Equals("Version", StringComparison.OrdinalIgnoreCase));
 
                     if (!hasVersionColumn)
@@ -68,39 +71,43 @@ namespace HomeNetOrm.DBProviders.Postgres
                         continue;
                     }
 
-                    string cleanTableName = schema.TableName.Replace("\"", "").ToLower();
+                    var cleanTableName = schema.TableName.Replace("\"", "").ToLowerInvariant();
 
                     // --- ШАГ А: Триггер версионирования (BEFORE INSERT/UPDATE) ---
-                    string versionTriggerName = $"trg_{cleanTableName}_version";
+                    var versionTriggerName = $"trg_{cleanTableName}_version";
                     if (!await TriggerExistsAsync(connection, versionTriggerName))
                     {
                         logger.LogWarning($"[Postgres Migrator] Триггер '{versionTriggerName}' не найден. Накатываем...");
-                        string triggerSql = schemaSqlInitializer.GenerateVersionTriggerSql(schema, translator);
+                        var triggerSql = schemaSqlInitializer.GenerateVersionTriggerSql(schema, translator);
                         await ExecuteSqlAsync(connection, triggerSql);
                         logger.LogInfo($"[Postgres Migrator] ✅ Триггер '{versionTriggerName}' привязан к '{schema.TableName}'.");
                     }
 
                     // --- ШАГ Б: Триггер надгробий (AFTER DELETE) для всех версионируемых таблиц, кроме самой DeletedRecords ---
-                    if (!cleanTableName.Equals("deletedrecords", StringComparison.OrdinalIgnoreCase))
+                    if (cleanTableName.Equals("deletedrecords", StringComparison.OrdinalIgnoreCase))
                     {
-                        string deleteTriggerName = $"trg_{cleanTableName}_deleted";
-                        if (!await TriggerExistsAsync(connection, deleteTriggerName))
-                        {
-                            logger.LogWarning($"[Postgres Migrator] Триггер надгробий '{deleteTriggerName}' не найден. Накатываем...");
+                        continue;
+                    }
 
-                            var snakeSchema = schema.ToAdaptedSchemas().Snake;
-                            string quotedTable = translator.FormatTable(snakeSchema);
-                            string entityTypeArg = schema.TableName.Replace("\"", "");
+                    var deleteTriggerName = $"trg_{cleanTableName}_deleted";
+                    if (await TriggerExistsAsync(connection, deleteTriggerName))
+                    {
+                        continue;
+                    }
 
-                            string deleteTriggerSql = $@"
+                    logger.LogWarning($"[Postgres Migrator] Триггер надгробий '{deleteTriggerName}' не найден. Накатываем...");
+
+                    var snakeSchema = schema.ToAdaptedSchemas().Snake;
+                    var quotedTable = translator.FormatTable(snakeSchema);
+                    var entityTypeArg = schema.TableName.Replace("\"", "");
+
+                    var deleteTriggerSql = $@"
                                 CREATE TRIGGER {deleteTriggerName}
                                 AFTER DELETE ON {quotedTable}
                                 FOR EACH ROW EXECUTE FUNCTION log_deleted_record('{entityTypeArg}');";
 
-                            await ExecuteSqlAsync(connection, deleteTriggerSql);
-                            logger.LogInfo($"[Postgres Migrator] ✅ Триггер надгробий '{deleteTriggerName}' привязан к '{schema.TableName}'.");
-                        }
-                    }
+                    await ExecuteSqlAsync(connection, deleteTriggerSql);
+                    logger.LogInfo($"[Postgres Migrator] ✅ Триггер надгробий '{deleteTriggerName}' привязан к '{schema.TableName}'.");
                 }
             }
             catch (Exception ex)
@@ -112,7 +119,7 @@ namespace HomeNetOrm.DBProviders.Postgres
 
         private static async Task<bool> TriggerExistsAsync(DbConnection connection, string triggerName)
         {
-            using var checkCmd = connection.CreateCommand();
+            await using var checkCmd = connection.CreateCommand();
             checkCmd.CommandText = "SELECT COUNT(*) FROM pg_trigger WHERE tgname = @tgname;";
             var param = checkCmd.CreateParameter();
             param.ParameterName = "@tgname";
@@ -125,7 +132,7 @@ namespace HomeNetOrm.DBProviders.Postgres
 
         private static async Task ExecuteSqlAsync(DbConnection connection, string sql)
         {
-            using var cmd = connection.CreateCommand();
+            await using var cmd = connection.CreateCommand();
             cmd.CommandText = sql;
             await cmd.ExecuteNonQueryAsync();
         }

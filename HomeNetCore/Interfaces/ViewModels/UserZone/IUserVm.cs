@@ -1,23 +1,25 @@
 ﻿using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Enums.Navigation;
-
+using HomeNetCore.Interfaces.ViewModels.MainZone;
 namespace HomeNetCore.Interfaces.ViewModels.UserZone
 {
-    public interface IUserVm
+    public interface IUserVm: IMenuVm
     {
-
-
-        ClientSubTab ActiveClientTab { get; }
-
-        public record OpenAuth;          
+        public record OpenAuth;    
+        
         public record OpenRegistration;  
-        public record BackToStart;      
-      
-       
-      
-        public record LogoutClient;
+        
+        public record OpenProfile;
+
+        public record BackToStartRequest;   
+        
+        public sealed record BackToMessengerRequest;
+        
+        public sealed record LogoutClient;
+
  
-        public record ClientTabChanged(ClientSubTab ActiveTab);
+        public sealed record ClientTabChanged(ClientSubTab ActiveTab, UserEntity? User);
+
 
 
      

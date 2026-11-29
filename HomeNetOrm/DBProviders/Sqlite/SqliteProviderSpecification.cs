@@ -32,11 +32,11 @@ namespace HomeNetOrm.DBProviders.Sqlite
 
         public string? GetColumnFeatures(ColumnType type, bool isPk, bool isAi, object? defaultValue, bool isCreatedAt)
         {
-            var features = new List<string>();
+            List<string> features = [];
 
             if (defaultValue != null)
             {
-                string valueStr = (type == ColumnType.Varchar || type == ColumnType.DateTimeOffset) ? $"'{defaultValue}'" : defaultValue.ToString()!;
+                var valueStr = type is ColumnType.Varchar or ColumnType.DateTimeOffset ? $"'{defaultValue}'" : defaultValue.ToString()!;
                 features.Add($"DEFAULT {valueStr}");
             }
             else if (isCreatedAt)

@@ -3,18 +3,12 @@ using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Interfaces.Services;
 using HomeNetOrm.Interfaces.Repositories;
 
-namespace HomeNetServices.Services.Identity
+namespace HomeNetServices.Identity
 {
-    public class FriendService : IFriendService
+    public class FriendService(IFriendRepo friendRepository, ICastomLogger logger) : IFriendService
     {
-        private readonly IFriendRepo _friendRepository;
-        private readonly ICastomLogger _logger;
-
-        public FriendService(IFriendRepo friendRepository, ICastomLogger logger)
-        {
-            _friendRepository = friendRepository ?? throw new ArgumentNullException(nameof(friendRepository));
-            _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        }
+        private readonly IFriendRepo _friendRepository = friendRepository ?? throw new ArgumentNullException(nameof(friendRepository));
+        private readonly ICastomLogger _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
         // 🤝 Добавить пользователя в контакты
         public async Task<bool> AddFriendToUserAsync(Guid userId, Guid friendId)
@@ -31,7 +25,7 @@ namespace HomeNetServices.Services.Identity
                     UpdatedAt = DateTimeOffset.UtcNow
                 };
 
-                bool success = await _friendRepository.AddFriendAsync(friendLink);
+                var success = await _friendRepository.AddFriendAsync(friendLink);
 
                 if (success)
                 {

@@ -22,10 +22,11 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="2"
                         Padding="{TemplateBinding Padding}">
-                    <ContentPresenter x:Name="contentPresenter"
-                                      Content="{TemplateBinding Content}"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"/>
+                    <ContentPresenter 
+                        x:Name="contentPresenter"
+                        Content="{TemplateBinding Content}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
                 </Border>
             </ControlTemplate>
         </Setter>

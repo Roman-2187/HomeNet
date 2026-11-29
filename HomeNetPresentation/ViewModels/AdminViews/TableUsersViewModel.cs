@@ -1,124 +1,137 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using HomeNet.Infrastructure.Shared;
+using HomeNet.Infrastructure.Shared.Enums;
+using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
-using HomeNetCore.Interfaces.ViewModels.AdminZone;
 using HomeNetCore.Interfaces.ViewModels.MainZone;
-using HomeNetOrm.Interfaces.Builders;
 using HomeNetOrm.Interfaces.Repositories;
-using HomeNetPresentation.Services;
 using System.Collections.ObjectModel;
+using static HomeNetCore.Interfaces.ViewModels.AdminZone.IUsersTableVm;
+using static HomeNetOrm.Interfaces.Builders.IDbContextContainer;
+using static HomeNetOrm.Interfaces.Repositories.IUserRepo;
+
 
 namespace HomeNetPresentation.ViewModels.AdminViews
 {
     /// <summary>
-    /// Административная таблица пользователей SiberNet.
+    /// Административная таблица пользователей HomeNet.
     /// Благодаря сквозному конвейеру бутстраппера вычищена от локов и потоковых костылей! 🧼
     /// </summary>
-    public partial class TableUsersViewModel : FormViewModelBase<AdminNavigationManager>, IDisposable
+    public partial class TableUsersViewModel : MainViews.FormViewModelBase
     {
         private readonly IUserRepo _userRepo;
+        private readonly ICastomLogger? _logger;
+        private readonly SynchronizationContext? _uiContext = SynchronizationContext.Current;
 
-        [ObservableProperty] private ObservableCollection<UserEntity> _users = [];
+        [ObservableProperty]
+        public partial ObservableCollection<UserEntity> Users { get; set; } = [];
 
-        public TableUsersViewModel(IEventBus eventBus, IUserRepo userRepo, AdminNavigationManager navigation)
-            : base(eventBus, navigation)
+        public TableUsersViewModel(IEventBus eventBus,ICastomLogger logger ,IUserRepo userRepo)
+            : base(eventBus,logger)
         {
             _userRepo = userRepo;
-            InitializeBusSubscriptions();
+            _logger = logger;
+
+            EventBus.Subscribe<Deleted>(OnUserDeletedFromDb);
+            EventBus.Subscribe<Inserted>(OnUserAdded);
+            EventBus.Subscribe<IUserRepo.Updated>(OnUserUpdated);
+            EventBus.Subscribe<RefreshRequest>(OnRefreshRequest);
+            EventBus.Subscribe<InfrastructureReady>(OnInfrastructureReady);
         }
 
-        private void InitializeBusSubscriptions()
-        {
-           
-            _eventBus.Subscribe<IUserRepo.Deleted>(OnUserDeletedFromDb);
-            _eventBus.Subscribe<IUserRepo.Inserted>(OnUserAdded);
-            _eventBus.Subscribe<IUserRepo.Updated>(OnUserUpdated);
+        private void OnInfrastructureReady(InfrastructureReady msg) =>
+            _ = AutoExceptionHandler.ExecuteSafeAsync(_logger, InitializeDataAsync);
 
-            _eventBus.Subscribe<IUsersTableVm.RefreshRequest>(OnRefreshRequest);
-            _eventBus.Subscribe<IDbContextContainer.InfrastructureReady>(OnInfrastructureReady);
-        }
-
-        private async void OnInfrastructureReady(IDbContextContainer.InfrastructureReady msg)
-        {
-            await InitializeDataAsync();
-        }
+        private void OnRefreshRequest(RefreshRequest msg) =>
+            _ = AutoExceptionHandler.ExecuteSafeAsync(_logger, InitializeDataAsync);
 
         private async Task InitializeDataAsync()
         {
             try
             {
                 var list = await _userRepo.GetAllAsync();
-
-                // 🧼 Чистота: Запрос шел через await, возврат контекста гарантирован .NET
-                Users = new ObservableCollection<UserEntity>(list ?? []);
-
-                BroadcastRefreshed();
+                RunOnUi(() =>
+                {
+                    Users = [.. list];
+                    BroadcastRefreshed();
+                });
             }
             catch (Exception ex)
             {
-                _eventBus.Publish(this, new IStatusBarViewModel.TextChanged($"Ошибка старта таблицы: {ex.Message}"));
+                _logger?.Log(LogLevel.Error, $"Ошибка старта таблицы: {ex.Message}");
+                // ReSharper disable once MethodHasAsyncOverload
+                EventBus.Publish(this, new IStatusBarVm.TextChanged($"Ошибка старта таблицы: {ex.Message}"));
             }
         }
 
-       
-
-        private void OnUserUpdated(IUserRepo.Updated msg)
+        private void OnUserUpdated(IUserRepo.Updated? msg)
         {
             if (msg?.User == null) return;
 
-            // Никаких локов — мы на скоростной трассе UI
-            var existingUser = Users.FirstOrDefault(u => u.Id == msg.User.Id);
-            if (existingUser != null)
+            RunOnUi(() =>
             {
-                int index = Users.IndexOf(existingUser);
-                if (index >= 0)
-                {
-                    Users[index] = msg.User;
-                    BroadcastRefreshed();
-                }
-            }
+                var existingUser = Users.FirstOrDefault(u => u.Id == msg.User.Id);
+                if (existingUser == null) return;
+
+                var index = Users.IndexOf(existingUser);
+                if (index < 0) return;
+
+                Users[index] = msg.User;
+                BroadcastRefreshed();
+            });
         }
 
-        private void OnUserDeletedFromDb(IUserRepo.Deleted msg)
+        private void OnUserDeletedFromDb(Deleted? msg)
         {
-            var uiUser = Users.FirstOrDefault(u => u.Id == msg.UserId);
-            if (uiUser != null)
+            if (msg == null) return;
+
+            RunOnUi(() =>
             {
+                var uiUser = Users.FirstOrDefault(u => u.Id == msg.UserId);
+                if (uiUser == null) return;
+
                 Users.Remove(uiUser);
                 BroadcastRefreshed();
-            }
+            });
         }
 
-        private void OnUserAdded(IUserRepo.Inserted msg)
+        private void OnUserAdded(Inserted? msg)
         {
-            if (msg.User == null) return;
+            if (msg?.User == null) return;
 
-            if (!Users.Any(u => u.Id == msg.User.Id))
+            RunOnUi(() =>
             {
+                if (Users.Any(u => u.Id == msg.User.Id)) return;
+
                 Users.Add(msg.User);
                 BroadcastRefreshed();
-            }
+            });
         }
 
-        private async void OnRefreshRequest(IUsersTableVm.RefreshRequest msg)
+        private void RunOnUi(Action action)
         {
-            await InitializeDataAsync();
+            if (_uiContext != null && SynchronizationContext.Current != _uiContext)
+                _uiContext.Post(_ => action(), null);
+            else
+                action();
         }
-
-      
 
         private void BroadcastRefreshed()
         {
-            _eventBus.Publish(this, new IUsersTableVm.Refreshed([.. Users]));
+            EventBus.Publish(this, new Refreshed([.. Users]));
         }
 
         public override void Dispose()
         {
+            EventBus.Unsubscribe<Deleted>(OnUserDeletedFromDb);
+            EventBus.Unsubscribe<Inserted>(OnUserAdded);
+            EventBus.Unsubscribe<IUserRepo.Updated>(OnUserUpdated);
+            EventBus.Unsubscribe<RefreshRequest>(OnRefreshRequest);
+            EventBus.Unsubscribe<InfrastructureReady>(OnInfrastructureReady);
             base.Dispose();
-            _eventBus.Unsubscribe<IUserRepo.Deleted>(OnUserDeletedFromDb);
-            _eventBus.Unsubscribe<IUserRepo.Inserted>(OnUserAdded);
-            _eventBus.Unsubscribe<IUserRepo.Updated>(OnUserUpdated);
-            _eventBus.Unsubscribe<IUsersTableVm.RefreshRequest>(OnRefreshRequest);
         }
     }
 }
+
+

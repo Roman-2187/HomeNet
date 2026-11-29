@@ -1,7 +1,4 @@
-﻿using System.Diagnostics;
-using System.IO;
-
-namespace HomeNetOrm.Helpers
+﻿namespace HomeNetOrm.Helpers
 {
     public static class DatabasePathHelper
     {
@@ -17,7 +14,7 @@ namespace HomeNetOrm.Helpers
             Directory.CreateDirectory(DbFolder);
 
             // Формируем полный путь
-            string fullPath = Path.Combine(DbFolder, dbFileName);
+            var fullPath = Path.Combine(DbFolder, dbFileName);
 
             // Создаем файл, если его нет
             if (!File.Exists(fullPath))
@@ -28,15 +25,6 @@ namespace HomeNetOrm.Helpers
             return fullPath;
         }
     }
-
-
-        class TestMain
-        {
-          string connectionString = $"Data Source={DatabasePathHelper.GetDatabasePath("home_net.db")}";
-        }
-
-
-
 }
 
 

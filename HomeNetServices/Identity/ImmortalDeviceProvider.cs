@@ -13,12 +13,12 @@ namespace HomeNetServices.Identity
             "HomeNet",
             "device_identity.json");
 
-        private static readonly Lazy<Guid> _cachedDeviceId = new(LoadOrCreateDeviceId);
+        private static readonly Lazy<Guid> CachedDeviceId = new(LoadOrCreateDeviceId);
 
         /// <summary>
         /// Постоянный GUID текущего устройства (выживает даже при сносе локального SQLite).
         /// </summary>
-        public static Guid CurrentDeviceId => _cachedDeviceId.Value;
+        public static Guid CurrentDeviceId => CachedDeviceId.Value;
 
         /// <summary>
         /// Генерирует детерминированный SessionId для указанного пользователя на текущем устройстве.
@@ -34,8 +34,8 @@ namespace HomeNetServices.Identity
         /// </summary>
         public static Guid CreatePairSessionId(Guid deviceId, Guid userId)
         {
-            byte[] inputBytes = Encoding.UTF8.GetBytes($"{deviceId:N}:{userId:N}");
-            byte[] hashBytes = MD5.HashData(inputBytes);
+            var inputBytes = Encoding.UTF8.GetBytes($"{deviceId:N}:{userId:N}");
+            var hashBytes = MD5.HashData(inputBytes);
             return new Guid(hashBytes);
         }
 
@@ -46,7 +46,7 @@ namespace HomeNetServices.Identity
                 if (File.Exists(IdentityFilePath))
                 {
                     var json = File.ReadAllText(IdentityFilePath);
-                    var identity = (DeviceIdentity?)JsonSerializer.Deserialize(json, typeof(DeviceIdentity));
+                    var identity = JsonSerializer.Deserialize<DeviceIdentity>(json);
                     if (identity != null && identity.DeviceId != Guid.Empty)
                     {
                         return identity.DeviceId;

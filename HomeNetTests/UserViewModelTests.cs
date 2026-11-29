@@ -3,10 +3,8 @@ using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNet.Models.Shared.Entity;
 using HomeNetCore.Enums.Navigation;
 using HomeNetCore.Interfaces.ViewModels.UserZone;
-using HomeNetPresentation.Services;
-using HomeNetPresentation.ViewModels;
+using HomeNetPresentation.ViewModels.ClientViews;
 using Moq;
-using Xunit;
 using Assert = Xunit.Assert;
 
 namespace HomeNetTests
@@ -17,12 +15,12 @@ namespace HomeNetTests
         public void When_OpenRegistrationRequested_Then_UserViewModel_ShouldReceive_RegistrationTab()
         {
             // 1. ARRANGE (Подготовка окружения)
-            var eventBusMock = new Mock<IEventBus>();
-            var loggerMock = new Mock<ICastomLogger>();
+            Mock<IEventBus> eventBusMock = new();
+            Mock<ICastomLogger> loggerMock = new();
 
             // Списки для хранения колбэков, которые компоненты зарегистрируют в шине
-            Action<IUserVm.OpenRegistration> navigatorOpenRegCallback = null;
-            Action<IUserVm.ClientTabChanged> userVmTabChangedCallback = null;
+            Action<IUserVm.OpenRegistration>? navigatorOpenRegCallback = null;
+            Action<IUserVm.ClientTabChanged>? userVmTabChangedCallback = null;
 
             // Перехватываем подписку Навигатора на запрос регистрации
             eventBusMock
@@ -38,22 +36,21 @@ namespace HomeNetTests
             // и СРАЗУ перенаправляем это событие в UserViewModel, имитируя работу реального автобуса!
             eventBusMock
                 .Setup(bus => bus.Publish(It.IsAny<object>(), It.IsAny<IUserVm.ClientTabChanged>()))
-                .Callback<object, IUserVm.ClientTabChanged>((sender, msg) =>
+                .Callback<object, IUserVm.ClientTabChanged>((_, msg) =>
                 {
                     // Если Навигатор опубликовал извещение, мы мгновенно передаем его в UserVM
                     userVmTabChangedCallback?.Invoke(msg);
                 });
 
             // Инициализируем систему (они сами подписываются на мок шины)
-            var navigator = new UserNavigationManager(eventBusMock.Object, loggerMock.Object);
-            var userViewModel = new UserViewModel(loggerMock.Object, eventBusMock.Object, navigator);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Проверяем, что все подписки успешно перехвачены моком
             Assert.NotNull(navigatorOpenRegCallback);
             Assert.NotNull(userVmTabChangedCallback);
 
             // Создаем заглушку для сообщения "Хочу регистрацию" (например, от нажатия кнопки на панели)
-            var openRegMsgMock = new Mock<IUserVm.OpenRegistration>();
+            Mock<IUserVm.OpenRegistration> openRegMsgMock = new();
 
             // 2. ACT (Действие — имитируем клик/команду на регистрацию)
             // Вызываем колбэк навигатора, как будто в шину прилетела команда IUserVm.OpenRegistration
@@ -61,7 +58,7 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка результата)
             // Проверяем, долетел ли энум Registration до свойства вью-модели пользователя
-            Assert.Equal(ClientSubTab.Registration, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Registration, userVm.ActiveClientTab);
         }
 
 
@@ -69,11 +66,11 @@ namespace HomeNetTests
         public void When_OpenAuthRequested_Then_UserViewModel_ShouldReceive_AuthenticationTab()
         {
             // 1. ARRANGE (Подготовка окружения)
-            var eventBusMock = new Mock<IEventBus>();
-            var loggerMock = new Mock<ICastomLogger>();
+            Mock<IEventBus> eventBusMock = new();
+            Mock<ICastomLogger> loggerMock = new();
 
-            Action<IUserVm.OpenAuth> navigatorOpenAuthCallback = null;
-            Action<IUserVm.ClientTabChanged> userVmTabChangedCallback = null;
+            Action<IUserVm.OpenAuth>? navigatorOpenAuthCallback = null;
+            Action<IUserVm.ClientTabChanged>? userVmTabChangedCallback = null;
 
             // Перехватываем подписку Навигатора на запрос Входа
             eventBusMock
@@ -88,21 +85,20 @@ namespace HomeNetTests
             // Перенаправляем событие изменения таба из Навигатора прямо во Вью-модель
             eventBusMock
                 .Setup(bus => bus.Publish(It.IsAny<object>(), It.IsAny<IUserVm.ClientTabChanged>()))
-                .Callback<object, IUserVm.ClientTabChanged>((sender, msg) =>
+                .Callback<object, IUserVm.ClientTabChanged>((_, msg) =>
                 {
                     userVmTabChangedCallback?.Invoke(msg);
                 });
 
             // Инициализируем компоненты
-            var navigator = new UserNavigationManager(eventBusMock.Object, loggerMock.Object);
-            var userViewModel = new UserViewModel(loggerMock.Object, eventBusMock.Object, navigator);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Проверяем, что подписки успешно перехвачены
             Assert.NotNull(navigatorOpenAuthCallback);
             Assert.NotNull(userVmTabChangedCallback);
 
             // Создаем заглушку для сообщения "Хочу войти" (имитация клика по кнопке "Вход")
-            var openAuthMsgMock = new Mock<IUserVm.OpenAuth>();
+            Mock<IUserVm.OpenAuth> openAuthMsgMock = new();
 
             // 2. ACT (Действие)
             // Имитируем, что в шину прилетела команда IUserVm.OpenAuth
@@ -110,25 +106,25 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка)
             // Проверяем, что во вью-модели теперь стейт Authentication
-            Assert.Equal(ClientSubTab.Authentication, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Authentication, userVm.ActiveClientTab);
         }
 
         [Fact]
         public void When_UserSignedIn_Then_UserViewModel_ShouldReceive_MessengerTab()
         {
             // 1. ARRANGE (Подготовка окружения)
-            var eventBusMock = new Mock<IEventBus>();
-            var loggerMock = new Mock<ICastomLogger>();
+            Mock<IEventBus> eventBusMock = new();
+            Mock<ICastomLogger> loggerMock = new();
 
             // Коллекция для хранения ВСЕХ подписчиков на событие успешного входа
-            var signedInCallbacks = new List<Action<IUserVm.UserSignedIn>>();
-            Action<IUserVm.ClientTabChanged> userVmTabChangedCallback = null;
+            List<Action<IUserVm.UserSignedIn>> signedInCallbacks = [];
+            Action<IUserVm.ClientTabChanged>? userVmTabChangedCallback = null;
 
             // Универсальный перехватчик подписок на UserSignedIn. 
             // Каждый раз, когда кто-то (Навигатор или ЮзерВМ) вызывает Subscribe, мы добавляем его колбэк в список.
             eventBusMock
                 .Setup(bus => bus.Subscribe(It.IsAny<Action<IUserVm.UserSignedIn>>()))
-                .Callback<Action<IUserVm.UserSignedIn>>(action => signedInCallbacks.Add(action));
+                .Callback<Action<IUserVm.UserSignedIn>>(signedInCallbacks.Add);
 
             // Перехватываем подписку UserViewModel на изменение вкладок
             eventBusMock
@@ -139,7 +135,7 @@ namespace HomeNetTests
             // мок сразу же перенаправляет это событие во Вью-Модель
             eventBusMock
                 .Setup(bus => bus.Publish(It.IsAny<object>(), It.IsAny<object>()))
-                .Callback<object, object>((sender, msg) =>
+                .Callback<object, object>((_, msg) =>
                 {
                     if (msg is IUserVm.ClientTabChanged tabChangedMsg)
                     {
@@ -148,12 +144,11 @@ namespace HomeNetTests
                 });
 
             // Инициализируем компоненты (они внутри себя вызовут Subscribe, и наши списки заполнятся)
-            var navigator = new UserNavigationManager(eventBusMock.Object, loggerMock.Object);
-            var userViewModel = new UserViewModel(loggerMock.Object, eventBusMock.Object, navigator);
+            UserVm userVm = new(loggerMock.Object, eventBusMock.Object);
 
             // Создаем реальные объекты данных для отправки
-            var realUser = new UserEntity();
-            var realMessage = new IUserVm.UserSignedIn(realUser);
+            UserEntity realUser = new();
+            IUserVm.UserSignedIn realMessage = new(realUser);
 
             // 2. ACT (Действие)
             // Имитируем падение события UserSignedIn в шину — оповещаем ВСЕХ зарегистрированных подписчиков
@@ -164,7 +159,7 @@ namespace HomeNetTests
 
             // 3. ASSERT (Проверка результата)
             // Теперь Навигатор гарантированно обработал ивент, переключил стейт на Messenger и пнул Вью-Модель!
-            Assert.Equal(ClientSubTab.Messenger, userViewModel.ActiveClientTab);
+            Assert.Equal(ClientSubTab.Messenger, userVm.ActiveClientTab);
         }
 
 

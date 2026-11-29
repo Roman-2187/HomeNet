@@ -1,10 +1,10 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using HomeNetPresentation.ViewModels;
+using HomeNetPresentation.ViewModels.MainViews;
 using System;
 
-namespace HomeNetAvalonia.Views
+namespace HomeNetAvalonia.MainViews
 {
     public partial class MainWindow : Window
     {
@@ -12,8 +12,7 @@ namespace HomeNetAvalonia.Views
         {
             InitializeComponent();
         }
-
-
+        
         protected override void OnOpened(EventArgs e)
         {
             base.OnOpened(e);

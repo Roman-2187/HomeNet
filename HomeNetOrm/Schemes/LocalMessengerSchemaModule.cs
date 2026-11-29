@@ -1,7 +1,6 @@
 ﻿using HomeNet.Models.Shared.Entity;
 using HomeNetOrm.Builders;
 using HomeNetOrm.Enums;
-using static Dapper.SqlMapper;
 
 namespace HomeNetOrm.Schemes
 {
@@ -10,9 +9,9 @@ namespace HomeNetOrm.Schemes
     /// </summary>
     public class LocalMessengerSchemaModule : BaseMessengerSchemaModule
     {
-        public LocalMessengerSchemaModule() : base()
+        public LocalMessengerSchemaModule()
         {
-            var clientSettings = new TableBuilder<SettingsEntity>("Settings");
+            TableBuilder<SettingsEntity> clientSettings = new("Settings");
             
             clientSettings.AddColumn(s => s.Id).AsPrimaryKey(); // Единый SessionId
           
@@ -22,7 +21,7 @@ namespace HomeNetOrm.Schemes
             clientSettings.AddColumn(s => s.UpdatedAt);
             clientSettings.AddColumn(d => d.LastUserVersion);
             clientSettings.AddColumn(s => s.LastMessageVersion);
-            _schemas.Add(clientSettings.Generate());
+            Schemas.Add(clientSettings.Generate());
 
 
         }
@@ -31,6 +30,7 @@ namespace HomeNetOrm.Schemes
         {
             var builder = base.BuildUsersSchema();
             builder.AddColumn(u => u.IsSynced).HasDefault(0, ColumnType.Integer);
+            builder.AddColumn(u => u.IsDeleted).HasDefault(0, ColumnType.Integer); 
             builder.AddColumn(f => f.LocalCreatedAt);
             builder.AddColumn(f => f.UpdatedAt);
             return builder;

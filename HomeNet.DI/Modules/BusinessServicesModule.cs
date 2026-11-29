@@ -4,7 +4,6 @@ using HomeNetCore.Interfaces.Services;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetOrm.Repositories.Local;
 using HomeNetServices.Identity;
-using HomeNetServices.Services.Identity;
 using HomeNet.Network.Api;
 
 namespace HomeNet.DI.Modules
@@ -19,6 +18,8 @@ namespace HomeNet.DI.Modules
         public IDeleteService DeleteService { get; }
         public IMessageService MessageService { get; }
         public IDeviceSettingsService DeviceSettingsService { get; }
+        
+        public IProfileService ProfileService { get; }
 
         public BusinessServicesModule(
             IUserRepo userRepo,          // Нужен для чтения (кэш)
@@ -30,11 +31,12 @@ namespace HomeNet.DI.Modules
             IEventBus eventBus)
         {
             UserRepository = userRepo;
-            DeviceSettingsService = new SettingsService(deviceSettingsRepo, userApiClient, logger);        
+            DeviceSettingsService = new DeviceSettingsService(deviceSettingsRepo, userApiClient, logger);        
             RegistrationService = new RegistrationService(userApiClient);
             AuthenticateService = new AuthenticateService(userApiClient);
             DeleteService = new DeleteService(userApiClient, logger);
             MessageService = new MessageService(messageApiClient, msgRepo); // Передали API и репо для чтения
+            ProfileService = new ProfileService( userApiClient, userRepo);
 
             // Настройки устройства остаются локальными
             // Настройки устройства остаются локальными + управляют заголовком сессии в ApiClient

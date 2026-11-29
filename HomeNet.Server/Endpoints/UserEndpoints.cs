@@ -1,7 +1,7 @@
 ﻿using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
 using HomeNet.Models.Shared.Entity;
 using HomeNet.Server.Filters;
-using HomeNetOrm.Exeptions;
+using HomeNetOrm.Exceptions;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetOrm.Repositories.Remote;
 using Microsoft.AspNetCore.Mvc;
@@ -78,7 +78,7 @@ namespace HomeNet.Server.Endpoints
 
                     serverLogger.LogInfo($"[API PUSH] Регистрация пользователя '{incomingUser.Email}' (ID: {incomingUser.Id})");
 
-                    // 1. Записываем нового пользователя в PostgreSQL
+                    // 1. Записываем нового пользователя в PostgresSQL
                     await userRepository.InsertAsync(incomingUser);
 
                     // 2. Открываем сессию в таблице device_sync строго с клиентским SessionId
@@ -86,6 +86,9 @@ namespace HomeNet.Server.Endpoints
 
                     // 3. Подготавливаем безопасный ответ (без пароля)
                     incomingUser.Password = string.Empty;
+                    
+                    // 4. Оповещаем всех подключенных клиентов о новом пользователе!
+                    await hubContext.Clients.All.SendAsync("ReceiveUserSync", incomingUser);
 
                     serverLogger.LogInfo($"[API Успех] Новый пользователь '{incomingUser.FirstName}' записан. SessionId: {incomingUser.SessionId}");
                     return Results.Ok(incomingUser);
@@ -128,6 +131,7 @@ namespace HomeNet.Server.Endpoints
                     return Results.Problem("Ошибка сервера");
                 }
             });
+            
 
             // =========================================================================
             // 🔒 ЗАЩИЩЁННЫЕ РУЧКИ (Требуют живой X-Session-Id в таблице device_sync)
@@ -147,11 +151,10 @@ namespace HomeNet.Server.Endpoints
 
 
             // === [🗑️ DELETE ПОЛЬЗОВАТЕЛЯ] ===
-            protectedGroup.MapDelete("/{id:guid}", async (HttpContext httpContext, Guid id) =>
+            protectedGroup.MapDelete("/{id:guid}", async (HttpContext httpContext, Guid id, IHubContext<ServerChatHub> hubContext) =>
             {
                 var session = (DeviceSyncEntity)httpContext.Items["CurrentSession"]!;
 
-                // Удалять аккаунт может только сам владелец текущей активной сессии
                 if (session.UserId != id)
                 {
                     serverLogger.LogWarning($"[API DELETE] Попытка чужого удаления: сессия {session.UserId} пытается удалить {id}!");
@@ -159,10 +162,14 @@ namespace HomeNet.Server.Endpoints
                 }
 
                 await userRepository.DeleteByIdAsync(id);
-                await deviceSyncRepository.DeleteSessionAsync(session.Id);
+
+                // Рассылаем всем подключённым клиентам, что юзер удалён!
+                await hubContext.Clients.All.SendAsync("ReceiveUserDeleted", id);
+
                 serverLogger.LogInfo($"[API DELETE] Пользователь {id} успешно удалён.");
                 return Results.Ok(new { Success = true });
             });
+
 
 
 
@@ -186,6 +193,6 @@ namespace HomeNet.Server.Endpoints
 
         }
 
-        public record LoginRequest(string Email, string Password, Guid SessionId = default);
+        private record LoginRequest(string Email, string Password, Guid SessionId = default);
     }
 }

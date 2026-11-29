@@ -4,11 +4,11 @@ using HomeNetOrm.Builders;
 namespace HomeNetOrm.Schemes
 {
     /// <summary>
-    /// 🌐 УДАЛЕННЫЙ МОДУЛЬ СХЕМ (Для PostgreSQL): Общие таблицы с триггерами версий + курсор девайсов + версионируемая таблица надгробий
+    /// 🌐 УДАЛЕННЫЙ МОДУЛЬ СХЕМ (Для PostgresSQL): Общие таблицы с триггерами версий + курсор девайсов + версионируемая таблица надгробий
     /// </summary>
     public class RemoteMessengerSchemaModule : BaseMessengerSchemaModule
     {
-        public RemoteMessengerSchemaModule() : base()
+        public RemoteMessengerSchemaModule()
         {
            
 
@@ -23,7 +23,7 @@ namespace HomeNetOrm.Schemes
             deviceSync.AddColumn(d => d.CreatedAt);
             deviceSync.AddColumn(d => d.UpdatedAt);
 
-            _schemas.Add(deviceSync.Generate());
+            Schemas.Add(deviceSync.Generate());
 
 
             // 2. Серверная таблица надгробий (Tombstones) с отслеживанием версий
@@ -35,7 +35,7 @@ namespace HomeNetOrm.Schemes
             deletedRecords.AddColumn(d => d.DeletedAt).IsRequired();
             deletedRecords.AddColumn(d => d.Version);
 
-            _schemas.Add(deletedRecords.Generate());
+            Schemas.Add(deletedRecords.Generate());
         }
 
         protected override TableBuilder<UserEntity> BuildUsersSchema()

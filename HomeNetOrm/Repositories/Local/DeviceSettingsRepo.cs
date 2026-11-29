@@ -3,6 +3,7 @@ using HomeNet.Models.Shared.Entity;
 using HomeNetOrm.Generators.Local;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetOrm.Models;
+using System.Data;
 using System.Data.Common;
 
 namespace HomeNetOrm.Repositories.Local
@@ -22,8 +23,8 @@ namespace HomeNetOrm.Repositories.Local
         {
             var cmd = _sqlGenerator.GenerateSelectActiveSession();
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             return await db.QueryFirstOrDefaultAsync<SettingsEntity>(cmd.Sql, cmd.Params);
         }
 
@@ -31,8 +32,8 @@ namespace HomeNetOrm.Repositories.Local
         {
             var cmd = _sqlGenerator.GenerateSelectById();
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             return await db.QueryFirstOrDefaultAsync<SettingsEntity>(cmd.Sql, new { Id = sessionId });
         }
 
@@ -42,18 +43,18 @@ namespace HomeNetOrm.Repositories.Local
 
             var cmd = _sqlGenerator.GenerateSelectByEmail();
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             return await db.QueryFirstOrDefaultAsync<SettingsEntity>(cmd.Sql, new { Email = email.Trim() });
         }
 
         public async Task SaveSettingsAsync(SettingsEntity settings)
         {
             if (settings == null) throw new ArgumentNullException(nameof(settings));
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
 
-            if (settings.LastUserVersion == 0 && settings.LastMessageVersion == 0 && !string.IsNullOrWhiteSpace(settings.Email))
+            if (settings is { LastUserVersion: 0, LastMessageVersion: 0 } && !string.IsNullOrWhiteSpace(settings.Email))
             {
                 var existing = await GetByEmailAsync(settings.Email);
                 if (existing != null)
@@ -70,7 +71,7 @@ namespace HomeNetOrm.Repositories.Local
             }
 
             settings.UpdatedAt = DateTimeOffset.UtcNow;
-            SqlQueryCommand insertCmd = _sqlGenerator.GenerateInsertOrUpdate();
+            var insertCmd = _sqlGenerator.GenerateInsertOrUpdate();
             await db.ExecuteAsync(insertCmd.Sql, settings);
         }
 
@@ -78,8 +79,8 @@ namespace HomeNetOrm.Repositories.Local
         {
             var cmd = _sqlGenerator.GenerateUpdateLastUserVersion(userId, newVersion);
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, cmd.Params);
         }
 
@@ -87,8 +88,8 @@ namespace HomeNetOrm.Repositories.Local
         {
             var cmd = _sqlGenerator.GenerateUpdateLastMessageVersion(userId, newVersion);
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, cmd.Params);
         }
 
@@ -96,8 +97,8 @@ namespace HomeNetOrm.Repositories.Local
         {
             var cmd = _sqlGenerator.GenerateDeleteByUserId(userId);
 
-            using var db = _connectionFactory();
-            if (db.State != System.Data.ConnectionState.Open) await db.OpenAsync();
+            await using var db = _connectionFactory();
+            if (db.State != ConnectionState.Open) await db.OpenAsync();
             await db.ExecuteAsync(cmd.Sql, cmd.Params);
         }
     }

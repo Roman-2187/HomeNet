@@ -1,6 +1,8 @@
 ﻿using HomeNetCore.Interfaces.ViewModels.UserZone;
-using HomeNetPresentation.ViewModels;
 using HomeNetPresentation.ViewModels.AdminViews;
+using HomeNetPresentation.ViewModels.ClientViews;
+using HomeNetPresentation.ViewModels.ClientViews.Chat;
+using HomeNetPresentation.ViewModels.MainViews;
 
 namespace HomeNet.DI
 {
@@ -21,15 +23,17 @@ namespace HomeNet.DI
 
         public AuthenticationViewModel AuthenticationViewModel => GetViewModelSafe<AuthenticationViewModel>();
         public RegistrationViewModel RegistrationViewModel => GetViewModelSafe<RegistrationViewModel>();
-        public AdminViewModel AdminViewModel => GetViewModelSafe<AdminViewModel>();
+        public AdminVm AdminVm => GetViewModelSafe<AdminVm>();
         // Было: public UserViewModel UserProfileViewModel => GetViewModelSafe<UserViewModel>();
         // Стало:
-        public IUserVm UserViewModel => GetViewModelSafe<UserViewModel>();
+        public IUserVm UserViewModel => GetViewModelSafe<UserVm>();
 
         // 🔥 ВОТ ЭТОГО НЕ ХВАТАЛО! Добавляем модель списка контактов в локатор
         public ContactsViewModel ContactsViewModel => GetViewModelSafe<ContactsViewModel>();
 
         public ChatViewModel ChatViewModel => GetViewModelSafe<ChatViewModel>();
+        
+        public ProfileViewModel ProfileViewModel => GetViewModelSafe<ProfileViewModel>();
 
 
         public TableUsersViewModel TableUsersViewModel => GetViewModelSafe<TableUsersViewModel>();

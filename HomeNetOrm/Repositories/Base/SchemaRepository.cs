@@ -4,7 +4,6 @@ using HomeNetOrm.DBProviders.Base;
 using HomeNetOrm.Interfaces;
 using HomeNetOrm.Interfaces.DbInfrastructure;
 using HomeNetOrm.Models;
-using HomeNetOrm.Schemes;
 using System.Data;
 using System.Data.Common;
 
@@ -33,7 +32,7 @@ namespace HomeNetOrm.Repositories.Base
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger));
 
-            _dbName = _dbConnection.GetType().Name.Contains("NpgsqlConnection") ? "PostgreSQL" : "SQLite";
+            _dbName = _dbConnection.GetType().Name.Contains("NpgsqlConnection") ? "PostgresSQL" : "SqLite";
         }
 
         public async Task InitializeAsync()
@@ -42,11 +41,11 @@ namespace HomeNetOrm.Repositories.Base
 
             // 🌟 LINQ-фильтрация: Убираем из цепочки весь мусор, null-объекты и пустые схемы одной декларативной строкой
             var validSchemas = _tableSchemas
-                .Where(s => s != null && !string.IsNullOrEmpty(s.TableName))
+                .Where(s => !string.IsNullOrEmpty(s.TableName))
                 .Select(s => (Raw: s, Adapted: s.ToAdaptedSchemas()))
                 .Where(x => x.Adapted?.Snake?.TableName != null && x.Adapted?.Camel?.TableName != null);
 
-            foreach (var (raw, adapted) in validSchemas)
+            foreach ((var raw, var adapted) in validSchemas)
             {
                 var camelName = adapted.Camel.TableName;
                 var snakeSchema = adapted.Snake;
@@ -99,7 +98,7 @@ namespace HomeNetOrm.Repositories.Base
 
             if (_dbConnection.State != ConnectionState.Open) await _dbConnection.OpenAsync();
 
-            string createTableSql = _schemaSqlInitializer.GenerateCreateTableSql(snakeSchema);
+            var createTableSql = _schemaSqlInitializer.GenerateCreateTableSql(snakeSchema);
             await _dbConnection.ExecuteAsync(createTableSql);
 
             if (await TableExistsAsync(snakeSchema.TableName))
@@ -116,7 +115,7 @@ namespace HomeNetOrm.Repositories.Base
             var expectedSchemaRaw = await _schemaProvider.GetActualTableSchemaAsync(snakeSchema.TableName);
 
             // Guard Clause: Проверка поврежденной или пустой схемы
-            if (expectedSchemaRaw?.Columns == null || expectedSchemaRaw.Columns.Count == 0 || !expectedSchemaRaw.Columns.Any(c => c != null && c.IsPrimaryKey))
+            if (expectedSchemaRaw?.Columns == null || expectedSchemaRaw.Columns.Count == 0 || !expectedSchemaRaw.Columns.Any(c => c.IsPrimaryKey))
             {
                 _logger.LogError($"[{_dbName} ❌ ИНИЦИАЛИЗАТОР] Сверка структуры для таблицы '{camelTableName}' пропущена, так как схема в БД повреждена или пуста.");
                 return;
@@ -125,7 +124,7 @@ namespace HomeNetOrm.Repositories.Base
             // 1. Быстрый и чистый вызов статического компарера
             var diff = SchemaComparer.Compare(expectedSchemaRaw, snakeSchema);
 
-            if (diff == null || diff.IsIdentical)
+            if (diff.IsIdentical)
             {
                 _logger.LogInfo($"[{_dbName}] ✅ Структура таблицы '{camelTableName}' в полном порядке.");
                 return;

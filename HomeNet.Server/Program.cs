@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace HomeNet.Server
 {
-    public partial class Program
+    public abstract partial class Program
     {
         private static async Task Main(string[] args)
         {
@@ -39,21 +39,21 @@ namespace HomeNet.Server
                 .AddJsonFile(localSecretsPath, optional: true, reloadOnChange: true)
                 .AddJsonFile("secrets.json", optional: true, reloadOnChange: true);
 
-            string postgresConn = builder.Configuration["PostgresConnection"]
-                ?? throw new InvalidOperationException("В secrets.json отсутствует PostgresConnection");
+            var postgresConn = builder.Configuration["PostgresConnection"]
+                               ?? throw new InvalidOperationException("В secrets.json отсутствует PostgresConnection");
 
 
-            // 2. Создаем движок для PostgreSQL
-            var postgresEngine = new SiberNetDbEngine(DbEngineType.PostgreSQLServer, postgresConn, serverSchemas, serverLogger);
+            // 2. Создаем движок для PostgresSQL
+            var postgresEngine = new DbEngine(DbEngineType.PostgreSQLServer, postgresConn, serverSchemas, serverLogger);
 
             // 🔥 3. Инициализируем фабрику репозиториев БЕЗ шины событий (null)
             postgresEngine.InitializeRepositories(null);
 
             // 🔥 4. Достаем готовые репозитории из фабрики
-            IMessageRepo messageRepository = postgresEngine.Repositories.GetRepository<IMessageRepo>();
-            IUserRepo userRepository = postgresEngine.Repositories.GetRepository<IUserRepo>();
-            DeviceSyncRepo deviceSyncRepository = postgresEngine.Repositories.GetRepository<DeviceSyncRepo>();
-            DeletedRecordRepository deletedRecordRepository = postgresEngine.Repositories.GetRepository<DeletedRecordRepository>();
+            var messageRepository = postgresEngine.Repositories.GetRepository<IMessageRepo>();
+            var userRepository = postgresEngine.Repositories.GetRepository<IUserRepo>();
+            var deviceSyncRepository = postgresEngine.Repositories.GetRepository<DeviceSyncRepo>();
+            var deletedRecordRepository = postgresEngine.Repositories.GetRepository<DeletedRecordRepository>();
 
             // 🔥 5. РЕГИСТРИРУЕМ ЗАВИСИМОСТИ И ФИЛЬТР АВТОРИЗАЦИИ В DI ASP.NET CORE:
             builder.Services.AddSingleton(userRepository);
@@ -104,7 +104,7 @@ namespace HomeNet.Server
                 await Groups.AddToGroupAsync(Context.ConnectionId, userId);
             }
 
-            // 🔥 РУКОПОЖАТИЕ SIBERNET:
+            // 🔥 РУКОПОЖАТИЕ HomeNet:
             await Clients.Caller.SendAsync("ReceiveServerReady");
 
             await base.OnConnectedAsync();

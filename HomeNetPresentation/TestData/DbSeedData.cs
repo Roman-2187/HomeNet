@@ -2,7 +2,7 @@
 
 namespace HomeNetPresentation.TestData
 {
-    public class DbSeedData
+    public static class DbSeedData
     {
         // Превратили свойство в метод с параметром по умолчанию (10 штук) 🛸🦾
         public static List<UserEntity> GetGeneratedUsers(int count = 5)
@@ -26,7 +26,7 @@ namespace HomeNetPresentation.TestData
             var generatedUsers = new List<UserEntity>();
 
             // Цикл теперь крутится ровно столько раз, сколько ты попросишь
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 var fName = firstNames[i % firstNames.Length];
                 var lName = lastNames[i % lastNames.Length];
