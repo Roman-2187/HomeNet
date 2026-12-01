@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:adminControls="using:AdminApp.Controls.AdminControls"
              x:Class="AdminApp.Controls.MainControl">
     <ContentControl 
         Classes="CyberpunkContainer"
@@ -10,5 +11,6 @@
         CornerRadius="3"
         Padding="0"
         Margin="0">
+        <adminControls:AdminMenuControl />
     </ContentControl>
 </UserControl>

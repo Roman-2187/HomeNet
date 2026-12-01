@@ -4,7 +4,11 @@
     <option name="projectPerEditor">
       <map>
         <entry key="AdminApp/App.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="AdminApp/Controls/AdminControls/AdminMenuControl.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="AdminApp/Controls/AdminControls/LogRenderControl.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="AdminApp/Controls/AdminMenuControl.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="AdminApp/Controls/MainControl.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="AdminApp/Controls/SideMenuControl.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="AdminApp/MainWindow.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/App.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/AdminMenuControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
