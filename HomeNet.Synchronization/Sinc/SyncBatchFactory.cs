@@ -21,47 +21,44 @@ namespace HomeNet.Synchronization.Sinc
             _eventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
-            _eventBus.Subscribe<SessionPersisted>(OnSessionPersisted);
+            _eventBus.SubscribeAsync<SessionPersisted>(OnSessionPersisted);
         }
 
         private async Task RunAllAsync(CancellationToken ct = default)
         {
-            if (!await _lock.WaitAsync(0, ct))
+            if (await _lock.WaitAsync(0, ct))
             {
-                
-                return;
-            }
-
-            try
-            {
-                _logger.LogInfo("=== [SyncFactory] ЗАПУСК ПАКЕТНОЙ СИНХРОНИЗАЦИИ ===");
-
-                foreach (var item in _items)
+                try
                 {
-                    await item.PullAsync(ct);
-                    await item.PushAsync(ct);
-                }
+                    _logger.LogInfo("=== [SyncFactory] ЗАПУСК ПАКЕТНОЙ СИНХРОНИЗАЦИИ ===");
 
-                _logger.LogInfo("=== [SyncFactory] ПАКЕТНАЯ СИНХРОНИЗАЦИЯ ЗАВЕРШЕНА ===");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"[SyncFactory] Критический сбой: {ex.Message}");
-            }
-            finally
-            {
-                _lock.Release();
+                    foreach (var item in _items)
+                    {
+                        await item.PullAsync(ct);
+                        await item.PushAsync(ct);
+                    }
+
+                    _logger.LogInfo("=== [SyncFactory] ПАКЕТНАЯ СИНХРОНИЗАЦИЯ ЗАВЕРШЕНА ===");
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError($"[SyncFactory] Критический сбой: {ex.Message}");
+                }
+                finally
+                {
+                    _lock.Release();
+                }
             }
         }
 
-        private async void OnSessionPersisted(SessionPersisted e)
+        private async Task OnSessionPersisted(SessionPersisted e)
         {
             await RunAllAsync();
         }
 
         public void Dispose()
         {
-            _eventBus.Unsubscribe<SessionPersisted>(OnSessionPersisted);
+            _eventBus.UnsubscribeAsync<SessionPersisted>(OnSessionPersisted);
             _lock.Dispose();
         }
     }

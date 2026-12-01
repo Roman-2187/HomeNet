@@ -12,7 +12,6 @@
     <UserControl.Resources>
         <conv:EqualityConverter x:Key="EqualityConverter"/>
     </UserControl.Resources>
-
     
     <ContentControl 
         DataContext="{DynamicResource ComponentHub}"

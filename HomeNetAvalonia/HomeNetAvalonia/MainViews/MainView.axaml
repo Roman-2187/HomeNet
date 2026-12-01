@@ -11,11 +11,12 @@
               MinWidth="800" MinHeight="600" >
 
     <!-- 👑 ВОЗВРАЩАЕМ ТВОЙ СТАРЫЙ ПУЛЕНЕПРОБИВАЕМЫЙ ОБВЕС КОРПУСА -->
-     <ContentControl Classes="CyberpunkContainer" DataContext="{DynamicResource ComponentHub}"
-        CornerRadius="3"
-        Padding="0"
-        Margin="0"
-       >
+     <ContentControl 
+         Classes="CyberpunkContainer"
+         DataContext="{DynamicResource ComponentHub}"
+         CornerRadius="3"
+         Padding="0"
+         Margin="0">
         
         <Grid x:Name="MainGrid" RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,9">
 
@@ -24,9 +25,11 @@
             <!-- ========================================= -->
             <!-- Накатываем беспроводной перетаскиватель окон ,
             behaviors:WindowDragBehavior.EnableDrag="True" -->
-            <Grid Grid.Row="0" Grid.ColumnSpan="2"  Background="#15000000"
-                  behaviors:WindowDragBehavior.EnableDrag="True" ColumnDefinitions="Auto,*,Auto">
-
+            <Grid 
+                Grid.Row="0" Grid.ColumnSpan="2"
+                Background="#15000000"
+                behaviors:WindowDragBehavior.EnableDrag="True"
+                ColumnDefinitions="Auto,*,Auto">
                 <!-- НАЗВАНИЕ ПРИЛОЖЕНИЯ (Левая часть шапки) -->
                 <TextBlock
                     Grid.Column="0"
@@ -47,8 +50,7 @@
                 <!-- СИСТЕМНЫЕ КНОПКИ ОКНА (Правая часть шапки) -->
                 <mainControls:SystemButtons
                     Grid.Column="2"
-                    VerticalAlignment="Center"
-                    />
+                    VerticalAlignment="Center"/>
             </Grid>
 
             <!-- ================================================ -->
@@ -62,24 +64,19 @@
                 HorizontalAlignment="Stretch" 
                 VerticalAlignment="Stretch"/>
 
-<!-- ============================================================ -->
-<!-- 📡 СТАТУС-БАР ПРИЛОЖЕНИЯ (Ряд 2) -->
-<!-- ============================================================ -->
-<Border
-    Grid.Row="2"
-    Background="Transparent"
-    Grid.ColumnSpan="2" Grid.Column="0">
- 
-
-    <mainControls:StatusBarControl
-        Height="40" 
-        x:CompileBindings="False"
-        DataContext="{Binding Source={StaticResource ComponentHub},
-        Path=StatusBarViewModel}"/>
-</Border>
-
-
+        <!-- ============================================================ -->
+        <!-- 📡 СТАТУС-БАР ПРИЛОЖЕНИЯ (Ряд 2) -->
+        <!-- ============================================================ -->
+        <Border
+            Grid.Row="2"
+            Background="Transparent"
+            Grid.ColumnSpan="2" Grid.Column="0">
+            <mainControls:StatusBarControl
+                Height="40" 
+                x:CompileBindings="False"
+                DataContext="{Binding Source={StaticResource ComponentHub},
+                Path=StatusBarViewModel}"/>
+        </Border>
         </Grid>
-        
     </ContentControl>
 </UserControl>

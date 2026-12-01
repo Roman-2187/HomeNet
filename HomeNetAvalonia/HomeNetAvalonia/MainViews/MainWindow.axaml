@@ -6,14 +6,11 @@
         mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
         x:Class="HomeNetAvalonia.MainViews.MainWindow"
         Width="1000" Height="600" 
-      
         WindowDecorations="None"
         ExtendClientAreaToDecorationsHint="True"
         TransparencyLevelHint="Transparent"
         Background="{x:Null}"
-        WindowStartupLocation="CenterScreen"
-        
-        >
+        WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <!-- Регистрируем конвертер локально -->
@@ -38,14 +35,8 @@
 
     <!-- Единый контейнер, который заполняет всё окно -->
     <Border Background="Transparent" 
-           
-            
-            
-           
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch">
-        
         <views:MainView />
-        
     </Border>
 </Window>
