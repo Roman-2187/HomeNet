@@ -38,7 +38,7 @@
                             Content="☰"
                             Padding="8,3"
                             FontSize="14"
-                            Command="{Binding ToggleMenuCommand}" />
+                            Command="{Binding OpenMenuCommand}" />
 
 
 
@@ -145,32 +145,15 @@
                 </ContentControl>
 
                  <!-- Блок В: Удаление пользователей (Исправлено навешиванием tab-content) -->
-               <!--  <ContentControl
+                <ContentControl
                     Classes="tab-content" 
                     IsVisible="{Binding ActiveTab,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:AdminSubTab.DeleteUsers}}">
-                    <controls:DeleteUsersControl/>
-                </ContentControl> -->
+                    <adminControls:DeleteUsersControl/>
+                </ContentControl> 
 
-               <ContentControl
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.DeleteUsers}}">
-    
-                        <Border Background="Transparent" 
-                                HorizontalAlignment="Stretch" 
-                                VerticalAlignment="Stretch">
-                            <TextBlock
-                                Text="🛠️ РАЗДЕЛ В РАЗРАБОТКЕ" 
-                                Foreground="#FFF5546F" 
-                                FontSize="20" 
-                                FontWeight="Bold"
-                                HorizontalAlignment="Center" 
-                                VerticalAlignment="Center"/>
-                        </Border>
-                    </ContentControl> 
+               
 
                 <!-- Блок Г: Инспектор шины событий (Исправлено навешиванием tab-content) -->
                 <ContentControl

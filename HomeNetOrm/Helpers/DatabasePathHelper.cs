@@ -2,21 +2,22 @@
 {
     public static class DatabasePathHelper
     {
-        // Базовый путь к папке с .exe
-        private static readonly string BasePath = AppDomain.CurrentDomain.BaseDirectory;
+        private static readonly string AppDataRoot = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "HomeNet");
 
-        // Фиксированная папка для БД
-        private static readonly string DbFolder = Path.Combine(BasePath, "BD");
+#if DEBUG
+        private static readonly string DbFolder = Path.Combine(AppDataRoot, "BD_Debug");
+#else
+        private static readonly string DbFolder = Path.Combine(AppDataRoot, "BD_Release");
+#endif
 
         public static string GetDatabasePath(string dbFileName)
         {
-            // Создаем папку, если её нет
             Directory.CreateDirectory(DbFolder);
 
-            // Формируем полный путь
             var fullPath = Path.Combine(DbFolder, dbFileName);
 
-            // Создаем файл, если его нет
             if (!File.Exists(fullPath))
             {
                 File.Create(fullPath).Dispose();

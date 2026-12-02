@@ -1,23 +1,33 @@
+using AdminApp.DI;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using HomeNetOrm.Helpers;
 
-namespace AdminApp;
-
-public partial class App : Application
+namespace AdminApp
 {
-    public override void Initialize()
+    public partial class App : Application
     {
-        AvaloniaXamlLoader.Load(this);
-    }
-
-    public override void OnFrameworkInitializationCompleted()
-    {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        public override void Initialize()
         {
-            desktop.MainWindow = new MainWindow();
+            AvaloniaXamlLoader.Load(this);
         }
 
-        base.OnFrameworkInitializationCompleted();
+        public override void OnFrameworkInitializationCompleted()
+        { 
+            var dbPath = DatabasePathHelper.GetDatabasePath("admin_cache.db");
+            AdminCompositionRoot.Initialize("http://localhost:5000", $"Data Source={dbPath}");
+
+            
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                desktop.MainWindow = new MainWindow();
+            }
+        
+           
+
+
+            base.OnFrameworkInitializationCompleted();
+        }
     }
 }

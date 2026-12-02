@@ -2,9 +2,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="AdminApp.Controls.SideMenuControl"
              x:CompileBindings="False">
-  <ContentControl 
+  <ContentControl> 
      
-   >
+   
      
      <!-- 🔥 Проваливаемся в ContactsViewModel -->
      <Grid  >

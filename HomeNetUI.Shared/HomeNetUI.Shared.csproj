@@ -17,4 +17,8 @@
     <ItemGroup>
       <ProjectReference Include="..\HomeNetAvalonia\HomeNetAvalonia\HomeNetAvalonia.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Controls\" />
+    </ItemGroup>
 </Project>
