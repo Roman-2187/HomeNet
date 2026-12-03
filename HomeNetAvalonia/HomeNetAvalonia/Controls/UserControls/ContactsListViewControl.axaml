@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:clientViews="clr-namespace:HomeNetPresentation.ViewModels.ClientViews;assembly=HomeNetPresentation"
              xmlns:mainControls="clr-namespace:HomeNetAvalonia.Controls.MainControls"
+             xmlns:controls="clr-namespace:HomeNetUI.Shared.Controls;assembly=HomeNetUI.Shared"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="500"
              x:Class="HomeNetAvalonia.Controls.UserControls.ContactsListViewControl"
              x:DataType="clientViews:ContactsViewModel">
@@ -109,7 +110,7 @@
             </ListBox>
         </Grid>
 
-        <mainControls:SideMenuControl HorizontalAlignment="Stretch"
+        <controls:SideMenuControl HorizontalAlignment="Stretch"
                                       VerticalAlignment="Stretch" />
     </Grid>
     </ContentControl>

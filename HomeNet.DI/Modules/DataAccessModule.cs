@@ -7,7 +7,6 @@ using HomeNet.Network.SignalRListeners;
 using HomeNet.Synchronization.Interfaces.Sinc;
 using HomeNet.Synchronization.Items;
 using HomeNet.Synchronization.Sinc;
-using HomeNetCore.Interfaces.Diagnostics;
 using HomeNetOrm.Infrastructure;
 using HomeNetOrm.Interfaces.Builders;
 using HomeNetOrm.Interfaces.Repositories;
@@ -39,7 +38,7 @@ namespace HomeNet.DI.Modules
         public DataAccessModule(
             string sqliteConn, string apiBaseUrl,
             IEnumerable<TableSchema> appSchemas,
-            ICastomLogger logger, ILogQueueManager logQueue,
+            ICastomLogger logger,
             IEventBus eventBus)
         {
             ApiBaseUrl = apiBaseUrl;

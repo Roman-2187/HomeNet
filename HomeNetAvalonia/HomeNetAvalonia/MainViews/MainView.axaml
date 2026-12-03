@@ -2,9 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:behaviors="clr-namespace:HomeNetAvalonia.Behaviors"
              xmlns:controls="clr-namespace:HomeNetAvalonia.Controls"
              xmlns:mainControls="clr-namespace:HomeNetAvalonia.Controls.MainControls"
+             xmlns:behaviors1="using:HomeNetUI.Shared.Behaviors"
+             xmlns:controls1="clr-namespace:HomeNetUI.Shared.Controls;assembly=HomeNetUI.Shared"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600" 
              x:Class="HomeNetAvalonia.Views.MainView"
              Background="Transparent"
@@ -28,7 +29,7 @@
             <Grid 
                 Grid.Row="0" Grid.ColumnSpan="2"
                 Background="#15000000"
-                behaviors:WindowDragBehavior.EnableDrag="True"
+                behaviors1:WindowDragBehavior.EnableDrag="True"
                 ColumnDefinitions="Auto,*,Auto">
                 <!-- НАЗВАНИЕ ПРИЛОЖЕНИЯ (Левая часть шапки) -->
                 <TextBlock
@@ -48,7 +49,7 @@
                     VerticalAlignment="Stretch"/>
 
                 <!-- СИСТЕМНЫЕ КНОПКИ ОКНА (Правая часть шапки) -->
-                <mainControls:SystemButtons
+                <controls1:SystemButtons
                     Grid.Column="2"
                     VerticalAlignment="Center"/>
             </Grid>

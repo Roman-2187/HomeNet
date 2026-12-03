@@ -45,7 +45,6 @@ namespace HomeNet.DI
                 apiBaseUrl,
                 registeredSchemas,
                 Infrastructure.Logger,
-                Infrastructure.LogQueueManager,
                 Infrastructure.EventBus);
 
             Services = new BusinessServicesModule(
@@ -54,8 +53,7 @@ namespace HomeNet.DI
                   DataAccess.DeviceSettingsRepository,// Локальные настройки
                   DataAccess.UserApiClient,           // 🔥 ДЛЯ РЕГИСТРАЦИИ И АУТЕНТИФИКАЦИИ
                   DataAccess.MessageApiClient,        // 🔥 ДЛЯ ОТПРАВКИ СООБЩЕНИЙ
-                  Infrastructure.Logger,
-                  Infrastructure.EventBus);
+                  Infrastructure.Logger);
 
             Ui = new PresentationUiModule(
                 Infrastructure.EventBus,
@@ -75,7 +73,6 @@ namespace HomeNet.DI
 
         public TGet GetViewModel<TGet>() where TGet : class
         {
-            if (typeof(TGet) == typeof(TableUsersViewModel)) return (Ui.TableUsersVm as TGet)!;
             if (typeof(TGet) == typeof(UserVm)) return (Ui.UserVm as TGet)!;
             if (typeof(TGet) == typeof(MainViewModel)) return (Ui.MainVm as TGet)!;
             if (typeof(TGet) == typeof(ChatViewModel)) return (Ui.ChatVm as TGet)!;
@@ -83,12 +80,8 @@ namespace HomeNet.DI
             if (typeof(TGet) == typeof(SystemButtonsViewModel)) return (Ui.SystemButtonsVm as TGet)!;
             if (typeof(TGet) == typeof(RegistrationViewModel)) return (Ui.RegistrationVm as TGet)!;
             if (typeof(TGet) == typeof(AuthenticationViewModel)) return (Ui.AuthenticationVm as TGet)!;
-            if (typeof(TGet) == typeof(TerminalLogsViewModel)) return (Ui.TerminalLogsVm as TGet)!;
             if (typeof(TGet) == typeof(InspectorViewModel)) return (Ui.InspectorVm as TGet)!;
-            if (typeof(TGet) == typeof(AdminVm)) return (Ui.AdminVm as TGet)!;
-            if (typeof(TGet) == typeof(DeleteUsersViewModel)) return (Ui.DeleteUsersVm as TGet)!;
             if (typeof(TGet) == typeof(TitleBarViewModel)) return (Ui.TitleBarVm as TGet)!;
-            if (typeof(TGet) == typeof(SeedUsersViewModel)) return (Ui.SeedUsersVm as TGet)!;
             if (typeof(TGet) == typeof(ContactsViewModel)) return (Ui.ContactsVm as TGet)!;
             if (typeof(TGet) == typeof(DeviceSettingsVm)) return (Ui.DeviceSettingsVm as TGet)!;
             if (typeof(TGet) == typeof(ProfileViewModel)) return (TGet)(object)Ui.ProfileVm;

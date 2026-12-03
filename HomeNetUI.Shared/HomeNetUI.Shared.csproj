@@ -14,11 +14,13 @@
         <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\HomeNetAvalonia\HomeNetAvalonia\HomeNetAvalonia.csproj" />
-    </ItemGroup>
-
+   
     <ItemGroup>
       <Folder Include="Controls\" />
+    </ItemGroup>
+
+   
+    <ItemGroup>
+      <ProjectReference Include="..\HomeNetCore\HomeNetCore.csproj" />
     </ItemGroup>
 </Project>

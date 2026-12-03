@@ -3,7 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:di="using:HomeNet.DI"
-             xmlns:behaviors="using:HomeNetAvalonia.Behaviors"
+             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
              mc:Ignorable="d" 
              x:Class="HomeNetAvalonia.Controls.UserControls.RegistrationViewControl"
              x:DataType="di:ComponentHub" Width="600" Height="450"

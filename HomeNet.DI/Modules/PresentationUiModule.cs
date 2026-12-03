@@ -20,15 +20,14 @@ namespace HomeNet.DI.Modules
         public SystemButtonsViewModel SystemButtonsVm { get; }
         public RegistrationViewModel RegistrationVm { get; }
         public AuthenticationViewModel AuthenticationVm { get; }
-        public TerminalLogsViewModel TerminalLogsVm { get; }
+       
         public InspectorViewModel InspectorVm { get; }
-        public AdminVm AdminVm { get; }
-        public DeleteUsersViewModel DeleteUsersVm { get; }
+       
+       
         public ProfileViewModel ProfileVm { get; }
         public ChatViewModel ChatVm { get; }
         public TitleBarViewModel TitleBarVm { get; }
-        public SeedUsersViewModel SeedUsersVm { get; }
-        public TableUsersViewModel TableUsersVm { get; }
+        
         public IUserVm UserVm { get; }
         public ContactsViewModel ContactsVm { get; }
         public MainViewModel MainVm { get; }
@@ -52,14 +51,11 @@ namespace HomeNet.DI.Modules
             // Вытаскиваем сервисы из контейнера через точку — строго, типизировано и красиво!
             RegistrationVm = new RegistrationViewModel(services.RegistrationService, eventBus, logger);
             AuthenticationVm = new AuthenticationViewModel(services.AuthenticateService, eventBus, logger);
-            TerminalLogsVm = new TerminalLogsViewModel(eventBus);
             InspectorVm = new InspectorViewModel(eventBus, logger, inspector);
-            AdminVm = new AdminVm(eventBus,logger);
-            DeleteUsersVm = new DeleteUsersViewModel(services.DeleteService, eventBus, logger);
+            
             ChatVm = new ChatViewModel(eventBus, services.MessageService);
             TitleBarVm = new TitleBarViewModel(eventBus, logger);
-            SeedUsersVm = new SeedUsersViewModel(eventBus,logger, services.UserRepository);
-            TableUsersVm = new TableUsersViewModel(eventBus,logger, services.UserRepository);
+           
             UserVm = new UserVm(logger, eventBus);
             ProfileVm = new ProfileViewModel(eventBus, services.ProfileService); 
             DeviceSettingsVm = new DeviceSettingsVm(eventBus, logger,services.DeviceSettingsService, services.UserRepository);

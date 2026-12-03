@@ -1,0 +1,26 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:di="clr-namespace:HomeNet.AdminApp.DI"
+             x:Class="HomeNet.AdminApp.App"
+             
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/Containers.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/SystemButtons.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/ActionButtons.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/Fields.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/ChatStyles.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/CyberInputsStyles.axaml"/>
+       
+    </Application.Styles>
+             
+             <Application.Resources>
+                 <di:AdminComponentHub x:Key="ComponentHub" />
+                 <Bitmap x:Key="CyberBackground">avares://HomeNetUI.Shared/Assets/68fadad90ca053b59b3e0178c4983607.png</Bitmap>
+                 <Bitmap x:Key="BlackCatAvatar">avares://HomeNetUI.Shared/Assets/blackcat.jpg</Bitmap>
+             </Application.Resources>
+
+</Application>

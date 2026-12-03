@@ -1,5 +1,4 @@
 ﻿using HomeNet.Infrastructure.Shared.Interfaces.Diagnostics;
-using HomeNet.Infrastructure.Shared.Interfaces.Routing;
 using HomeNetCore.Interfaces.Services;
 using HomeNetOrm.Interfaces.Repositories;
 using HomeNetOrm.Repositories.Local;
@@ -12,13 +11,11 @@ namespace HomeNet.DI.Modules
     {
         // Оставляем свойство, если оно нужно для других модулей (например, для UI)
         public IUserRepo UserRepository { get; }
-
         public IRegistrationService RegistrationService { get; }
         public IAuthenticateService AuthenticateService { get; }
-        public IDeleteService DeleteService { get; }
+        
         public IMessageService MessageService { get; }
         public IDeviceSettingsService DeviceSettingsService { get; }
-        
         public IProfileService ProfileService { get; }
 
         public BusinessServicesModule(
@@ -27,21 +24,15 @@ namespace HomeNet.DI.Modules
             DeviceSettingsRepo deviceSettingsRepo, // Локальные настройки
             IUserApiClient userApiClient,   // 🔥 Новый клиент
             IMessageApiClient messageApiClient, // 🔥 Новый клиент
-            ICastomLogger logger,
-            IEventBus eventBus)
+            ICastomLogger logger)
         {
             UserRepository = userRepo;
             DeviceSettingsService = new DeviceSettingsService(deviceSettingsRepo, userApiClient, logger);        
             RegistrationService = new RegistrationService(userApiClient);
             AuthenticateService = new AuthenticateService(userApiClient);
-            DeleteService = new DeleteService(userApiClient, logger);
-            MessageService = new MessageService(messageApiClient, msgRepo); // Передали API и репо для чтения
+            MessageService = new MessageService(messageApiClient, msgRepo); 
             ProfileService = new ProfileService( userApiClient, userRepo);
-
-            // Настройки устройства остаются локальными
-            // Настройки устройства остаются локальными + управляют заголовком сессии в ApiClient
-           
-
+            
         }
     }
 }

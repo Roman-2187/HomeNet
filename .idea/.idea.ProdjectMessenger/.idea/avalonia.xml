@@ -10,6 +10,20 @@
         <entry key="AdminApp/Controls/MainControl.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="AdminApp/Controls/SideMenuControl.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="AdminApp/MainWindow.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/App.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/AdminControls/AdminMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.Admin.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/AdminControls/DeleteUsersControl.axaml" value="HomeNet.AdminApp/HomeNet.Admin.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Main/MainControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Main/MainWindow.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Menu/AdminMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Menu/DeleteUsersControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Menu/LogRenderControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/MainWindow.axaml" value="HomeNet.AdminApp/HomeNet.Admin.csproj" />
+        <entry key="HomeNet.AdminApp/Views/Main/MainControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Views/Menu/AdminMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.Avalonia.Admin/Controls/AdminControls/AdminMenuControl.axaml" value="HomeNet.Avalonia.Admin/HomeNet.Avalonia.Admin.csproj" />
+        <entry key="HomeNet.Avalonia.Admin/Controls/MainControl.axaml" value="HomeNet.Avalonia.Admin/HomeNet.Avalonia.Admin.csproj" />
+        <entry key="HomeNet.Avalonia.Admin/MainWindow.axaml" value="HomeNet.Avalonia.Admin/HomeNet.Avalonia.Admin.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/App.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/AdminMenuControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Controls/AdminControls/DeleteUsersControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
@@ -36,6 +50,7 @@
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/CyberInputsStyles.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/Fields.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Controls/SideMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNetUI.Shared/Controls/SystemButtons.axaml" value="AdminApp/AdminApp.csproj" />
         <entry key="HomeNetUI.Shared/Themes/Containers.axaml" value="AdminApp/AdminApp.csproj" />
       </map>

@@ -37,10 +37,7 @@
                 </StackPanel.IsVisible>
              
                 <!-- Накидываем классы: базовый киберпанк + модификатор ширины на 140px -->
-                <Button Content="🛠️ Админка" 
-                        Classes="cyber-btn action-btn" 
-                        Margin="0,0,15,0" Width="140"
-                        Command="{Binding ToggleAdminZoneCommand}" />
+                
                 
                 <Button Content="🔑 Вход" 
                         Classes="cyber-btn action-btn" 

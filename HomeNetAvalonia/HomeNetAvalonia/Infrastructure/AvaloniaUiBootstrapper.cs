@@ -1,8 +1,8 @@
 ﻿using Dapper;
 using HomeNet.DI;
-using HomeNetAvalonia.Animators;
 using HomeNetCore.Enums;
 using HomeNetOrm.Helpers;
+using HomeNetUI.Shared.Animators;
 using System.Threading.Tasks;
 
 namespace HomeNetAvalonia.Infrastructure
