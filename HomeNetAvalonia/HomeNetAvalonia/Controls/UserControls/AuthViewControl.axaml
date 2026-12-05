@@ -3,7 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
-             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="350"
              Width="600" Height="350"
              x:Class="HomeNetAvalonia.Controls.UserControls.AuthViewControl">
 
@@ -11,7 +11,7 @@
                 DataContext="{DynamicResource ComponentHub}"
                 x:CompileBindings="False">
     
-    <!-- 🔥 ЛОКАЛЬНЫЕ СТИЛИ НА УРОВНЕ CONTENTCONTROL -->
+    <!-- 🔥 ЛОКАЛЬНЫЕ СТИЛИ НА УРОВНЕ CONTENT CONTROL -->
     <ContentControl.Styles>
         <Style Selector="Button.local-size-btn">
             <Setter Property="Width" Value="110"/>

@@ -4,8 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:conv="using:HomeNetUI.Shared.Converters"
              xmlns:enums="using:HomeNetCore.Enums.Navigation"
-             xmlns:controls1="using:HomeNetUI.Shared.Controls"
+             xmlns:controls="using:HomeNetUI.Shared.Controls"
              xmlns:menu="clr-namespace:HomeNet.AdminApp.Controls.Menu"
+             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
              x:Class="HomeNet.AdminApp.Controls.Menu.AdminMenuControl"
 
              mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="500">
@@ -14,20 +15,17 @@
         <conv:EqualityConverter x:Key="EqualityConverter"/>
     </UserControl.Resources>
     
-    <ContentControl 
-        DataContext="{DynamicResource ComponentHub}"
-        x:CompileBindings="False">
-        
-        <!-- 🦾 Автоматически проваливаемся в AdminViewModel -->
-        <Grid
-            DataContext="{Binding AdminVm}"
-            ColumnDefinitions="250, *">
+    <Panel DataContext="{DynamicResource ComponentHub}" 
+           x:CompileBindings="False">
+
+        <Grid DataContext="{Binding AdminVm}"
+              ColumnDefinitions="250, *">
 
           
             <!-- === ЛЕВАЯ ЧАСТЬ: Боковая панель ==== -->
             <ContentControl    
-                Classes="CyberpunkInnerContainer"
-                Grid.Column="0" >
+                                Classes="CyberpunkInnerContainer"
+                                Grid.Column="0" >
                 <Grid RowDefinitions="Auto, *">
                     
                     <!-- 🔝 ШАПКА ПАНЕЛИ: Упакованный бургер-контрол и заголовок -->
@@ -38,7 +36,7 @@
                             Content="☰"
                             Padding="8,3"
                             FontSize="14"
-                            Command="{Binding OpenMenuCommand}" />
+                           Command="{Binding AdminVm.OpenMenuCommand,Source={StaticResource ComponentHub}}"  />
 
 
 
@@ -108,14 +106,14 @@
                 </Grid>
             </ContentControl>
 
-               <controls1:SideMenuControl
-                   Grid.Column="0"
-                   HorizontalAlignment="Stretch"
+               <controls:SideMenuControl
+
+                   Grid.Column="0" HorizontalAlignment="Stretch"
                    VerticalAlignment="Stretch" />
 
 
             <!-- === ПРАВАЯ ЧАСТЬ: Рабочая зона вкладок === -->
-            <Grid  Grid.Column="1"   >
+            <Grid  Grid.Column="1" >
                 <Grid.Styles>
                     <!-- Базово прячем все контейнеры-вкладки -->
                     <Style Selector="ContentControl.tab-content">
@@ -176,5 +174,5 @@
 
             </Grid>
         </Grid>
-    </ContentControl>
+    </Panel>
 </UserControl>

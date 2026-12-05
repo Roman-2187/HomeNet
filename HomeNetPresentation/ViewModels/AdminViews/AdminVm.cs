@@ -21,6 +21,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         private void OpenMenu ()
         {
             IsMenuOpen = !IsMenuOpen;
+            Logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");
         }
         
          

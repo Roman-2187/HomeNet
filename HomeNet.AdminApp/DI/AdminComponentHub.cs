@@ -1,14 +1,16 @@
 ﻿using HomeNetPresentation.ViewModels.AdminViews;
 using HomeNetPresentation.ViewModels.MainViews;
 using Microsoft.Extensions.DependencyInjection;
+using HomeNetCore.Interfaces.ViewModels.MainZone;
 
 namespace HomeNet.AdminApp.DI
 {
-    public class AdminComponentHub
+    public class AdminComponentHub:IComponentHub
     {
         public AdminComponentHub() { }
 
         public AdminVm AdminVm => GetSafe<AdminVm>();
+        public IMenuVm MenuVm => AdminVm;
         public TableUsersViewModel TableUsersViewModel => GetSafe<TableUsersViewModel>();
         public DeleteUsersViewModel DeleteUsersViewModel => GetSafe<DeleteUsersViewModel>();
         public TerminalLogsViewModel TerminalLogsViewModel => GetSafe<TerminalLogsViewModel>();

@@ -2,12 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:clientViews="clr-namespace:HomeNetPresentation.ViewModels.ClientViews;assembly=HomeNetPresentation"
-             xmlns:mainControls="clr-namespace:HomeNetAvalonia.Controls.MainControls"
              xmlns:controls="clr-namespace:HomeNetUI.Shared.Controls;assembly=HomeNetUI.Shared"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="500"
              x:Class="HomeNetAvalonia.Controls.UserControls.ContactsListViewControl"
-             x:DataType="clientViews:ContactsViewModel">
+           >
 
     <!-- 🌌 Глобальный DataContext Хаба для полной автономности контрола -->
     
@@ -40,8 +38,7 @@
                             VerticalContentAlignment="Center"
                             FontSize="16"
                             x:CompileBindings="False"
-                            Command="{Binding UserViewModel.OpenMenuCommand,
-                             Source={StaticResource ComponentHub}}" />
+                            Command="{Binding UserViewModel.OpenMenuCommand}" />
 
                     <StackPanel Grid.Column="1"
                                 Height="35"

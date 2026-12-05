@@ -51,8 +51,8 @@
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/Fields.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetUI.Shared/Controls/SideMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
-        <entry key="HomeNetUI.Shared/Controls/SystemButtons.axaml" value="AdminApp/AdminApp.csproj" />
-        <entry key="HomeNetUI.Shared/Themes/Containers.axaml" value="AdminApp/AdminApp.csproj" />
+        <entry key="HomeNetUI.Shared/Controls/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Themes/Containers.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
       </map>
     </option>
   </component>

@@ -2,6 +2,7 @@
 using HomeNetPresentation.ViewModels.ClientViews;
 using HomeNetPresentation.ViewModels.ClientViews.Chat;
 using HomeNetPresentation.ViewModels.MainViews;
+using HomeNetCore.Interfaces.ViewModels.MainZone;
 
 namespace HomeNet.DI
 {
@@ -9,10 +10,12 @@ namespace HomeNet.DI
     /// XAML-локатор вьюмоделей приложения. 
     /// Связывает разметку интерфейса Avalonia/WPF с нашим ручным контейнером Pure DI.
     /// </summary>
-    public class ComponentHub
+    public class ComponentHub:IComponentHub
     {
         // Пустой конструктор обязателен, чтобы XAML-движок мог создать этот класс в ресурсах
         public ComponentHub() { }
+        
+        public IMenuVm MenuVm => UserViewModel;
 
         // Каждое свойство безопасно лезет в наш новый модульный корень
         public MainViewModel MainViewModel => GetViewModelSafe<MainViewModel>();

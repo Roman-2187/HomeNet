@@ -1,12 +1,7 @@
 ﻿<Application
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:siber="clr-namespace:HomeNetPresentation.ViewModels;assembly=HomeNetPresentation"
-    
-    xmlns:enums="clr-namespace:HomeNetCore.Enums.Navigation;assembly=HomeNetCore"
-
     xmlns:di="clr-namespace:HomeNet.DI;assembly=HomeNet.DI"
-    xmlns:conv="using:HomeNetAvalonia.Converters"
     x:Class="HomeNetAvalonia.App"
     
     RequestedThemeVariant="Dark">
@@ -22,15 +17,13 @@
    <Application.Styles>
     <!-- Твоя FluentTheme здесь уже стоит -->
     <FluentTheme />
-
-
-
-       <StyleInclude Source="avares://HomeNetAvalonia/Themes/SystemButtons.axaml"/>
-    <StyleInclude Source="avares://HomeNetAvalonia/Themes/ActionButtons.axaml"/>
-        <StyleInclude Source="avares://HomeNetAvalonia/Themes/Fields.axaml"/>
-       <StyleInclude Source="avares://HomeNetAvalonia/Themes/Containers.axaml"/>
-    <StyleInclude Source="avares://HomeNetAvalonia/Themes/ChatStyles.axaml"/>
-    <StyleInclude Source="avares://HomeNetAvalonia/Themes/CyberInputsStyles.axaml"/>
+    
+       <StyleInclude Source="avares://HomeNetUI.Shared/Themes/SystemButtons.axaml"/>
+    <StyleInclude Source="avares://HomeNetUI.Shared/Themes/ActionButtons.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/Fields.axaml"/>
+       <StyleInclude Source="avares://HomeNetUI.Shared/Themes/Containers.axaml"/>
+    <StyleInclude Source="avares://HomeNetUI.Shared/Themes/ChatStyles.axaml"/>
+    <StyleInclude Source="avares://HomeNetUI.Shared/Themes/CyberInputsStyles.axaml"/>
 
        <!-- Стили для анимации сворачивания Зайбернета -->
 

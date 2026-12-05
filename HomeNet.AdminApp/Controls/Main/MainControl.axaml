@@ -49,7 +49,7 @@
             <Grid Grid.Row="1">
                 <!-- ЭКРАН 1: Стартовая заставка (потом сюда положим ввод мастер-пароля) -->
                 <Border Background="Transparent"
-                        behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand}"
+                        
                         IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
                             Converter={StaticResource EqualityConverter},
                             ConverterParameter={x:Static enums:MainTab.StartZone}}">
@@ -61,10 +61,13 @@
                 </Border>
 
                 <!-- ЭКРАН 2: Сама панель администратора -->
-                <Border Background="Transparent"
-                        IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                            Converter={StaticResource EqualityConverter},
-                            ConverterParameter={x:Static enums:MainTab.AdminZone}}">
+                <Border
+                    Background="Transparent"
+                    behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand,
+                    Source={StaticResource ComponentHub}}"
+                    IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
+                    Converter={StaticResource EqualityConverter},
+                    ConverterParameter={x:Static enums:MainTab.AdminZone}}">
                     <menu:AdminMenuControl />
                 </Border>
             </Grid>
