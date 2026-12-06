@@ -37,8 +37,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews
             IsMenuOpen = !IsMenuOpen;
             _logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");
         }
-
-
+        
         [RelayCommand]
         private void CloseMenu() => IsMenuOpen = false;
 
@@ -64,7 +63,6 @@ namespace HomeNetPresentation.ViewModels.ClientViews
                 _logger.LogError("[UserVM] OnClientTabChanged вызван, но сообщение msg == NULL!");
                 return;
             }
-
             IsMenuOpen = false; // Автоматически сворачиваем меню при любом переходе
             ActiveClientTab = msg.ActiveTab; 
             CurrentUserName = msg.User?.FirstName ?? "Авторизация...";

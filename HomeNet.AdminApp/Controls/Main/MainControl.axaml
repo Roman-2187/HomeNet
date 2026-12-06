@@ -6,65 +6,52 @@
              xmlns:shared="using:HomeNetUI.Shared.Controls"
              xmlns:converters="using:HomeNetUI.Shared.Converters"
              xmlns:menu="clr-namespace:HomeNet.AdminApp.Controls.Menu"
-             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
-             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="650"
+             xmlns:vm="using:HomeNet.AdminApp.DI"
+             xmlns:behaviors="using:HomeNetUI.Shared.Behaviors"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
              x:Class="HomeNet.AdminApp.Controls.Main.MainControl">
 
     <UserControl.Resources>
         <converters:EqualityConverter x:Key="EqualityConverter"/>
     </UserControl.Resources>
 
-    <ContentControl
-        Classes="CyberpunkContainer"
-        DataContext="{DynamicResource ComponentHub}"
-        x:CompileBindings="False"
-        CornerRadius="3"
-        Padding="0"
-        Margin="0">
-
+    <ContentControl Classes="CyberpunkContainer" x:DataType="vm:AdminComponentHub"
+                    DataContext="{DynamicResource ComponentHub}"
+                    CornerRadius="2" Padding="0" Margin="0">
+        
         <Grid RowDefinitions="Auto, *">
             <!-- 🔝 ВЕРХНЯЯ ШАПКА: Кнопка входа/блокировки и системные кнопки из HomeNetUI.Shared -->
             <Grid Grid.Row="0" Height="45" Background="Transparent">
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            Margin="0,0,10,0"
-                            Spacing="15">
-
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Margin="0,0,2,0" Spacing="15">
+                    
                     <!-- Кнопка "Войти в админку" (показывается только на стартовом экране) -->
-                    <Button Content="🛠️ Войти в админку"
-                            Classes="cyber-btn action-btn"
-                            Width="160"
+                    <Button Content="🛠️ Войти в админку" Width="160" Classes=" action-btn"
                             IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                                Converter={StaticResource EqualityConverter},
-                                ConverterParameter={x:Static enums:MainTab.StartZone}}"
-                            Command="{Binding TitleBarViewModel.ToggleAdminZoneCommand}" />
-
-                    <!-- Общие системные кнопки свернуть/развернуть/закрыть -->
+                            Converter={StaticResource EqualityConverter},
+                            ConverterParameter={x:Static enums:MainTab.StartZone}}"
+                            Command="{Binding TitleBarViewModel.ToggleAdminZoneCommand}"/>
                     <shared:SystemButtons />
                 </StackPanel>
             </Grid>
 
             <!-- 🖥️ РАБОЧАЯ ЗОНА: 2 макро-экрана (Стартовый / Админка) -->
             <Grid Grid.Row="1">
+                
                 <!-- ЭКРАН 1: Стартовая заставка (потом сюда положим ввод мастер-пароля) -->
                 <Border Background="Transparent"
-                        
                         IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                            Converter={StaticResource EqualityConverter},
-                            ConverterParameter={x:Static enums:MainTab.StartZone}}">
-                    <TextBlock Text="HOME NET // ADMIN TERMINAL"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               FontSize="22"
-                               Opacity="0.6" />
+                        Converter={StaticResource EqualityConverter},
+                        ConverterParameter={x:Static enums:MainTab.StartZone}}">
+                    
+                    <TextBlock Text="HOME NET // ADMIN TERMINAL" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" FontSize="22" Opacity="0.6" />
                 </Border>
 
                 <!-- ЭКРАН 2: Сама панель администратора -->
-                <Border
-                    Background="Transparent"
-                    behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand,
-                    Source={StaticResource ComponentHub}}"
+                <Border Background="Transparent"
+                    behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand}"
                     IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
                     Converter={StaticResource EqualityConverter},
                     ConverterParameter={x:Static enums:MainTab.AdminZone}}">
@@ -72,6 +59,5 @@
                 </Border>
             </Grid>
         </Grid>
-
     </ContentControl>
 </UserControl>

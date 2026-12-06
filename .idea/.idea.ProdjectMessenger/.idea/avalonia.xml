@@ -17,6 +17,7 @@
         <entry key="HomeNet.AdminApp/Controls/Main/MainWindow.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNet.AdminApp/Controls/Menu/AdminMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNet.AdminApp/Controls/Menu/DeleteUsersControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
+        <entry key="HomeNet.AdminApp/Controls/Menu/InspectorViewControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNet.AdminApp/Controls/Menu/LogRenderControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNet.AdminApp/MainWindow.axaml" value="HomeNet.AdminApp/HomeNet.Admin.csproj" />
         <entry key="HomeNet.AdminApp/Views/Main/MainControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
@@ -50,9 +51,13 @@
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/CyberInputsStyles.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/Fields.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetAvalonia/HomeNetAvalonia/Themes/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Controls/MenuToggleButtonControl.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetUI.Shared/Controls/SideMenuControl.axaml" value="HomeNet.AdminApp/HomeNet.AdminApp.csproj" />
         <entry key="HomeNetUI.Shared/Controls/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Themes/ActionButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Themes/AllOfStyles.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
         <entry key="HomeNetUI.Shared/Themes/Containers.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
+        <entry key="HomeNetUI.Shared/Themes/SystemButtons.axaml" value="HomeNetAvalonia/HomeNetAvalonia.Desktop/HomeNetAvalonia.Desktop.csproj" />
       </map>
     </option>
   </component>

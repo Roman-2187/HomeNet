@@ -30,7 +30,7 @@
     <!-- Иконка внутри системной кнопки -->
     <Style Selector="Button.system-btn Path">
         <Setter Property="Stroke" Value="#FFF5546F"/>
-        <Setter Property="StrokeThickness" Value="0.7"/>
+        <Setter Property="StrokeThickness" Value="1"/>
         <Setter Property="Width" Value="10"/>
         <Setter Property="Height" Value="10"/>
         <Setter Property="Stretch" Value="Uniform"/>
@@ -38,11 +38,20 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    <!-- Hover -->
+ 
+        <!-- Hover -->
     <Style Selector="Button.system-btn:pointerover /template/ Border#border">
-        <Setter Property="Background" Value="#1AADD8E6"/>
-        <Setter Property="BorderBrush" Value="#00F0FF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background">
+            <!-- Лёгкая подсветка фона при наведении (0.1 = 10% видимости) -->
+            <SolidColorBrush Color="#ADD8E6" Opacity="0.1"/>
+        </Setter>
+        <Setter Property="BorderBrush">
+            <!-- Неоновая рамка при наведении (0.3 = 30% видимости) -->
+            <SolidColorBrush Color="#00F0FF" Opacity="0.4"/>
+        </Setter>
     </Style>
+
     <Style Selector="Button.system-btn:pointerover Path">
         <Setter Property="Stroke" Value="#00F0FF"/>
     </Style>

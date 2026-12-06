@@ -12,38 +12,14 @@ namespace HomeNetPresentation.ViewModels.AdminViews
 {
     public partial class AdminVm : MainViews.FormViewModelBase,  IMenuVm
     {
-        // Локальный стейт вкладки, скопированный из факта навигатора
-
         [ObservableProperty]
         public partial bool IsMenuOpen { get; set; } = false;
 
-        [RelayCommand]
-        private void OpenMenu ()
-        {
-            IsMenuOpen = !IsMenuOpen;
-            Logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");
-        }
         
-         
-        [RelayCommand]
-        private void OpenProfile()
-        {
-        }
-       
-
-
-        // 🔥 Только закрывает (для кликов мимо)
-        [RelayCommand]
-        private void CloseMenu()
-        {
-            IsMenuOpen = false;
-        }
-
         [ObservableProperty]
         public partial LogLevelFilter CurrentLogFilter { get; set; } = LogLevelFilter.All;
 
-
-
+        
         [ObservableProperty]
         public partial AdminSubTab ActiveTab { get; set; } = AdminSubTab.None;
 
@@ -56,9 +32,6 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         public string InspectorButtonText => ActiveTab == AdminSubTab.EventInspector ? "Закрыть граф" : "Инспектор шины";
 
         public AdminVm(IEventBus eventBus,ICastomLogger logger) : base(eventBus,logger)
-            
-            
-            
         {
             // 🔥 ЧИСТОТА ДЛЯ ИНСПЕКТОРА: Ловим факт изменения вкладки именованным методом!
             EventBus.Subscribe<AdminTabChanged>(OnAdminTabChanged);
@@ -72,11 +45,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
 
             // 🔥 Пишем в генерируемое Toolkit-ом свойство (с большой буквы)
             ActiveTab = msg.ActiveTab;
-
-
-
-            var shouldBeWide = msg.ActiveTab is AdminSubTab.EventInspector or AdminSubTab.Logger or AdminSubTab.UserTable;
-
+            
             // Лениво пуляем приказ нашему сервису трансформации окна
             EventBus.Publish(this, new ToggleWidescreen());
 
@@ -94,6 +63,36 @@ namespace HomeNetPresentation.ViewModels.AdminViews
             OnPropertyChanged(nameof(InspectorButtonText));
         }
         
+        
+        
+        [RelayCommand]
+        private void OpenMenu ()
+        {
+            IsMenuOpen = !IsMenuOpen;
+            Logger.LogDebug($"click on menu -> IsMenuOpen: {IsMenuOpen}");
+        }
+        
+         
+        [RelayCommand]
+        private void OpenProfile()
+        {
+        }
+       
+        
+        // 🔥 Только закрывает (для кликов мимо)
+        [RelayCommand]
+        private void CloseMenu()
+        {
+            IsMenuOpen = false;
+        }
+        
+        [RelayCommand]
+        private void Logout()
+        {
+            IsMenuOpen = false; 
+            EventBus.Publish(this, new LogoutAdmin());
+        }
+        
 
         [RelayCommand]
         private void ShowInspector() =>EventBus.Publish(this, new OpenEventInspector());
@@ -109,13 +108,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
 
         [RelayCommand]
         private void ShowSeedForm() => EventBus.Publish(this, new OpenSeedUsers());
-
-        [RelayCommand]
-        private void Logout()
-        {
-            IsMenuOpen = false; 
-            EventBus.Publish(this, new LogoutAdmin());
-        }
+        
 
         [RelayCommand]
         private void SwitchLogFilter(LogLevelFilter targetFilter) => CurrentLogFilter = targetFilter;

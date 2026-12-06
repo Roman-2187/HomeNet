@@ -1,18 +1,22 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Базовый стиль для action-кнопок -->
+     <!-- Базовый стиль для action-кнопок -->
     <Style Selector="Button.action-btn">
-      
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Height" Value="40"/>
         <Setter Property="Padding" Value="4"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0.4"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Foreground" Value="#FFF5546F"/>
         <Setter Property="FontWeight" Value="Medium"/> 
         <Setter Property="FontFamily" Value="Segoe UI, San Francisco, Helvetica, Arial"/>
         <Setter Property="FontSize" Value="14"/>
+        <Setter Property="BorderBrush">
+            <!-- Едва заметный контур в обычном состоянии (поставь 0, если нужна полная прозрачность) -->
+            <SolidColorBrush Color="#F5546F" Opacity="0"/>
+        </Setter>
         
         <Setter Property="Template">
             <ControlTemplate>
@@ -34,8 +38,14 @@
 
     <!-- Hover -->
     <Style Selector="Button.action-btn:pointerover /template/ Border#border">
-        <Setter Property="Background" Value="#1AADD8E6"/>
-        <Setter Property="BorderBrush" Value="#00F0FF"/>
+        <Setter Property="Background">
+            <!-- Подсветка фона при наведении (0.1 = 10% видимости) -->
+            <SolidColorBrush Color="#ADD8E6" Opacity="0.1"/>
+        </Setter>
+        <Setter Property="BorderBrush">
+            <!-- Неоновая рамка при наведении (0.35 = 35% видимости) -->
+            <SolidColorBrush Color="#00F0FF" Opacity="0.35"/>
+        </Setter>
     </Style>
     <Style Selector="Button.action-btn:pointerover /template/ ContentPresenter#contentPresenter">
         <Setter Property="Foreground" Value="#00F0FF"/>
@@ -43,8 +53,12 @@
 
     <!-- Pressed -->
     <Style Selector="Button.action-btn:pressed /template/ Border#border">
-        <Setter Property="Background" Value="#FF131926"/>
-        <Setter Property="BorderBrush" Value="#FF0D111A"/>
+        <Setter Property="Background">
+            <SolidColorBrush Color="#131926" Opacity="0.9"/>
+        </Setter>
+        <Setter Property="BorderBrush">
+            <SolidColorBrush Color="#00F0FF" Opacity="0.6"/>
+        </Setter>
     </Style>
     <Style Selector="Button.action-btn:pressed /template/ ContentPresenter#contentPresenter">
         <Setter Property="Foreground" Value="White"/>

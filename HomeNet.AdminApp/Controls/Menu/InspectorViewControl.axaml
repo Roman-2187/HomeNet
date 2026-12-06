@@ -11,7 +11,7 @@
 
         <!-- 🟢 Твой любимый строгий радиус скругления 3 -->
         <Border BorderBrush="#304050"
-                BorderThickness="0.4" 
+                BorderThickness="1" 
                 CornerRadius="3" Padding="15"
                 Background="#FF111318">
             

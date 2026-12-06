@@ -16,11 +16,6 @@
 
    
     <ItemGroup>
-      <Folder Include="Controls\" />
-    </ItemGroup>
-
-   
-    <ItemGroup>
       <ProjectReference Include="..\HomeNetCore\HomeNetCore.csproj" />
     </ItemGroup>
 </Project>

@@ -6,173 +6,76 @@
              xmlns:enums="using:HomeNetCore.Enums.Navigation"
              xmlns:controls="using:HomeNetUI.Shared.Controls"
              xmlns:menu="clr-namespace:HomeNet.AdminApp.Controls.Menu"
-             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
+             xmlns:vm="using:HomeNet.AdminApp.DI"
              x:Class="HomeNet.AdminApp.Controls.Menu.AdminMenuControl"
-
-             mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="500">
+             mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="500"
+            >
 
     <UserControl.Resources>
         <conv:EqualityConverter x:Key="EqualityConverter"/>
     </UserControl.Resources>
     
-    <Panel DataContext="{DynamicResource ComponentHub}" 
-           x:CompileBindings="False">
+    <ContentControl DataContext="{DynamicResource ComponentHub}" x:DataType="vm:AdminComponentHub">
 
-        <Grid DataContext="{Binding AdminVm}"
-              ColumnDefinitions="250, *">
-
-          
+        <Grid DataContext="{Binding AdminVm}" ColumnDefinitions="250, *" >
+            
             <!-- === ЛЕВАЯ ЧАСТЬ: Боковая панель ==== -->
-            <ContentControl    
-                                Classes="CyberpunkInnerContainer"
-                                Grid.Column="0" >
+            <ContentControl   Grid.Column="0"  Classes="CyberpunkInnerContainer" >
                 <Grid RowDefinitions="Auto, *">
                     
                     <!-- 🔝 ШАПКА ПАНЕЛИ: Упакованный бургер-контрол и заголовок -->
-                    <Grid
-                        Grid.Row="0" 
-                        ColumnDefinitions="Auto, *">
-                        <Button
-                            Content="☰"
-                            Padding="8,3"
-                            FontSize="14"
-                           Command="{Binding AdminVm.OpenMenuCommand,Source={StaticResource ComponentHub}}"  />
-
-
-
-                        <TextBlock
-                            Grid.Column="1" 
-                            Text="АДМИН ПАНЕЛЬ" 
-                            FontWeight="Bold"
-                            Foreground="#FFF5546F" 
-                            VerticalAlignment="Center"
-                            HorizontalAlignment="Center"
-                            FontSize="13"/> 
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto, *">
+                        <controls:MenuToggleButtonControl Grid.Column="0" />
                        
+                            <TextBlock Grid.Column="1"  Text="АДМИН ПАНЕЛЬ" FontWeight="Bold"
+                                       Foreground="#FFF5546F"   VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"  FontSize="13"/> 
                     </Grid>
-
+                    
                     <!-- НАВИГАЦИОННЫЕ КНОПКИ УПРАВЛЕНИЯ -->
-                    <Grid Grid.Row="1"
-                          RowDefinitions="Auto, Auto, Auto, Auto, Auto"
-                          VerticalAlignment="Top" Margin="0,10,0,0">
+                    <StackPanel Grid.Row="1" Spacing="6" Margin="0,10,0,0">
+                        <Button Classes="action-btn" Command="{Binding ShowUserTableCommand}"
+                                Content="{Binding TableButtonText, FallbackValue='Показать users'}"/>
 
-                        <Button
-                            Grid.Row="0"
-                            Content="{Binding TableButtonText,
-                            FallbackValue='Показать users'}" 
-                            Command="{Binding ShowUserTableCommand}"
-                            Classes="action-btn"
-                            HorizontalAlignment="Stretch"
-                            Margin="0,3"/>
-                        
-                        <Button
-                            Grid.Row="1"
-                            Content="{Binding ToggleButtonText,
-                            FallbackValue='Показать log'}" 
-                            Command="{Binding ShowLogPanelCommand}" 
-                            Classes="action-btn"
-                            HorizontalAlignment="Stretch"
-                            Margin="0,3"/>
-                        
-                        <Button
-                            Grid.Row="2"
-                            Content="{Binding DeleteButtonText,
-                            FallbackValue='Удалить юзера'}"
-                            Command="{Binding ShowDeleteFormCommand}"
-                            Classes="action-btn"
-                            HorizontalAlignment="Stretch"
-                            Margin="0,3"/>
-                        
-                        <Button
-                            Grid.Row="3"
-                            Content="{Binding SeedButtonText,
-                            FallbackValue='Сидинг Users'}"
-                            Command="{Binding ShowSeedFormCommand}" 
-                            Classes="action-btn"
-                            HorizontalAlignment="Stretch"
-                            Margin="0,3"/>
-                        
-                        <Button
-                            Grid.Row="4"
-                            Content="{Binding InspectorButtonText,
-                            FallbackValue='Инспектор шины'}" 
-                            Command="{Binding ShowInspectorCommand}" 
-                            Classes="action-btn"
-                            HorizontalAlignment="Stretch"
-                            Margin="0,3"/>
-                    </Grid> 
-                   
+                        <Button Classes="action-btn" Command="{Binding ShowLogPanelCommand}"
+                                Content="{Binding ToggleButtonText, FallbackValue='Показать log'}"/>
 
+                        <Button Classes="action-btn" Command="{Binding ShowDeleteFormCommand}"
+                                Content="{Binding DeleteButtonText, FallbackValue='Удалить юзера'}"/>
+
+                        <Button Classes="action-btn" Command="{Binding ShowSeedFormCommand}"
+                                Content="{Binding SeedButtonText, FallbackValue='Сидинг Users'}"/>
+
+                        <Button Classes="action-btn" Command="{Binding ShowInspectorCommand}"
+                                Content="{Binding InspectorButtonText, FallbackValue='Инспектор шины'}"/>
+                    </StackPanel>
                 </Grid>
             </ContentControl>
 
-               <controls:SideMenuControl
-
-                   Grid.Column="0" HorizontalAlignment="Stretch"
-                   VerticalAlignment="Stretch" />
-
-
+               <controls:SideMenuControl Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            
             <!-- === ПРАВАЯ ЧАСТЬ: Рабочая зона вкладок === -->
-            <Grid  Grid.Column="1" >
-                <Grid.Styles>
-                    <!-- Базово прячем все контейнеры-вкладки -->
-                    <Style Selector="ContentControl.tab-content">
-                        <Setter Property="IsVisible" Value="False"/>
-                    </Style>
-                </Grid.Styles>
-                
-                <!-- Блок А: Таблица пользователей -->
-                <ContentControl    
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.UserTable}}">
-                    <menu:UsersTableControl   />
-                </ContentControl>
-
-                <!-- Блок Б: Панель Логов -->
-                <ContentControl
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.Logger}}">
-                    
-                    <menu:LogRenderControl
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"/>
-                </ContentControl>
-
-                 <!-- Блок В: Удаление пользователей (Исправлено навешиванием tab-content) -->
-                <ContentControl
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.DeleteUsers}}">
-                    <menu:DeleteUsersControl/>
-                </ContentControl> 
-
-               
-
-                <!-- Блок Г: Инспектор шины событий (Исправлено навешиванием tab-content) -->
-                <ContentControl
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.EventInspector}}">
-                    <menu:InspectorViewControl/>
-                </ContentControl>
-
-                <!-- Блок Д: Модуль сидинга (Исправлено навешиванием tab-content) -->
-                <ContentControl 
-                    Classes="tab-content" 
-                    IsVisible="{Binding ActiveTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:AdminSubTab.SeedUsers}}">
-                    <menu:SeedUsersViewControl/>
-                    
-                </ContentControl>
-
+            <Grid Grid.Column="1"  Classes="CyberpunkInnerContainer">
+                <menu:UsersTableControl IsVisible="{Binding ActiveTab,
+                                        Converter={StaticResource EqualityConverter},
+                                        ConverterParameter={x:Static enums:AdminSubTab.UserTable}}"/>
+    
+                <menu:LogRenderControl IsVisible="{Binding ActiveTab,
+                                       Converter={StaticResource EqualityConverter},
+                                       ConverterParameter={x:Static enums:AdminSubTab.Logger}}"/>
+    
+                <menu:DeleteUsersControl IsVisible="{Binding ActiveTab,
+                                         Converter={StaticResource EqualityConverter},
+                                         ConverterParameter={x:Static enums:AdminSubTab.DeleteUsers}}"/>
+    
+                <menu:InspectorViewControl IsVisible="{Binding ActiveTab,
+                                           Converter={StaticResource EqualityConverter},
+                                           ConverterParameter={x:Static enums:AdminSubTab.EventInspector}}"/>
+    
+                <menu:SeedUsersViewControl IsVisible="{Binding ActiveTab,
+                                           Converter={StaticResource EqualityConverter}, 
+                                           ConverterParameter={x:Static enums:AdminSubTab.SeedUsers}}"/>
             </Grid>
         </Grid>
-    </Panel>
+    </ContentControl>
 </UserControl>

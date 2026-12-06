@@ -6,7 +6,8 @@
              xmlns:conv="using:HomeNetAvalonia.Converters"
              xmlns:di="using:HomeNet.DI"
              xmlns:userControls="clr-namespace:HomeNetAvalonia.Controls.UserControls"
-             xmlns:behaviors1="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
+             xmlns:behaviors="using:HomeNetUI.Shared.Behaviors"
+             xmlns:vm="using:HomeNet.DI"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:Class="HomeNetAvalonia.Controls.MainControls.MainContentZoneControl"
              x:DataType="di:ComponentHub">
@@ -16,35 +17,29 @@
     </UserControl.Resources>
 
     <!-- 🌌 Глобальный DataContext Хаба для рантайма без Code-behind -->
-     <Grid DataContext="{DynamicResource ComponentHub}" x:CompileBindings="False"
-          HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+     <Grid DataContext="{DynamicResource ComponentHub}"  x:DataType="vm:ComponentHub"
+           HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
         
          <!-- ⚡ ВАЖНО: Убрали общий DataContext TitleBarViewModel отсюда, чтобы не ломать дочерние элементы! -->
          <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
 
             <!-- 🖥️ МАКРО-ЭКРАН 1: СТАРТОВАЯ ЗАСТАВКА (Явно лезем в TitleBarViewModel за зоной) -->
-            <Border 
-                x:Name="StartScreenContainer" Background="Transparent"
-                IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                Converter={StaticResource EqualityConverter},
-                ConverterParameter={x:Static enums:MainTab.StartZone}}">
+            <Border x:Name="StartScreenContainer" Background="Transparent"
+                    IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
+                    Converter={StaticResource EqualityConverter},
+                    ConverterParameter={x:Static enums:MainTab.StartZone}}">
             </Border>
-
             
             <!-- 🖥️ МАКРО-ЭКРАН 2: ГЛАВНЫЙ ОБЩИЙ ХОЛСТ КЛИЕНТА (Вход, Регистрация, Чат) -->
             <!-- 🎯 Явно биндим IsVisible через TitleBarViewModel.CurrentMainZone -->
-            <Border behaviors1:ClickCommandBehavior.Command="{Binding UserViewModel.CloseMenuCommand}"
-                x:Name="UserScreenContainer" 
-                Background="Transparent"
-                IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                Converter={StaticResource EqualityConverter},
-                ConverterParameter={x:Static enums:MainTab.ClientZone}}">
-                
+            <Border x:Name="UserScreenContainer" Background="Transparent" 
+                    IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
+                    Converter={StaticResource EqualityConverter},
+                    ConverterParameter={x:Static enums:MainTab.ClientZone}}"
+                    behaviors:ClickCommandBehavior.Command="{Binding UserViewModel.CloseMenuCommand}">
                 <!-- 🦾 А здесь UserViewControl теперь без проблем подхватит ComponentHub.UserViewModel! -->
-                <userControls:UserViewControl HorizontalAlignment="Stretch" 
-                                          VerticalAlignment="Stretch"/>
+                <userControls:UserViewControl HorizontalAlignment="Stretch"   VerticalAlignment="Stretch"/>
             </Border>
-            
         </Grid>
     </Grid>
 </UserControl>
