@@ -3,119 +3,34 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              x:Class="HomeNetAvalonia.Controls.UserControls.UserViewControl"
-             xmlns:enums="using:HomeNetCore.Enums.Navigation"
-             xmlns:conv="using:HomeNetAvalonia.Converters"
-             xmlns:di="using:HomeNet.DI"
+             xmlns:vm="using:HomeNet.DI" x:DataType="vm:ComponentHub"  
+             DataContext="{DynamicResource ComponentHub}" 
              xmlns:userControls="clr-namespace:HomeNetAvalonia.Controls.UserControls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
-             x:DataType="di:ComponentHub"  x:CompileBindings="False" >
-
-    <UserControl.Resources>
-        <conv:EqualityConverter x:Key="EqualityConverter"/>
-    </UserControl.Resources>
-
-  
-
-    <UserControl.Styles>
-        <!-- По умолчанию сетка мессенджера всегда скрыта 🕶️ -->
-        <Style Selector="Grid.chat-zone">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
-
-        <!-- Показываем сетку, если стейт переключился на Messenger -->
-        <Style Selector="Grid.chat-zone[Tag={x:Static enums:ClientSubTab.Messenger}]">
-            <Setter Property="IsVisible" Value="True"/>
-        </Style>
-
-        <!-- Показываем сетку, если стейт переключился на Chat -->
-        <Style Selector="Grid.chat-zone[Tag={x:Static enums:ClientSubTab.Chat}]">
-            <Setter Property="IsVisible" Value="True"/>
-        </Style>
-    </UserControl.Styles>
-
-    <!-- 🌌 Корневой Grid оставляем на ComponentHub, чтобы пути биндингов были прозрачными -->
-    <Grid 
-                 
-        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+             xmlns:b="using:HomeNetUI.Shared.Behaviors">
+    
+    <Grid b:TabRouterBehavior.Active="{Binding UserViewModel.ActiveClientTab}">
         
-        <!-- Под-экран А: Форма Входа (явно указываем путь через UserViewModel) -->
-        <ContentControl  
-            IsVisible="{Binding UserViewModel.ActiveClientTab,
-            Converter={StaticResource EqualityConverter},
-            ConverterParameter={x:Static enums:ClientSubTab.Authentication}}">
-            <userControls:AuthViewControl HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </ContentControl>
+        <userControls:AuthViewControl b:TabRouterBehavior.Tab="Authentication"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-        <!-- Под-экран Б: Форма Регистрации -->
-        <ContentControl
-            IsVisible="{Binding UserViewModel.ActiveClientTab,
-            Converter={StaticResource EqualityConverter},
-            ConverterParameter={x:Static enums:ClientSubTab.Registration}}">
-            <userControls:RegistrationViewControl HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </ContentControl>
+        <userControls:RegistrationViewControl b:TabRouterBehavior.Tab="Registration"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
         
-        <!-- Под-экран В: Экран профиля и настроек -->
-        <ContentControl
-            IsVisible="{Binding UserViewModel.ActiveClientTab,
-            Converter={StaticResource EqualityConverter},
-            ConverterParameter={x:Static enums:ClientSubTab.Profile}}">
-            <userControls:ProfileViewControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        </ContentControl>
+        <userControls:ProfileViewControl b:TabRouterBehavior.Tab="Profile"/>
 
- 
-                <!-- ============================================================= -->
-        <!-- 💬 ЗОНА МЕССЕНДЖЕРА И ЧАТА: Монолитное деление экрана         -->
-        <!-- ============================================================= -->
-        <Grid ColumnDefinitions="300, *" 
-              HorizontalAlignment="Stretch" 
-              VerticalAlignment="Stretch">
-            
-            <!-- 🎯 Включаем сетку, если мы в Messenger ИЛИ в Chat --> 
-            <Grid.IsVisible>
-                <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                    <Binding Path="UserViewModel.ActiveClientTab" 
-                             Converter="{StaticResource EqualityConverter}" 
-                             ConverterParameter="{x:Static enums:ClientSubTab.Messenger}"/>
-                    <Binding Path="UserViewModel.ActiveClientTab" 
-                             Converter="{StaticResource EqualityConverter}" 
-                             ConverterParameter="{x:Static enums:ClientSubTab.Chat}"/>
-                </MultiBinding>
-            </Grid.IsVisible>
-            
-            <!-- ЛЕВАЯ ЧАСТЬ: Список контактов -->
-            <userControls:ContactsListViewControl
-                Grid.Column="0"  DataContext="{Binding ContactsViewModel}"
-                HorizontalAlignment="Stretch" 
-                VerticalAlignment="Stretch"/>
+        <Grid b:TabRouterBehavior.Tab="Messenger, Chat" ColumnDefinitions="300, *">
+            <userControls:ContactsListViewControl Grid.Column="0" DataContext="{Binding ContactsViewModel}"/>
 
-            <!-- ПРАВАЯ ЧАСТЬ: Динамическая зона переписки -->
-            <Grid
-               
-                Grid.Column="1" >
-                
-                <!-- Блок А: Заглушка, если чат еще не выбран (Стейт = Messenger) -->
-                <Border
-                    Background="Transparent"
-                    IsVisible="{Binding UserViewModel.ActiveClientTab,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:ClientSubTab.Messenger}}">
-                    <TextBlock
-                        Text="🌌 ВЫБЕРИТЕ КОНТАКТ ЧТОБЫ НАЧАТЬ ЧАТ" 
-                        Foreground="#4400F0FF"
-                        HorizontalAlignment="Center" 
-                        VerticalAlignment="Center"
-                        FontSize="14"
-                        FontWeight="Bold"/>
+            <Grid Grid.Column="1" b:TabRouterBehavior.Active="{Binding UserViewModel.ActiveClientTab}">
+                <Border b:TabRouterBehavior.Tab="Messenger" Background="Transparent">
+                    <TextBlock Text="🌌 ВЫБЕРИТЕ КОНТАКТ ЧТОБЫ НАЧАТЬ ЧАТ"  Foreground="#4400F0FF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="Bold"/>
                 </Border>
 
-                <!-- Блок Б: Настоящий контрол чата (Стейт = Chat) -->
-                <userControls:ChatViewControl    
-                        IsVisible="{Binding UserViewModel.ActiveClientTab,
-                        Converter={StaticResource EqualityConverter},
-                        ConverterParameter={x:Static enums:ClientSubTab.Chat}}"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"/>               
+                <userControls:ChatViewControl b:TabRouterBehavior.Tab="Chat"/>               
             </Grid>
         </Grid>
+        
     </Grid>
 </UserControl>

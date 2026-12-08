@@ -13,8 +13,7 @@ namespace HomeNet.DI
     public class ComponentHub:IComponentHub
     {
         // Пустой конструктор обязателен, чтобы XAML-движок мог создать этот класс в ресурсах
-        public ComponentHub() { }
-        
+
         public IMenuVm MenuVm => UserViewModel;
 
         // Каждое свойство безопасно лезет в наш новый модульный корень
@@ -23,8 +22,8 @@ namespace HomeNet.DI
         public SystemButtonsViewModel SystemButtonsViewModel => GetViewModelSafe<SystemButtonsViewModel>();
         public StatusBarViewModel StatusBarViewModel => GetViewModelSafe<StatusBarViewModel>();
 
-        public AuthenticationViewModel AuthenticationViewModel => GetViewModelSafe<AuthenticationViewModel>();
-        public RegistrationViewModel RegistrationViewModel => GetViewModelSafe<RegistrationViewModel>();
+        public AuthenticationVm AuthenticationVm => GetViewModelSafe<AuthenticationVm>();
+        public RegistrationVm RegistrationVm => GetViewModelSafe<RegistrationVm>();
        
         public IUserVm UserViewModel => GetViewModelSafe<UserVm>();
 

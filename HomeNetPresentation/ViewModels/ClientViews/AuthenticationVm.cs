@@ -14,14 +14,14 @@ namespace HomeNetPresentation.ViewModels.ClientViews
     /// <summary>
     /// Стерильная форма авторизации мессенджера HomeNet.
     /// </summary>
-    public sealed partial class AuthenticationViewModel : FormViewModelBase
+    public sealed partial class AuthenticationVm : FormViewModelBase
     {
         private readonly IAuthenticateService _loginService;
 
         [ObservableProperty]
         public partial UserEntity UserData { get; set; } = new();
 
-        public AuthenticationViewModel(
+        public AuthenticationVm(
             IAuthenticateService loginService,
             IEventBus eventBus,
             ICastomLogger logger) : base(eventBus, logger)

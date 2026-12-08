@@ -78,8 +78,8 @@ namespace HomeNet.DI
             if (typeof(TGet) == typeof(ChatViewModel)) return (Ui.ChatVm as TGet)!;
             if (typeof(TGet) == typeof(StatusBarViewModel)) return (Ui.StatusBarVm as TGet)!;
             if (typeof(TGet) == typeof(SystemButtonsViewModel)) return (Ui.SystemButtonsVm as TGet)!;
-            if (typeof(TGet) == typeof(RegistrationViewModel)) return (Ui.RegistrationVm as TGet)!;
-            if (typeof(TGet) == typeof(AuthenticationViewModel)) return (Ui.AuthenticationVm as TGet)!;
+            if (typeof(TGet) == typeof(RegistrationVm)) return (Ui.RegistrationVm as TGet)!;
+            if (typeof(TGet) == typeof(AuthenticationVm)) return (Ui.AuthenticationVm as TGet)!;
             if (typeof(TGet) == typeof(InspectorViewModel)) return (Ui.InspectorVm as TGet)!;
             if (typeof(TGet) == typeof(TitleBarViewModel)) return (Ui.TitleBarVm as TGet)!;
             if (typeof(TGet) == typeof(ContactsViewModel)) return (Ui.ContactsVm as TGet)!;

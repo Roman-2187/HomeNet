@@ -18,16 +18,12 @@ namespace HomeNet.AdminApp
         { 
             var dbPath = DatabasePathHelper.GetDatabasePath("admin_cache.db");
             AdminCompositionRoot.Initialize("http://localhost:5000", $"Data Source={dbPath}");
-
             
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 desktop.MainWindow = new MainWindow();
             }
-        
-           
-
-
+            
             base.OnFrameworkInitializationCompleted();
         }
     }

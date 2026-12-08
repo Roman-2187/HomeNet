@@ -2,30 +2,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:di="using:HomeNet.DI"
-             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
-             mc:Ignorable="d" 
-             x:Class="HomeNetAvalonia.Controls.UserControls.RegistrationViewControl"
-             x:DataType="di:ComponentHub" Width="600" Height="450"
-             > 
+             xmlns:vm="using:HomeNet.DI" x:DataType="vm:ComponentHub" 
+             DataContext="{DynamicResource ComponentHub}" 
+             xmlns:behaviors="using:HomeNetUI.Shared.Behaviors"
+             mc:Ignorable="d"  Width="600" Height="450"
+             x:Class="HomeNetAvalonia.Controls.UserControls.RegistrationViewControl"> 
     
   <!-- 🧼 СТИЛИ УШЛИ В РЕСУРСЫ, ТУТ ЧИСТАЯ РАЗМЕТКА -->
 
-   <ContentControl Classes="CyberpunkInnerContainer" Padding="50,35,50,20" 
-            DataContext="{DynamicResource ComponentHub}"
-            x:CompileBindings="False"  
-           >
+   <ContentControl Classes="CyberpunkInnerContainer" Padding="50,35,50,20" >
         
         <Grid RowDefinitions="Auto, Auto, Auto, Auto, 80"
-              DataContext="{Binding RegistrationViewModel}">
+              DataContext="{Binding RegistrationVm}">
 
             <!-- 0️⃣ USER NAME -->
             <StackPanel Grid.Row="0"  Margin="0,0,0,15">
-                <TextBlock Text="Имя пользователя:" Foreground="#00CCFF" 
-                           Margin="0,0,0,4" FontSize="12"/>
+                
+                <TextBlock Text="Имя пользователя:" Foreground="#00CCFF" Margin="0,0,0,4" />
+                           
                 <TextBox Classes="validation-box"
                          Text="{Binding UserData.FirstName, Mode=TwoWay}"
                          Tag="{Binding ValidationResults[NameType].State}" />
+                
                 <TextBlock Classes="validation-hint"
                            Text="{Binding ValidationResults[NameType].Message}"
                            Tag="{Binding ValidationResults[NameType].State}" />
@@ -36,7 +34,7 @@
                 <TextBlock Text="Email:" Foreground="#00CCFF" Margin="0,0,0,4" FontSize="12"/>
                 <TextBox Classes="validation-box"
                          Text="{Binding UserData.Email, Mode=TwoWay}"
-                          behaviors:LostFocusCommandBehavior.Command="{Binding CheckEmailCommand}" 
+                         behaviors:LostFocusCommandBehavior.Command="{Binding CheckEmailCommand}" 
                          Tag="{Binding ValidationResults[EmailType].State}" />
                 <TextBlock Classes="validation-hint"
                            Text="{Binding ValidationResults[EmailType].Message}"
@@ -56,10 +54,14 @@
 
                       <!-- 3️⃣ CONFIRMED PASSWORD -->
             <StackPanel Grid.Row="3" Margin="0,0,0,5">
-                <TextBlock Text="Повторите пароль:" Foreground="#00CCFF" Margin="0,0,0,4" FontSize="11"/>
+                
+                <TextBlock Text="Повторите пароль:" Foreground="#00CCFF" 
+                           Margin="0,0,0,4" FontSize="11"/>
+                
                 <TextBox Classes="validation-box no-lock"
                          Text="{Binding UserData.ConfirmPassword, Mode=TwoWay}" 
                          Tag="{Binding ValidationResults[ConfirmedPasswordType].State}" />
+                
                 <TextBlock Classes="validation-hint"
                            Text="{Binding ValidationResults[ConfirmedPasswordType].Message}"
                            Tag="{Binding ValidationResults[ConfirmedPasswordType].State}" />
@@ -80,19 +82,14 @@
     </StackPanel.Styles>
 
                     <!-- 🔥 ОЖИВИЛИ КНОПКИ: накинули классы нашего глобального киберпанк-стиля -->
-                    <Button Content="Отмена" 
-                            Classes="action-btn local-size-btn" 
-                            Command="{Binding CancelCommand}" 
-                            Margin="0,0,15,0"/>
+                    <Button Content="Отмена" Classes="action-btn local-size-btn" Margin="0,0,15,0"
+                            Command="{Binding CancelCommand}" />
                     
-                    <Button Content="{Binding SubmitButtonText}" 
-                            Classes="action-btn local-size-btn" 
-                          
+                    <Button Classes="action-btn local-size-btn" 
+                            Content="{Binding SubmitButtonText}" 
                             Command="{Binding RegisterCommand}"/>
-                    
                 </StackPanel>
             </Grid>
-
         </Grid>
    </ContentControl>
 </UserControl>

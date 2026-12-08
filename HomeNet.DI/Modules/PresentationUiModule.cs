@@ -18,8 +18,8 @@ namespace HomeNet.DI.Modules
 
         public StatusBarViewModel StatusBarVm { get; }
         public SystemButtonsViewModel SystemButtonsVm { get; }
-        public RegistrationViewModel RegistrationVm { get; }
-        public AuthenticationViewModel AuthenticationVm { get; }
+        public RegistrationVm RegistrationVm { get; }
+        public AuthenticationVm AuthenticationVm { get; }
        
         public InspectorViewModel InspectorVm { get; }
        
@@ -49,8 +49,8 @@ namespace HomeNet.DI.Modules
             SystemButtonsVm = new SystemButtonsViewModel(eventBus);
 
             // Вытаскиваем сервисы из контейнера через точку — строго, типизировано и красиво!
-            RegistrationVm = new RegistrationViewModel(services.RegistrationService, eventBus, logger);
-            AuthenticationVm = new AuthenticationViewModel(services.AuthenticateService, eventBus, logger);
+            RegistrationVm = new RegistrationVm(services.RegistrationService, eventBus, logger);
+            AuthenticationVm = new AuthenticationVm(services.AuthenticateService, eventBus, logger);
             InspectorVm = new InspectorViewModel(eventBus, logger, inspector);
             
             ChatVm = new ChatViewModel(eventBus, services.MessageService);

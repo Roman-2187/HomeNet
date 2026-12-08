@@ -7,17 +7,12 @@
              x:Class="HomeNetUI.Shared.Controls.MenuToggleButtonControl">
     
     <UserControl.Styles>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/AllOfStyles.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/AllOfStyles.axaml"/>
     </UserControl.Styles>
     
-    <Button Content="☰"
-            Classes="action-btn"
-            Height="45"
-            Width="45"
-            FontSize="16"
-            HorizontalContentAlignment="Center"
-            VerticalContentAlignment="Center"
+    <Button Content="☰" Classes="action-btn" Height="45" Width="45" FontSize="16"
+            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
             DataContext="{StaticResource ComponentHub}"
             x:DataType="contracts:IComponentHub"
-            Command="{Binding MenuVm.OpenMenuCommand}" />
+            Command="{Binding MenuVm.OpenMenuCommand}"/>
 </UserControl>

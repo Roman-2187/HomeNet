@@ -3,16 +3,16 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:models="using:HomeNet.Models.Shared.Entity"
-             xmlns:di="clr-namespace:HomeNet.DI;assembly=HomeNet.DI"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
              x:Class="HomeNet.AdminApp.Controls.Menu.DeleteUsersControl"
-             x:DataType="di:ComponentHub">
+             xmlns:vm="using:HomeNet.AdminApp.DI" DataContext="{DynamicResource ComponentHub}"
+             x:DataType="vm:AdminComponentHub">
 
        
-    <ContentControl DataContext="{StaticResource ComponentHub}" x:CompileBindings="False">
+    <ContentControl DataContext="{Binding DeleteUsersViewModel}" >
         
         <!-- 🔥 А вот здесь включаем жесткую типизацию обратно, но уже СТРОГО для вьюмодели удаления! -->
-        <Grid DataContext="{Binding DeleteUsersViewModel}" RowDefinitions="*,Auto">
+        <Grid RowDefinitions="*,Auto">
 
             <Grid Grid.Row="0" >
                 <Grid.ColumnDefinitions>

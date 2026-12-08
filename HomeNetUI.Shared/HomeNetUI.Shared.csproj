@@ -4,10 +4,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
-    <ItemGroup>
-        <AvaloniaResource Include="Assets\**" />
-    </ItemGroup>
-
+   <ItemGroup>
+       <AvaloniaResource Include="Assets\**"/>
+</ItemGroup>
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="12.2.1"/>
         <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.1"/>

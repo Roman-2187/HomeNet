@@ -2,62 +2,57 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:enums="using:HomeNetCore.Enums.Navigation"
              xmlns:shared="using:HomeNetUI.Shared.Controls"
-             xmlns:converters="using:HomeNetUI.Shared.Converters"
              xmlns:menu="clr-namespace:HomeNet.AdminApp.Controls.Menu"
              xmlns:vm="using:HomeNet.AdminApp.DI"
              xmlns:behaviors="using:HomeNetUI.Shared.Behaviors"
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
              x:Class="HomeNet.AdminApp.Controls.Main.MainControl">
+    
 
-    <UserControl.Resources>
-        <converters:EqualityConverter x:Key="EqualityConverter"/>
-    </UserControl.Resources>
-
-    <ContentControl Classes="CyberpunkContainer" x:DataType="vm:AdminComponentHub"
-                    DataContext="{DynamicResource ComponentHub}"
-                    CornerRadius="2" Padding="0" Margin="0">
+  <ContentControl Classes="CyberpunkContainer" x:DataType="vm:AdminComponentHub"
+                DataContext="{DynamicResource ComponentHub}"
+                CornerRadius="2" Padding="0" Margin="0">
+    
+    <Grid RowDefinitions="Auto, *">
         
-        <Grid RowDefinitions="Auto, *">
-            <!-- 🔝 ВЕРХНЯЯ ШАПКА: Кнопка входа/блокировки и системные кнопки из HomeNetUI.Shared -->
-            <Grid Grid.Row="0" Height="45" Background="Transparent">
+        <!-- 🔝 ВЕРХНЯЯ ШАПКА -->
+        <Grid Grid.Row="0" Height="45" Background="Transparent">
+            
+            <!-- StackPanel тоже является Panel, поэтому TabRouterBehavior сработает и здесь -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Margin="0,0,2,0" Spacing="15"
+                        behaviors:TabRouterBehavior.Active="{Binding TitleBarViewModel.CurrentMainZone}">
                 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
-                          Margin="0,0,2,0" Spacing="15">
-                    
-                    <!-- Кнопка "Войти в админку" (показывается только на стартовом экране) -->
-                    <Button Content="🛠️ Войти в админку" Width="160" Classes=" action-btn"
-                            IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                            Converter={StaticResource EqualityConverter},
-                            ConverterParameter={x:Static enums:MainTab.StartZone}}"
-                            Command="{Binding TitleBarViewModel.ToggleAdminZoneCommand}"/>
-                    <shared:SystemButtons />
-                </StackPanel>
-            </Grid>
-
-            <!-- 🖥️ РАБОЧАЯ ЗОНА: 2 макро-экрана (Стартовый / Админка) -->
-            <Grid Grid.Row="1">
+                <!-- Показывается только в StartZone; SystemButtons без атрибута Tab не трогается -->
+                <Button Content="🛠️ Войти в админку" Width="160" Classes="action-btn"
+                        behaviors:TabRouterBehavior.Tab="StartZone"
+                        Command="{Binding TitleBarViewModel.ToggleAdminZoneCommand}"/>
                 
-                <!-- ЭКРАН 1: Стартовая заставка (потом сюда положим ввод мастер-пароля) -->
-                <Border Background="Transparent"
-                        IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                        Converter={StaticResource EqualityConverter},
-                        ConverterParameter={x:Static enums:MainTab.StartZone}}">
-                    
-                    <TextBlock Text="HOME NET // ADMIN TERMINAL" HorizontalAlignment="Center"
-                               VerticalAlignment="Center" FontSize="22" Opacity="0.6" />
-                </Border>
-
-                <!-- ЭКРАН 2: Сама панель администратора -->
-                <Border Background="Transparent"
-                    behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand}"
-                    IsVisible="{Binding TitleBarViewModel.CurrentMainZone,
-                    Converter={StaticResource EqualityConverter},
-                    ConverterParameter={x:Static enums:MainTab.AdminZone}}">
-                    <menu:AdminMenuControl />
-                </Border>
-            </Grid>
+                <shared:SystemButtons />
+            </StackPanel>
         </Grid>
-    </ContentControl>
+
+        <!-- 🖥️ РАБОЧАЯ ЗОНА: 2 макро-экрана (Стартовый / Админка) -->
+        <Grid Grid.Row="1"
+              behaviors:TabRouterBehavior.Active="{Binding TitleBarViewModel.CurrentMainZone}">
+            
+            <!-- ЭКРАН 1: Стартовая заставка -->
+            <Border Background="Transparent"
+                    behaviors:TabRouterBehavior.Tab="StartZone">
+                <TextBlock Text="HOME NET // ADMIN TERMINAL" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" FontSize="22" Opacity="0.6" />
+            </Border>
+
+            <!-- ЭКРАН 2: Сама панель администратора -->
+            <Border Background="Transparent"
+                    behaviors:TabRouterBehavior.Tab="AdminZone"
+                    behaviors:ClickCommandBehavior.Command="{Binding AdminVm.CloseMenuCommand}">
+                <menu:AdminMenuControl />
+            </Border>
+        </Grid>
+        
+    </Grid>
+</ContentControl>
+
 </UserControl>

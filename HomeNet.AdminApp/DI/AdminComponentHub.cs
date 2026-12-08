@@ -7,8 +7,6 @@ namespace HomeNet.AdminApp.DI
 {
     public class AdminComponentHub:IComponentHub
     {
-        public AdminComponentHub() { }
-
         public AdminVm AdminVm => GetSafe<AdminVm>();
         public IMenuVm MenuVm => AdminVm;
         public TableUsersViewModel TableUsersViewModel => GetSafe<TableUsersViewModel>();

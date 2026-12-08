@@ -3,13 +3,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
+             xmlns:vm="using:HomeNet.DI" x:DataType="vm:ComponentHub" 
+             DataContext="{DynamicResource ComponentHub}" 
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="350"
-             Width="600" Height="350"
              x:Class="HomeNetAvalonia.Controls.UserControls.AuthViewControl">
 
-<ContentControl Classes="CyberpunkInnerContainer" Padding="50,40,50,30" 
-                DataContext="{DynamicResource ComponentHub}"
-                x:CompileBindings="False">
+<ContentControl Classes="CyberpunkInnerContainer" Padding="50,40,50,30" >
     
     <!-- 🔥 ЛОКАЛЬНЫЕ СТИЛИ НА УРОВНЕ CONTENT CONTROL -->
     <ContentControl.Styles>
@@ -23,29 +22,27 @@
     </ContentControl.Styles>
 
     <!-- Переключаемся на AuthenticationViewModel -->
-    <Grid RowDefinitions="Auto, Auto, Auto, 80"
-          DataContext="{Binding AuthenticationViewModel}">
-
+    <Grid RowDefinitions="Auto, Auto, Auto, 80" DataContext="{Binding AuthenticationVm}">
+        
         <!-- 0️⃣ ЛОГИН / EMAIL -->
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Email или логин:" Foreground="#00CCFF" 
-                       Margin="0,0,0,4" />
-         <TextBox Classes="validation-box"
-         Text="{Binding UserData.Email, Mode=TwoWay}"
-         behaviors:LostFocusCommandBehavior.Command="{Binding CheckEmailCommand}"
-         Tag="{Binding ValidationResults[EmailType].State}" />
+            <TextBlock Text="Email или логин:" Foreground="#00CCFF" Margin="0,0,0,4" />
+                       
+         <TextBox Classes="validation-box" 
+                  Text="{Binding UserData.Email, Mode=TwoWay}"
+                  behaviors:LostFocusCommandBehavior.Command="{Binding CheckEmailCommand}"
+                  Tag="{Binding ValidationResults[EmailType].State}" />
 
-            <TextBlock Classes="validation-hint"
-                       Text="{Binding ValidationResults[EmailType].Message}"
-                       Tag="{Binding ValidationResults[EmailType].State}" />
+            <TextBlock Classes="validation-hint" 
+                       Tag="{Binding ValidationResults[EmailType].State}"
+                       Text="{Binding ValidationResults[EmailType].Message}"/>
         </StackPanel>
 
         <!-- 1️⃣ ПАРОЛЬ -->
         <StackPanel Grid.Row="1" Margin="0,0,0,15">
-            <TextBlock Text="Пароль:" Foreground="#00CCFF" 
-                       Margin="0,0,0,4" FontSize="12"/>
-            <TextBox Classes="validation-box"
-                     PasswordChar="•"
+            <TextBlock Text="Пароль:" Foreground="#00CCFF" Margin="0,0,0,4" FontSize="12"/>
+                       
+            <TextBox Classes="validation-box" PasswordChar="•"
                      Text="{Binding UserData.Password, Mode=TwoWay}" 
                      Tag="{Binding ValidationResults[PasswordType].State}" />
             <TextBlock Classes="validation-hint"
@@ -54,43 +51,29 @@
         </StackPanel>
 
         <!-- 2️⃣ СТАТУСНОЕ СООБЩЕНИЕ И ОШИБКИ -->
-        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" 
-                   Foreground="#FF0055" VerticalAlignment="Center" FontSize="12"
+        <TextBlock Grid.Row="2" Foreground="#FF0055" VerticalAlignment="Center" FontSize="12"
+                   Text="{Binding StatusMessage}" 
                    TextWrapping="Wrap" Margin="0,5,0,5"/>
 
         <!-- 3️⃣ НИЖНЯЯ ПАНЕЛЬ С КНОПКАМИ -->
         <Grid
             Grid.Row="3" ColumnDefinitions="*, Auto">
 
-              <Button
-                  Grid.Column="0"
-                  Content="Создать аккаунт" 
-                  Classes="action-btn local-size-btn" 
-                  Command="{Binding OpenRegisterZoneCommand}"
-                  Foreground="#00CCFF" VerticalAlignment="Center" />
+              <Button Grid.Column="0" Content="Создать аккаунт" Classes="action-btn local-size-btn" 
+                      Command="{Binding OpenRegisterZoneCommand}"
+                      Foreground="#00CCFF" VerticalAlignment="Center" />
             
              <!-- 🔥 Кнопки теперь в Grid, без локального StackPanel.Styles -->
-              <StackPanel
-                  Grid.Column="1"
-                  Orientation="Horizontal"
-                  VerticalAlignment="Center">
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                  
+                <Button Content="Отмена" Classes="action-btn local-size-btn"  Margin="0,0,15,0"
+                        Command="{Binding CancelCommand}"/>
                 
-              
-
-                <Button Content="Отмена" 
-                        Classes="action-btn local-size-btn" 
-                        Command="{Binding CancelCommand}" 
-                        Margin="0,0,15,0"/>
-                
-                <Button Content="{Binding SubmitButtonText}" 
-                       Classes="action-btn local-size-btn" 
-                        Foreground="#00CCFF"
+                <Button Foreground="#00CCFF" Classes="action-btn local-size-btn" 
+                        Content="{Binding SubmitButtonText}" 
                         Command="{Binding LoginCommand}"/>
             </StackPanel>
         </Grid>
-
     </Grid>
 </ContentControl>
-
- 
 </UserControl>

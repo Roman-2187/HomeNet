@@ -15,14 +15,14 @@ namespace HomeNetPresentation.ViewModels.ClientViews
     /// <summary>
     /// Чистая форма регистрации мессенджера HomeNet.
     /// </summary>
-    public sealed partial class RegistrationViewModel : FormViewModelBase
+    public sealed partial class RegistrationVm : FormViewModelBase
     {
         private readonly IRegistrationService _registerService;
 
         [ObservableProperty]
         public partial UserEntity UserData { get; set; } = new();
 
-        public RegistrationViewModel(
+        public RegistrationVm(
             IRegistrationService registerService,
             IEventBus eventBus,
             ICastomLogger logger) : base(eventBus, logger)

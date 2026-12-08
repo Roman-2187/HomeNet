@@ -36,7 +36,7 @@ namespace HomeNetPresentation.ViewModels.ClientViews.Chat
             _eventBus.Subscribe<Saved>(OnMessageSaved);
             _eventBus.Subscribe<LogoutClient>(OnLogout);
             _eventBus.Subscribe<IUserRepo.SoftDeleted>(OnFriendSoftDeleted);
-            _eventBus.Subscribe<SoftDeleted>(OnMessageSoftDeleted); // или Deleted — как назван рекорд в IMessageRepo
+            _eventBus.Subscribe<SoftDeleted>(OnMessageSoftDeleted); 
         }
         
         

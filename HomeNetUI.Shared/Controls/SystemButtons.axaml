@@ -5,15 +5,13 @@
              mc:Ignorable="d" 
              x:Class="HomeNetUI.Shared.Controls.SystemButtons">
     <UserControl.Styles>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Themes/AllOfStyles.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/AllOfStyles.axaml"/>
     </UserControl.Styles>
     
 
 <Grid DataContext="{DynamicResource ComponentHub}" x:CompileBindings="False">
     <StackPanel DataContext="{Binding SystemButtonsViewModel}"
-                Orientation="Horizontal"
-                VerticalAlignment="Center"
-                Spacing="4"> <!-- 🔥 Отступы между кнопками -->
+                Orientation="Horizontal" VerticalAlignment="Center" Spacing="4"> <!-- 🔥 Отступы между кнопками -->
         
     <!-- ➖ КНОПКА: СВЕРНУТЬ -->
         <Button Classes=" system-btn" Command="{Binding MinimizeWindowCommand}">

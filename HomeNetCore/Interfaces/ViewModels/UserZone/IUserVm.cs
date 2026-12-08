@@ -5,6 +5,7 @@ namespace HomeNetCore.Interfaces.ViewModels.UserZone
 {
     public interface IUserVm: IMenuVm
     {
+        public  ClientSubTab ActiveClientTab { get; set; }
         public record OpenAuth;    
         
         public record OpenRegistration;  
