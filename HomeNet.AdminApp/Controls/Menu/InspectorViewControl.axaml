@@ -1,57 +1,57 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:vm="using:HomeNet.AdminApp.DI"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:HomeNet.AdminApp.DI"
+             DataContext="{DynamicResource ComponentHub}" 
+             x:DataType="vm:AdminComponentHub"
              mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="750"
              x:Class="HomeNet.AdminApp.Controls.Menu.InspectorViewControl">
-    
-  <Grid DataContext="{DynamicResource ComponentHub}" x:DataType="vm:AdminComponentHub">
-    <Grid DataContext="{Binding InspectorViewModel}">
 
-        <!-- 🟢 Твой любимый строгий радиус скругления 3 -->
-        <Border BorderBrush="#304050" BorderThickness="1" CornerRadius="3"
-                Padding="15" Background="#FF111318">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.graph-line">
+            <Setter Property="Foreground" Value="#00F0FF"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="LetterSpacing" Value="-0.5"/>
+            <Setter Property="Margin" Value="0,1"/>
+        </Style>
+        <Style Selector="TextBlock.graph-line[Tag=Published]">
+            <Setter Property="Foreground" Value="Red"/>
+        </Style>
+        <Style Selector="TextBlock.graph-line[Tag=Subscribed]">
+            <Setter Property="Foreground" Value="#FFB300"/>
+        </Style>
+        <Style Selector="TextBlock.graph-line[Tag=Live]">
+            <Setter Property="Foreground" Value="#00FF66"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Border DataContext="{Binding InspectorViewModel}"
+            BorderBrush="#304050" BorderThickness="1" CornerRadius="3"
+            Padding="15" Background="#FF111318">
+        
+        <Grid>
+            <!-- 1. Слой загрузки -->
+            <TextBlock Text="⌛ Идёт сканирование сборок... Пожалуйста, подождите." 
+                       Foreground="#00F0FF" FontFamily="Consolas" FontSize="14"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsVisible="{Binding IsScanning}"/>
             
-            <!-- 🔥 Оборачиваем всё в Grid, чтобы наложить слои -->
-            <Grid>
-                <!-- 🔥 1. Слой загрузки (показывается, если IsScanning = true) -->
-                <TextBlock Text="⌛ Идёт сканирование сборок... Пожалуйста, подождите." 
-                           Foreground="#00F0FF" FontFamily="Consolas" FontSize="14"
-                           HorizontalAlignment="Center"  VerticalAlignment="Center"
-                           IsVisible="{Binding IsScanning}"/>
-                
-                <!-- 🔥 2. Слой с графом (показывается, если IsScanning = false) -->
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
-                              IsVisible="{Binding !IsScanning}">
+            <!-- 2. Слой с графом -->
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                          IsVisible="{Binding !IsScanning}">
 
-                    <ItemsControl ItemsSource="{Binding GraphLines}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Text}"  FontFamily="Consolas"  FontSize="12" 
-                                           FontWeight="Bold" LetterSpacing="-0.5" Margin="0,1"
-                                           Tag="{Binding State, StringFormat='{}{0}'}">
-                                    <TextBlock.Styles>
-                                        <Style Selector="TextBlock">
-                                            <Setter Property="Foreground" Value="#00F0FF"/>
-                                        </Style>
-                                        <Style Selector="TextBlock[Tag=Published]">
-                                            <Setter Property="Foreground" Value="Red"/>
-                                        </Style>
-                                        <Style Selector="TextBlock[Tag=Subscribed]">
-                                            <Setter Property="Foreground" Value="#FFB300"/>
-                                        </Style>
-                                        <Style Selector="TextBlock[Tag=Live]">
-                                            <Setter Property="Foreground" Value="#00FF66"/>
-                                        </Style>
-                                    </TextBlock.Styles>
-                                </TextBlock>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-            </Grid>
-        </Border>
-    </Grid>
-</Grid>
+                <ItemsControl ItemsSource="{Binding GraphLines}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Classes="graph-line" Text="{Binding Text}"
+                                       Tag="{Binding State, StringFormat='{}{0}'}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
 </UserControl>

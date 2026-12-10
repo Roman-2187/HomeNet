@@ -1,0 +1,62 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <!-- Add Controls for Previewer Here -->
+        </Border>
+    </Design.PreviewWith>
+
+     <!-- Шапка таблицы -->
+    <Style Selector="Border.users-table-header">
+        <Setter Property="Background" Value="#22F5546F"/>
+        <Setter Property="BorderBrush" Value="#44F5546F"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Padding" Value="12,10"/>
+    </Style>
+
+     <Style Selector="TextBlock.users-table-col-title">
+         <Setter Property="Foreground" Value="#FFF5546F"/>
+         <Setter Property="FontSize" Value="11"/>
+         <Setter Property="FontWeight" Value="Bold"/>
+         <Setter Property="VerticalAlignment" Value="Center"/>
+         <Setter Property="Margin" Value="0,0,10,0"/>
+     </Style>
+
+
+    <!-- Список строк -->
+    <Style Selector="ListBox.users-table-list">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+     <Style Selector="ListBox.users-table-list ListBoxItem">
+         <Setter Property="Padding" Value="12,8"/>
+         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+         <Setter Property="BorderBrush" Value="#15F5546F"/>
+         <Setter Property="BorderThickness" Value="0,0,0,1"/>
+     </Style>
+
+    <!-- Подсветка при наведении и выделении строки -->
+    <Style Selector="ListBox.users-table-list ListBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#1500F0FF"/>
+    </Style>
+    <Style Selector="ListBox.users-table-list ListBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="#2500F0FF"/>
+    </Style>
+
+    <!-- Текст в ячейках -->
+    <Style Selector="TextBlock.users-table-cell">
+        <Setter Property="Foreground" Value="#00F0FF"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <Setter Property="Margin" Value="0,0,10,0"/>
+    </Style>
+
+    <Style Selector="TextBlock.users-table-cell-dim">
+        <Setter Property="Foreground" Value="#8800F0FF"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+</Styles>

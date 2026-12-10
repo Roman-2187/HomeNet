@@ -12,6 +12,23 @@
         TransparencyLevelHint="Transparent"
         Background="{x:Null}"
         WindowStartupLocation="CenterScreen">
+    
+    <Window.Styles>
+        <Style Selector="Window">
+            <Setter Property="RenderTransform" Value="translateY(0px)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition 
+                        Property="RenderTransform" 
+                        Duration="0:0:0.3" 
+                        Easing="QuadraticEaseIn"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Window.exit-anim">
+            <Setter Property="RenderTransform" Value="translateY(1200px)"/>
+        </Style>
+    </Window.Styles>
    
     <!-- Единый контейнер, который заполняет всё окно -->
     <Border Background="Transparent" 

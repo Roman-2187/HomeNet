@@ -12,7 +12,7 @@ using static HomeNetOrm.Interfaces.Repositories.IUserRepo;
 
 namespace HomeNetPresentation.ViewModels.AdminViews
 {
-    public partial class DeleteUsersViewModel : MainViews.FormViewModelBase
+    public partial class DeleteUsersVm : MainViews.FormViewModelBase
     {
         private readonly IDeleteService _srv;
 
@@ -28,7 +28,7 @@ namespace HomeNetPresentation.ViewModels.AdminViews
         public partial string TargetUserEmail { get; set; } = string.Empty;
         public ObservableCollection<string> DeletedUsersHistory { get; } = [];
 
-        public DeleteUsersViewModel(IDeleteService srv, IEventBus bus, ICastomLogger log)
+        public DeleteUsersVm(IDeleteService srv, IEventBus bus, ICastomLogger log)
             : base(bus,log)
         {
             _srv = srv ?? throw new ArgumentNullException(nameof(srv));

@@ -6,4 +6,6 @@
         <StyleInclude Source="avares://HomeNetUI.Shared/Styles/Containers.axaml"/>
         <StyleInclude Source="avares://HomeNetUI.Shared/Styles/ChatStyles.axaml"/>
         <StyleInclude Source="avares://HomeNetUI.Shared/Styles/CyberInputsStyles.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/UsersTableStyles.axaml"/>
+
 </Styles>

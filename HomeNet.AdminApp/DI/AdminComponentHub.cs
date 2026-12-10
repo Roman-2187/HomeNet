@@ -10,7 +10,7 @@ namespace HomeNet.AdminApp.DI
         public AdminVm AdminVm => GetSafe<AdminVm>();
         public IMenuVm MenuVm => AdminVm;
         public TableUsersViewModel TableUsersViewModel => GetSafe<TableUsersViewModel>();
-        public DeleteUsersViewModel DeleteUsersViewModel => GetSafe<DeleteUsersViewModel>();
+        public DeleteUsersVm DeleteUsersVm => GetSafe<DeleteUsersVm>();
         public TerminalLogsViewModel TerminalLogsViewModel => GetSafe<TerminalLogsViewModel>();
         public InspectorViewModel InspectorViewModel => GetSafe<InspectorViewModel>();
         public SeedUsersViewModel SeedUsersViewModel => GetSafe<SeedUsersViewModel>();

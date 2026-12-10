@@ -8,12 +8,7 @@
 
     <Application.Styles>
         <Fluent2Theme />
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/Containers.axaml"/>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/SystemButtons.axaml"/>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/ActionButtons.axaml"/>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/Fields.axaml"/>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/ChatStyles.axaml"/>
-        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/CyberInputsStyles.axaml"/>
+        <StyleInclude Source="avares://HomeNetUI.Shared/Styles/AllOfStyles.axaml"/>
        
     </Application.Styles>
              

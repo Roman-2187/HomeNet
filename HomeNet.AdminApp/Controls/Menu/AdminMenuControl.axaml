@@ -5,14 +5,13 @@
              xmlns:controls="using:HomeNetUI.Shared.Controls"
              xmlns:menu="clr-namespace:HomeNet.AdminApp.Controls.Menu"
              xmlns:vm="using:HomeNet.AdminApp.DI"
-             xmlns:behaviors="clr-namespace:HomeNetUI.Shared.Behaviors;assembly=HomeNetUI.Shared"
+             xmlns:behaviors="using:HomeNetUI.Shared.Behaviors"
              x:Class="HomeNet.AdminApp.Controls.Menu.AdminMenuControl"
              mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="500">
     
-    
   <ContentControl DataContext="{DynamicResource ComponentHub}" x:DataType="vm:AdminComponentHub">
 
-    <Grid DataContext="{Binding AdminVm}"  ColumnDefinitions="250, *">
+    <Grid Background="Transparent" DataContext="{Binding AdminVm}" ColumnDefinitions="250,*">
         
         <!-- === ЛЕВАЯ ЧАСТЬ: Боковая панель === -->
         <ContentControl Grid.Column="0" Classes="CyberpunkInnerContainer">

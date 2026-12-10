@@ -93,7 +93,7 @@ namespace HomeNet.AdminApp.DI
             sc.AddSingleton<AdminNavigationManager>();
             sc.AddSingleton<AdminVm>();
             sc.AddSingleton<TableUsersViewModel>();
-            sc.AddSingleton<DeleteUsersViewModel>();
+            sc.AddSingleton<DeleteUsersVm>();
             sc.AddSingleton<TerminalLogsViewModel>();
             sc.AddSingleton<InspectorViewModel>();
             sc.AddSingleton<SeedUsersViewModel>();
@@ -114,7 +114,7 @@ namespace HomeNet.AdminApp.DI
             _ = sp.GetRequiredService<AdminNavigationManager>();
             _ = sp.GetRequiredService<AdminVm>();
             _ = sp.GetRequiredService<TableUsersViewModel>();
-            _ = sp.GetRequiredService<DeleteUsersViewModel>();
+            _ = sp.GetRequiredService<DeleteUsersVm>();
             _ = sp.GetRequiredService<TerminalLogsViewModel>();
             _ = sp.GetRequiredService<InspectorViewModel>();
             _ = sp.GetRequiredService<SeedUsersViewModel>();
